@@ -53,6 +53,24 @@ class Iap2BluetoothClient(
 
         /** SDP 服务探测等待窗（fetchUuidsWithSdp → ACTION_UUID 广播）。 */
         private const val SDP_PROBE_TIMEOUT_MILLIS = 2_500L
+
+        /**
+         * 个人音频设备（耳机/头戴/音箱/便携音频/HiFi/麦克风）——自动模式下不当车机候选。
+         * Sony WH-1000XM4（CoD 0x240404）、B&W Px8（0x240418）等 MFi 耳机 SDP 同样
+         * 声明 …caff，仅凭 UUID 会被断开 HFP/A2DP 并反复 RFCOMM。车机多为
+         * AUDIO_VIDEO_HANDSFREE（宝马实测 0x760408/0x660408）或 CAR_AUDIO（0x740420），保留。
+         */
+        private val PERSONAL_AUDIO_CLASSES =
+            setOf(
+                android.bluetooth.BluetoothClass.Device.AUDIO_VIDEO_WEARABLE_HEADSET,
+                android.bluetooth.BluetoothClass.Device.AUDIO_VIDEO_MICROPHONE,
+                android.bluetooth.BluetoothClass.Device.AUDIO_VIDEO_LOUDSPEAKER,
+                android.bluetooth.BluetoothClass.Device.AUDIO_VIDEO_HEADPHONES,
+                android.bluetooth.BluetoothClass.Device.AUDIO_VIDEO_PORTABLE_AUDIO,
+                android.bluetooth.BluetoothClass.Device.AUDIO_VIDEO_HIFI_AUDIO,
+            )
+
+        fun isPersonalAudioDevice(deviceClass: Int?): Boolean = deviceClass != null && deviceClass in PERSONAL_AUDIO_CLASSES
     }
 
     private var thread: Thread? = null
@@ -137,6 +155,23 @@ class Iap2BluetoothClient(
         val has = cachedHas()
         iap2ServiceCache[device.address] = has
         return has
+    }
+
+    enum class AutoModeSkip { AUDIO_DEVICE, NO_IAP2_SERVICE }
+
+    @SuppressLint("MissingPermission")
+    private fun deviceClassOf(device: BluetoothDevice): Int? = runCatching { device.bluetoothClass?.deviceClass }.getOrNull()
+
+    /**
+     * 自动模式（未选目标）候选闸门：null = 可以进入「断开+连接」流程。
+     * 个人音频设备与无 iAP2 服务的设备都跳过（不断其 HFP/A2DP）；选定目标不过闸。
+     */
+    @androidx.annotation.VisibleForTesting
+    internal fun autoModeSkipReason(device: BluetoothDevice): AutoModeSkip? {
+        // 先看设备类（免一次 SDP）：耳机等即使声明 …caff 也不是车机
+        if (isPersonalAudioDevice(deviceClassOf(device))) return AutoModeSkip.AUDIO_DEVICE
+        if (!awaitIap2Service(device)) return AutoModeSkip.NO_IAP2_SERVICE
+        return null
     }
 
     /** 「蓝牙已连接→已断开」日志节流时间戳。 */
@@ -225,9 +260,18 @@ class Iap2BluetoothClient(
                 // 没有 iAP2 服务，连不上还白白被断 HFP/A2DP（设备级断开兜底更会波及
                 // 其它在线设备）——确认提供 …caff 才进入「断开+连接」流程。选定目标
                 // 的设备不过闸（用户显式指定，保持原路径与时序）。
-                if (targetProvider() == null && !awaitIap2Service(device)) {
+                val skip = if (targetProvider() == null) autoModeSkipReason(device) else null
+                if (skip != null) {
                     if (skippedNoService.add(device.address)) {
-                        log("BT-C: 跳过「$name」（未发现 iAP2 服务——非 CarPlay 设备，保持其音频连接）")
+                        log(
+                            when (skip) {
+                                AutoModeSkip.AUDIO_DEVICE ->
+                                    "BT-C: 跳过「$name」（音频设备 CoD=0x${deviceClassOf(device)?.toString(16)}" +
+                                        "——耳机/音箱不是车机，保持其音频连接）"
+                                AutoModeSkip.NO_IAP2_SERVICE ->
+                                    "BT-C: 跳过「$name」（未发现 iAP2 服务——非 CarPlay 设备，保持其音频连接）"
+                            },
+                        )
                     }
                     continue
                 }
