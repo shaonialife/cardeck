@@ -175,7 +175,7 @@ class SettingsActivity :
     /** 详情态：列表隐藏、头部标题换为菜单名、容器装面板 Fragment。 */
     private fun showDetail(menuId: Int) {
         currentMenu = menuId
-        findViewById<TextView>(R.id.contentTitle).text = SettingsMenus.titleOf(menuId)
+        findViewById<TextView>(R.id.contentTitle).text = SettingsMenus.titleOf(this, menuId)
         findViewById<View>(R.id.narrowList).visibility = View.GONE
         findViewById<View>(R.id.narrowDetail).visibility = View.VISIBLE
         replaceContainer(SettingsMenus.createFragment(menuId))
@@ -216,8 +216,8 @@ class SettingsActivity :
         ) {
             val item = SettingsMenus.ALL[position]
             holder.icon.setImageResource(item.iconRes)
-            holder.title.text = item.title
-            holder.desc.text = item.desc
+            holder.title.text = item.title(holder.title.context)
+            holder.desc.text = item.desc(holder.desc.context)
             holder.itemView.setOnClickListener { showDetail(item.id) }
         }
     }

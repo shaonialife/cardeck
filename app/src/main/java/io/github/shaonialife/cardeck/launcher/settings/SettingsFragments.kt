@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
+import androidx.annotation.StringRes
 import io.github.shaonialife.cardeck.R
 import io.github.shaonialife.cardeck.SessionController
 import io.github.shaonialife.cardeck.launcher.AppIcons
@@ -97,7 +98,7 @@ class DesktopPanelFragment : SettingsPanelFragment() {
     }
 
     private fun updateCount() {
-        countText?.text = "已选 ${selected.size} 个"
+        countText?.text = getString(R.string.settings_desktop_selected_count, selected.size)
     }
 
     private fun toggleDesktop(
@@ -108,7 +109,12 @@ class DesktopPanelFragment : SettingsPanelFragment() {
         if (checked) selected.add(key) else selected.remove(key)
         DesktopApps.save(requireContext(), selected)
         updateCount()
-        hostToast(if (checked) "「${entry.label}」已显示到桌面" else "「${entry.label}」已从桌面移除")
+        hostToast(
+            getString(
+                if (checked) R.string.settings_desktop_added else R.string.settings_desktop_removed,
+                entry.label,
+            ),
+        )
         // 行分组按桌面勾选重排（在桌面组 ⇄ 不在桌面组），必须整表刷新
         adapter.notifyDataSetChanged()
     }
@@ -128,10 +134,11 @@ class DesktopPanelFragment : SettingsPanelFragment() {
         } else {
             banner.visibility = View.VISIBLE
             banner.text =
-                "本机系统不支持应用横屏：需要 Android 14 及以上" +
-                "（这两个横屏兼容项自 Android 14 起才进入平台）。\n" +
-                "当前 Android ${android.os.Build.VERSION.RELEASE}" +
-                "（SDK ${android.os.Build.VERSION.SDK_INT}），「横屏」列置灰不可用；桌面勾选不受影响。"
+                getString(
+                    R.string.settings_ori_unsupported_banner,
+                    android.os.Build.VERSION.RELEASE,
+                    android.os.Build.VERSION.SDK_INT,
+                )
             headerLabel?.alpha = 0.38f
         }
         // 各行横屏勾选框的置灰在 bind 里按 supported 判定，整表刷新一次
@@ -158,28 +165,28 @@ class DesktopPanelFragment : SettingsPanelFragment() {
         banner.visibility = View.VISIBLE
         // 组件键（含 /）很长：显示时截到包名部分，完整键留给弹窗
         val summary =
-            orphans.take(3).joinToString("、") { it.substringBefore('/') } +
-                if (orphans.size > 3) " 等 ${orphans.size} 个" else ""
-        banner.text = "另有 ${orphans.size} 个列表外的横屏残留：$summary\n点击清除"
+            orphans.take(3).joinToString(getString(R.string.settings_ori_orphan_separator)) { it.substringBefore('/') } +
+                if (orphans.size > 3) getString(R.string.settings_ori_orphan_more, orphans.size) else ""
+        banner.text = getString(R.string.settings_ori_orphan_banner, orphans.size, summary)
         banner.setOnClickListener {
             val host = activity ?: return@setOnClickListener
             DarkMessageDialog.show(
                 activity = host,
-                title = "清除横屏残留",
+                title = getString(R.string.settings_ori_clear_title),
                 message =
-                    "以下条目已不在应用列表，但系统侧横屏覆盖仍开着：\n" +
-                        orphans.joinToString("\n") { "· $it" } +
-                        "\n\n清除会立即重启在运行的这些应用（未保存的界面状态会丢失）；" +
-                        "已卸载的条目不受影响。是否继续？",
+                    getString(
+                        R.string.settings_ori_orphan_dialog_message,
+                        orphans.joinToString("\n") { "· $it" },
+                    ),
                 actions =
                     listOf(
-                        DarkMessageDialog.Action("取消") {},
-                        DarkMessageDialog.Action("清除", DarkMessageDialog.Emphasis.DANGER) {
+                        DarkMessageDialog.Action(getString(R.string.settings_action_cancel)) {},
+                        DarkMessageDialog.Action(getString(R.string.settings_action_clear), DarkMessageDialog.Emphasis.DANGER) {
                             Bg.run("orientation-orphan-clear") {
                                 val cleared = orphans.count { AppOrientationCompat.clearSystemOnly(it) }
                                 activity?.runOnUiThread {
                                     if (!isAdded || isDetached) return@runOnUiThread
-                                    hostToast("已清除 $cleared/${orphans.size} 个横屏残留")
+                                    hostToast(getString(R.string.settings_ori_orphan_cleared, cleared, orphans.size))
                                     systemOn = systemOn - orphans.toSet()
                                     adapter.notifyDataSetChanged()
                                     updateOrphanBanner()
@@ -255,7 +262,12 @@ class DesktopPanelFragment : SettingsPanelFragment() {
                             // （2026-10-15 实测：enable/disable 后 pid 立即消失）。旧的「查活 +
                             // 询问是否结束」流程问的是已被系统杀掉的应用，pidof 又与击杀竞态、
                             // 提示时对时错（「未在运行」误导），整体移除、如实告知即可。
-                            hostToast("「${entry.label}」横屏：${if (target) "开" else "关"}——应用将以新设置重启")
+                            hostToast(
+                                getString(
+                                    if (target) R.string.settings_ori_toggled_on else R.string.settings_ori_toggled_off,
+                                    entry.label,
+                                ),
+                            )
                         }
 
                         AppOrientationCompat.WriteResult.UNSUPPORTED -> {
@@ -264,18 +276,20 @@ class DesktopPanelFragment : SettingsPanelFragment() {
                             supported = false
                             applyCapabilityState()
                             hostToast(
-                                if (AppOrientationCompat.changeIdsRegistered()) {
-                                    "系统限制：user 版本只能修改可调试(debuggable)应用的兼容设置"
-                                } else {
-                                    "本机系统不支持该功能（需 Android 14 及以上）"
-                                },
+                                getString(
+                                    if (AppOrientationCompat.changeIdsRegistered()) {
+                                        R.string.settings_ori_user_build_restricted
+                                    } else {
+                                        R.string.settings_ori_unsupported_toast
+                                    },
+                                ),
                             )
                         }
 
                         AppOrientationCompat.WriteResult.FAILED -> {
                             oriShown = !target
                             refreshOri(oriShown)
-                            hostToast("写入失败（Shizuku 未就绪或超时）——可稍后重试")
+                            hostToast(getString(R.string.settings_ori_write_failed))
                         }
                     }
                 }
@@ -311,7 +325,7 @@ class DesktopPanelFragment : SettingsPanelFragment() {
             val onSystem = systemStateLoaded && pkg() in systemOn
             when {
                 onSystem && enabled -> {
-                    hint.text = "已开启横屏"
+                    hint.text = getString(R.string.settings_ori_hint_enabled)
                     hint.setTextColor(0xFF8E8E93.toInt())
                     hint.visibility = View.VISIBLE
                     hint.setOnClickListener(null)
@@ -319,7 +333,7 @@ class DesktopPanelFragment : SettingsPanelFragment() {
                 }
 
                 onSystem -> {
-                    hint.text = "系统残留：横屏仍在生效 · 点击清除"
+                    hint.text = getString(R.string.settings_ori_hint_residual)
                     hint.setTextColor(0xFFFF6B6B.toInt())
                     hint.visibility = View.VISIBLE
                     hint.isClickable = true
@@ -328,14 +342,15 @@ class DesktopPanelFragment : SettingsPanelFragment() {
                         val host = activity ?: return@setOnClickListener
                         DarkMessageDialog.show(
                             activity = host,
-                            title = "清除横屏残留",
-                            message =
-                                "「${entry.label}」的系统侧横屏覆盖仍在生效（可能是卸载前的残留）。" +
-                                    "\n\n清除会立即重启该应用（正在运行的应用会丢失未保存的界面状态）。是否继续？",
+                            title = getString(R.string.settings_ori_clear_title),
+                            message = getString(R.string.settings_ori_row_clear_message, entry.label),
                             actions =
                                 listOf(
-                                    DarkMessageDialog.Action("取消") {},
-                                    DarkMessageDialog.Action("清除", DarkMessageDialog.Emphasis.DANGER) {
+                                    DarkMessageDialog.Action(getString(R.string.settings_action_cancel)) {},
+                                    DarkMessageDialog.Action(
+                                        getString(R.string.settings_action_clear),
+                                        DarkMessageDialog.Emphasis.DANGER,
+                                    ) {
                                         Bg.run("orientation-row-clear") {
                                             val ok = AppOrientationCompat.clearSystemOnly(pkg())
                                             activity?.runOnUiThread {
@@ -343,9 +358,9 @@ class DesktopPanelFragment : SettingsPanelFragment() {
                                                 if (ok) {
                                                     systemOn = systemOn - pkg()
                                                     refreshOri(oriShown)
-                                                    hostToast("「${entry.label}」横屏残留已清除——应用将重启")
+                                                    hostToast(getString(R.string.settings_ori_row_cleared, entry.label))
                                                 } else {
-                                                    hostToast("清除失败（Shizuku 异常）")
+                                                    hostToast(getString(R.string.settings_ori_row_clear_failed))
                                                 }
                                             }
                                         }
@@ -400,7 +415,7 @@ class DockPanelFragment : SettingsPanelFragment() {
                     val percent =
                         DockPrefs.WIDTH_MIN + widthSeek.progress * DockPrefs.WIDTH_STEP
                     DockPrefs.setWidthPercent(requireContext(), percent)
-                    hostToast("Dock 栏宽度 $percent% 已保存，下次连接起效")
+                    hostToast(getString(R.string.settings_dock_width_saved, percent))
                 }
             },
         )
@@ -505,11 +520,13 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             fixedBtn.setTextColor(tcFixed)
             seekRow.visibility = if (fixed) View.VISIBLE else View.GONE
             note.text =
-                if (fixed) {
-                    "比例=左侧（地图）卡片占主轴的百分比，范围 20%~80%；拖动中只更新数字，松手才生效（车机立即 resize）。"
-                } else {
-                    "自由模式：在车机仪表盘拖动分屏把手调整比例，松手落定并记住（下次连接沿用）。"
-                }
+                getString(
+                    if (fixed) {
+                        R.string.settings_ratio_note_fixed
+                    } else {
+                        R.string.settings_ratio_note_free
+                    },
+                )
         }
 
         fun refreshSeek() {
@@ -524,7 +541,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             DashSplitPrefs.setFixedMode(ctx, false)
             VirtualLauncher.applyDashSplitMode(ctx)
             refreshMode()
-            hostToast("卡片比例：自由（车机侧拖把手调整）")
+            hostToast(getString(R.string.settings_ratio_free_toast))
         }
         fixedBtn.setOnClickListener {
             if (DashSplitPrefs.fixedMode(ctx)) return@setOnClickListener
@@ -532,7 +549,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             VirtualLauncher.applyDashSplitMode(ctx)
             refreshMode()
             refreshSeek()
-            hostToast("卡片比例：固定（拖动条控制，松手生效）")
+            hostToast(getString(R.string.settings_ratio_fixed_toast))
         }
         seek.setOnSeekBarChangeListener(
             object : SeekBar.OnSeekBarChangeListener {
@@ -557,7 +574,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
                     DashSplitPrefs.setFixedFraction(ctx, fraction)
                     VirtualLauncher.applyFixedDashSplitFraction(ctx, fraction)
                     value.text = percentText(fraction)
-                    hostToast("卡片比例 ${percentText(fraction)} 已生效")
+                    hostToast(getString(R.string.settings_ratio_applied, percentText(fraction)))
                 }
             },
         )
@@ -596,13 +613,13 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             if (DashSplitPrefs.tapMapCardFullscreen(ctx)) return@setOnClickListener
             DashSplitPrefs.setTapMapCardFullscreen(ctx, true)
             refresh()
-            hostToast("点击地图卡片：进入全屏地图")
+            hostToast(getString(R.string.settings_tap_fullscreen_yes_toast))
         }
         noBtn.setOnClickListener {
             if (!DashSplitPrefs.tapMapCardFullscreen(ctx)) return@setOnClickListener
             DashSplitPrefs.setTapMapCardFullscreen(ctx, false)
             refresh()
-            hostToast("点击地图卡片：不切全屏（仅操作卡片内地图）")
+            hostToast(getString(R.string.settings_tap_fullscreen_no_toast))
         }
         refresh()
     }
@@ -632,7 +649,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
         if (installed.isEmpty()) {
             container.addView(
                 TextView(ctx).apply {
-                    text = "未安装白名单地图应用（高德/百度车机版、高德/百度/腾讯手机版）——可用下方「自定义应用」选任意应用"
+                    text = getString(R.string.settings_map_none_installed)
                     setTextColor(0xFF8E8E93.toInt())
                     textSize = 13f
                 },
@@ -666,7 +683,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
                 for (i in 0 until container.childCount) {
                     (container.getChildAt(i).tag as? (() -> Unit))?.invoke()
                 }
-                hostToast("默认地图：$label")
+                hostToast(getString(R.string.settings_map_default_toast, label))
             }
             row.tag = { refresh() }
             container.addView(row)
@@ -701,9 +718,9 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             )
             customName.text =
                 if (isCustom && manual != null) {
-                    "自定义应用（${appLabel(manual)}）"
+                    getString(R.string.settings_map_custom_selected, appLabel(manual))
                 } else {
-                    "自定义应用…（选任意应用作地图卡片）"
+                    getString(R.string.settings_map_custom_hint)
                 }
         }
 
@@ -718,7 +735,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
                 current = picked
                 DefaultMapPrefs.set(ctx, picked)
                 refreshAll()
-                hostToast("默认地图：${appLabel(picked)}")
+                hostToast(getString(R.string.settings_map_default_toast, appLabel(picked)))
             }
         }
         rowCustom.tag = { refreshCustom() }
@@ -741,7 +758,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             val candidates = apps.filter { it.component.packageName != pinned }
             if (candidates.isEmpty()) {
                 appPickerActive = false
-                hostToast("没有可选的应用")
+                hostToast(getString(R.string.settings_picker_no_apps))
                 return@loadApps
             }
             val themed = android.view.ContextThemeWrapper(ctx, androidx.appcompat.R.style.Theme_AppCompat)
@@ -782,12 +799,12 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             scroll.addView(list)
             androidx.appcompat.app.AlertDialog
                 .Builder(themed)
-                .setTitle("选择地图应用")
+                .setTitle(R.string.settings_map_picker_title)
                 .setView(scroll)
-                .setPositiveButton("确定") { _, _ ->
+                .setPositiveButton(R.string.settings_action_ok) { _, _ ->
                     val pkg = selectedPkg ?: return@setPositiveButton
                     onPick(pkg)
-                }.setNegativeButton("取消", null)
+                }.setNegativeButton(R.string.settings_action_cancel, null)
                 .setOnDismissListener { appPickerActive = false }
                 .show()
         }
@@ -807,7 +824,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
     private fun enterAppPicker(): Boolean {
         if (appPickerActive) return false
         appPickerActive = true
-        if (VirtualLauncher.peekCachedApps().isNullOrEmpty()) hostToast("正在加载应用列表…")
+        if (VirtualLauncher.peekCachedApps().isNullOrEmpty()) hostToast(getString(R.string.settings_picker_loading))
         return true
     }
 
@@ -826,7 +843,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
                             .setImageBitmap(AppIcons.rounded(it, iconPx))
                     }
                 }
-                findViewById<TextView>(R.id.mapOptionName).text = "音乐卡片"
+                findViewById<TextView>(R.id.mapOptionName).text = getString(R.string.settings_card_music)
             }
         val rowApp =
             layoutInflater.inflate(R.layout.item_map_option, container, false).apply {
@@ -836,7 +853,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
                             .setImageBitmap(AppIcons.rounded(it, iconPx))
                     }
                 }
-                findViewById<TextView>(R.id.mapOptionName).text = "指定应用"
+                findViewById<TextView>(R.id.mapOptionName).text = getString(R.string.settings_card_app)
             }
         // 当前固定应用展示行：app 模式且应用可用时显示图标+名称，点击重开选择器
         val rowCurrent =
@@ -855,7 +872,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             DashCardPrefs.set(ctx, mode, pkg)
             VirtualLauncher.applyDashCardChanged()
             refreshCardRows?.invoke()
-            hostToast("右侧卡片：$toastLabel")
+            hostToast(getString(R.string.settings_card_toast, toastLabel))
         }
 
         fun refresh() {
@@ -887,13 +904,13 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             }
             if (mode == DashCardPrefs.MODE_APP && !appSelected) {
                 // 提示存储的固定应用已不可用（不弹窗打断——回退是静默的）
-                rowCurrent.findViewById<TextView>(R.id.mapOptionName).text = "所选应用不可用，已回退音乐卡片"
+                rowCurrent.findViewById<TextView>(R.id.mapOptionName).text = getString(R.string.settings_card_app_unavailable)
             }
         }
         refresh()
 
         rowMusic.setOnClickListener {
-            applyMode(DashCardPrefs.MODE_MUSIC, DashCardPrefs.pinnedPackage(ctx), "音乐卡片")
+            applyMode(DashCardPrefs.MODE_MUSIC, DashCardPrefs.pinnedPackage(ctx), getString(R.string.settings_card_music))
         }
         rowApp.setOnClickListener {
             val resolved = DashCardPrefs.resolve(ctx)
@@ -931,7 +948,7 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             val candidates = apps.filter { !VirtualLauncher.isMapPackage(ctx, it.component.packageName) }
             if (candidates.isEmpty()) {
                 appPickerActive = false
-                hostToast("没有可选的应用")
+                hostToast(getString(R.string.settings_picker_no_apps))
                 return@loadApps
             }
             val themed = android.view.ContextThemeWrapper(ctx, androidx.appcompat.R.style.Theme_AppCompat)
@@ -972,15 +989,20 @@ class DashboardPanelFragment : SettingsPanelFragment() {
             scroll.addView(list)
             androidx.appcompat.app.AlertDialog
                 .Builder(themed)
-                .setTitle("选择固定应用")
+                .setTitle(R.string.settings_pinned_picker_title)
                 .setView(scroll)
-                .setPositiveButton("确定") { _, _ ->
+                .setPositiveButton(R.string.settings_action_ok) { _, _ ->
                     val pkg = selectedPkg ?: return@setPositiveButton
                     DashCardPrefs.set(ctx, DashCardPrefs.MODE_APP, pkg)
                     VirtualLauncher.applyDashCardChanged()
                     refreshCardRows?.invoke()
-                    hostToast("右侧卡片：${candidates.firstOrNull { it.component.packageName == pkg }?.label ?: pkg}")
-                }.setNegativeButton("取消", null)
+                    hostToast(
+                        getString(
+                            R.string.settings_card_toast,
+                            candidates.firstOrNull { it.component.packageName == pkg }?.label ?: pkg,
+                        ),
+                    )
+                }.setNegativeButton(R.string.settings_action_cancel, null)
                 .setOnDismissListener { appPickerActive = false }
                 .show()
         }
@@ -1004,14 +1026,14 @@ class DisplayPanelFragment : SettingsPanelFragment() {
                 .PickVisualMedia(),
         ) { uri ->
             if (uri == null) {
-                hostToast("未选择图片")
+                hostToast(getString(R.string.settings_wallpaper_none_picked))
                 return@registerForActivityResult
             }
             val ok =
                 WallpaperStore
                     .setFromUri(requireContext(), uri)
             hostToast(
-                if (ok) "壁纸已更新（会话进行中约 1 秒内上车）" else "保存失败",
+                getString(if (ok) R.string.settings_wallpaper_updated else R.string.settings_wallpaper_save_failed),
             )
         }
 
@@ -1054,7 +1076,7 @@ class DisplayPanelFragment : SettingsPanelFragment() {
             refreshScreenOff(enabled)
             // 车机屏上就能操作：立即收放，不必等下次连接
             SessionController.applyScreenOffPreference(enabled)
-            hostToast(if (enabled) "已开启：连接时物理息屏" else "已关闭：连接时只用暗幕")
+            hostToast(getString(if (enabled) R.string.settings_screen_off_on else R.string.settings_screen_off_off))
         }
         screenOffOn.setOnClickListener { applyScreenOff(true) }
         screenOffOff.setOnClickListener { applyScreenOff(false) }
@@ -1085,7 +1107,7 @@ class DisplayPanelFragment : SettingsPanelFragment() {
             refreshAlwaysOn(enabled)
             if (enabled) {
                 if (!android.provider.Settings.canDrawOverlays(ctx)) {
-                    hostToast("已开启——还需授予悬浮窗权限（回到手机首页按提示授予）")
+                    hostToast(getString(R.string.settings_always_on_need_overlay))
                 } else {
                     ScreenDimmer.attach(ctx)
                 }
@@ -1097,7 +1119,7 @@ class DisplayPanelFragment : SettingsPanelFragment() {
                     ScreenDimmer.detach()
                 }
             }
-            hostToast(if (enabled) "已开启：常亮 + 暗幕" else "已关闭：常亮 + 暗幕")
+            hostToast(getString(if (enabled) R.string.settings_always_on_on else R.string.settings_always_on_off))
         }
         alwaysOnOn.setOnClickListener { applyAlwaysOn(true) }
         alwaysOnOff.setOnClickListener { applyAlwaysOn(false) }
@@ -1117,10 +1139,9 @@ class DisplayPanelFragment : SettingsPanelFragment() {
                     ?.isRunning == true
             scaleNote.text =
                 if (runningNow) {
-                    "保存后下次连接起效；当前连接按 " +
-                        "${SessionController.activeScalePercent}% 运行"
+                    getString(R.string.settings_scale_note_running, SessionController.activeScalePercent)
                 } else {
-                    "保存后下次连接起效"
+                    getString(R.string.settings_scale_note)
                 }
         }
         refreshScaleNote()
@@ -1141,7 +1162,7 @@ class DisplayPanelFragment : SettingsPanelFragment() {
                 override fun onStopTrackingTouch(seekBar: SeekBar?) {
                     val percent = percentOf(scaleSeek.progress)
                     DisplayPrefs.setScalePercent(ctx, percent)
-                    hostToast("分辨率 $percent% 已保存，下次连接起效")
+                    hostToast(getString(R.string.settings_scale_saved, percent))
                     refreshScaleNote()
                 }
             },
@@ -1174,7 +1195,7 @@ class DisplayPanelFragment : SettingsPanelFragment() {
             val live =
                 SessionController.videoSender
                     ?.isRunning == true
-            hostToast("帧率已切换为 ${fps}fps${if (live) "（实时生效）" else ""}")
+            hostToast(getString(if (live) R.string.settings_fps_switched_live else R.string.settings_fps_switched, fps))
             if (live) SessionController.activeTargetFps = fps
         }
         fps30.setOnClickListener { applyFps(30) }
@@ -1191,15 +1212,19 @@ class DisplayPanelFragment : SettingsPanelFragment() {
         }
 
         data class BaselineRow(
-            val label: String,
+            @StringRes val labelRes: Int,
             val getter: (Context) -> Int,
             val setter: (Context, Int) -> Unit,
         )
         val rows =
             listOf(
-                BaselineRow("应用屏", DisplayPrefs::appDisplayBaseline, DisplayPrefs::setAppDisplayBaseline),
-                BaselineRow("地图屏", DisplayPrefs::mapDisplayBaseline, DisplayPrefs::setMapDisplayBaseline),
-                BaselineRow("固定应用屏", DisplayPrefs::pinnedDisplayBaseline, DisplayPrefs::setPinnedDisplayBaseline),
+                BaselineRow(R.string.settings_baseline_app, DisplayPrefs::appDisplayBaseline, DisplayPrefs::setAppDisplayBaseline),
+                BaselineRow(R.string.settings_baseline_map, DisplayPrefs::mapDisplayBaseline, DisplayPrefs::setMapDisplayBaseline),
+                BaselineRow(
+                    R.string.settings_baseline_pinned,
+                    DisplayPrefs::pinnedDisplayBaseline,
+                    DisplayPrefs::setPinnedDisplayBaseline,
+                ),
             )
         val tierLabels = listOf("mdpi", "hdpi", "xhdpi", "xxhdpi")
         rows.forEach { rowDef ->
@@ -1218,7 +1243,7 @@ class DisplayPanelFragment : SettingsPanelFragment() {
                 }
             row.addView(
                 TextView(ctx).apply {
-                    text = rowDef.label
+                    text = getString(rowDef.labelRes)
                     setTextColor(0xFFF5F5F7.toInt())
                     textSize = 13f
                     layoutParams =
@@ -1268,7 +1293,7 @@ class DisplayPanelFragment : SettingsPanelFragment() {
                 seg.setOnClickListener {
                     rowDef.setter(ctx, tier)
                     refreshBaselineRows()
-                    hostToast("${rowDef.label}密度基准：${tierLabels[index]}（下次连接生效）")
+                    hostToast(getString(R.string.settings_baseline_toast, getString(rowDef.labelRes), tierLabels[index]))
                 }
             }
             row.addView(segmentsBox)
@@ -1299,7 +1324,7 @@ class DisplayPanelFragment : SettingsPanelFragment() {
         }
         view.findViewById<TextView>(R.id.btnWallpaperReset).setOnClickListener {
             val ok = WallpaperStore.resetToDefault(requireContext())
-            hostToast(if (ok) "已恢复默认壁纸" else "恢复失败")
+            hostToast(getString(if (ok) R.string.settings_wallpaper_reset_done else R.string.settings_wallpaper_reset_failed))
         }
     }
 }

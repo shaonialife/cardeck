@@ -36,7 +36,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="CarDeck"
+                        android:text="@string/layout_main_brand"
                         android:textColor="#EDF3F3"
                         android:textSize="21sp"
                         android:textStyle="bold" />
@@ -51,7 +51,7 @@
                         android:gravity="center_vertical"
                         android:textColor="#7C8B8B"
                         android:textSize="11.5sp"
-                        android:text="设备检测中" />
+                        android:text="@string/layout_main_device_checking" />
                 </LinearLayout>
 
                 <TextView
@@ -64,7 +64,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
-                    android:text="车机服务在线"
+                    android:text="@string/layout_main_hu_service_online"
                     android:textColor="@color/m3_on_var"
                     android:textSize="11.5sp"
                     android:textStyle="bold" />
@@ -140,7 +140,7 @@
                             android:layout_width="38dp"
                             android:layout_height="38dp"
                             android:layout_gravity="center"
-                            android:contentDescription="车机"
+                            android:contentDescription="@string/layout_main_head_unit_cd"
                             android:src="@drawable/ic_car" />
                     </FrameLayout>
 
@@ -151,25 +151,25 @@
                         android:layout_gravity="center_horizontal|bottom"
                         android:layout_marginBottom="10dp"
                         android:letterSpacing="0.22"
-                        android:text="CARDECK"
+                        android:text="@string/layout_main_brand_caps"
                         android:textColor="#5C6B6B"
                         android:textSize="10sp"
                         android:textStyle="bold" />
                 </FrameLayout>
 
-                <!-- 状态行：状态字 + 残留屏清理入口（检测到残留且用户暂缓时出现） -->
-                <LinearLayout
+                <!-- 状态行：状态字 + 残留屏清理入口（检测到残留且用户暂缓时出现）。
+                     流式行：译文较长时按钮换到状态字下方（居中），不被挤成竖排。 -->
+                <io.github.shaonialife.cardeck.ui.WrapRowLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:textAlignment="center">
 
                     <TextView
                         android:id="@+id/heroStateText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="未连接"
+                        android:text="@string/layout_main_not_connected"
                         android:textColor="#EDF4F4"
                         android:textSize="25sp"
                         android:textStyle="bold" />
@@ -184,12 +184,13 @@
                         android:paddingTop="5dp"
                         android:paddingEnd="11dp"
                         android:paddingBottom="5dp"
-                        android:text="清理残留屏"
+                        android:maxLines="1"
+                        android:text="@string/layout_main_clean_leftover_displays"
                         android:textColor="#FFB4AB"
                         android:textSize="11.5sp"
                         android:textStyle="bold"
                         android:visibility="gone" />
-                </LinearLayout>
+                </io.github.shaonialife.cardeck.ui.WrapRowLayout>
 
                 <TextView
                     android:id="@+id/heroSubline"
@@ -198,7 +199,7 @@
                     android:layout_marginTop="7dp"
                     android:gravity="center"
                     android:maxWidth="300dp"
-                    android:text="与车机蓝牙完成配对后，点击下方按钮发起无线连接"
+                    android:text="@string/layout_main_hero_hint"
                     android:textColor="@color/m3_on_var"
                     android:textSize="12.5sp" />
 
@@ -218,7 +219,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="分辨率 100% · 30/30 fps"
+                    android:text="@string/layout_main_hero_stats"
                     android:textColor="#8E8E93"
                     android:textSize="11.5sp"
                     android:visibility="gone" />
@@ -239,7 +240,7 @@
                         android:id="@+id/ctaIcon"
                         android:layout_width="19dp"
                         android:layout_height="19dp"
-                        android:contentDescription="操作"
+                        android:contentDescription="@string/layout_main_action_cd"
                         android:src="@drawable/ic_play" />
 
                     <TextView
@@ -248,7 +249,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="9dp"
                         android:letterSpacing="0.06"
-                        android:text="启动连接"
+                        android:text="@string/layout_main_start_connection"
                         android:textColor="@color/m3_on_primary"
                         android:textSize="15.5sp"
                         android:textStyle="bold" />
@@ -265,7 +266,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="13dp"
                     android:paddingEnd="13dp"
-                    android:text="车机侧声音 · 开启"
+                    android:text="@string/layout_main_hu_audio_on"
                     android:textColor="@color/m3_on_var"
                     android:textSize="11.5sp"
                     android:textStyle="bold"
@@ -300,7 +301,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:letterSpacing="0.06"
-                        android:text="连接准备"
+                        android:text="@string/layout_main_prep_title"
                         android:textColor="#8FA09F"
                         android:textSize="12.5sp"
                         android:textStyle="bold" />
@@ -314,7 +315,7 @@
                         android:paddingTop="2dp"
                         android:paddingEnd="9dp"
                         android:paddingBottom="2dp"
-                        android:text="0/3"
+                        android:text="@string/layout_main_prep_progress"
                         android:textColor="#6FC4CF"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -342,7 +343,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Shizuku"
+                            android:contentDescription="@string/layout_main_shizuku"
                             android:src="@drawable/ic_shizuku_shield" />
                     </FrameLayout>
 
@@ -356,7 +357,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Shizuku"
+                            android:text="@string/layout_main_shizuku"
                             android:textColor="@color/m3_on_surface"
                             android:textSize="14.5sp"
                             android:textStyle="bold" />
@@ -366,7 +367,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="检查中…"
+                            android:text="@string/layout_main_checking"
                             android:textColor="@color/m3_on_var"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -380,7 +381,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="10dp"
                         android:paddingBottom="4dp"
-                        android:text="就绪"
+                        android:text="@string/layout_main_ready"
                         android:textColor="@color/m3_ok"
                         android:textSize="11.5sp"
                         android:textStyle="bold" />
@@ -411,7 +412,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="蓝牙"
+                            android:contentDescription="@string/layout_main_bluetooth_cd"
                             android:src="@drawable/ic_bluetooth" />
                     </FrameLayout>
 
@@ -422,17 +423,17 @@
                         android:layout_weight="1"
                         android:orientation="vertical">
 
-                        <!-- 标题行：标题 + 目标选择按钮（靠标题排布，避免与右侧徽标拥挤） -->
-                        <LinearLayout
+                        <!-- 标题行：标题 + 目标选择按钮（靠标题排布，避免与右侧徽标拥挤）。
+                             用流式行：放得下时同一行（中文），放不下时按钮整体换到标题下方——
+                             译文更长或屏幕较窄（如 1080px）时，横向 LinearLayout 会把按钮挤成竖排单字。 -->
+                        <io.github.shaonialife.cardeck.ui.WrapRowLayout
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
+                            android:layout_height="wrap_content">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="蓝牙配对"
+                                android:text="@string/layout_main_bt_pairing"
                                 android:textColor="@color/m3_on_surface"
                                 android:textSize="14.5sp"
                                 android:textStyle="bold" />
@@ -449,18 +450,19 @@
                                 android:paddingTop="4dp"
                                 android:paddingEnd="10dp"
                                 android:paddingBottom="4dp"
-                                android:text="选择设备"
+                                android:maxLines="1"
+                                android:text="@string/layout_main_select_device"
                                 android:textColor="@color/m3_primary"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
-                        </LinearLayout>
+                        </io.github.shaonialife.cardeck.ui.WrapRowLayout>
 
                         <TextView
                             android:id="@+id/btDesc"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="与车机蓝牙配对后 · 连接自动回连"
+                            android:text="@string/layout_main_bt_pairing_desc"
                             android:textColor="@color/m3_on_var"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -474,7 +476,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="10dp"
                         android:paddingBottom="4dp"
-                        android:text="就绪"
+                        android:text="@string/layout_main_ready"
                         android:textColor="@color/m3_ok"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -505,7 +507,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="热点"
+                            android:contentDescription="@string/layout_main_hotspot_cd"
                             android:src="@drawable/ic_wifi" />
                     </FrameLayout>
 
@@ -519,7 +521,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="车机热点"
+                            android:text="@string/layout_main_hu_hotspot"
                             android:textColor="@color/m3_on_surface"
                             android:textSize="14.5sp"
                             android:textStyle="bold" />
@@ -552,7 +554,7 @@
                         android:paddingTop="9dp"
                         android:paddingEnd="12dp"
                         android:paddingBottom="9dp"
-                        android:text="去连接"
+                        android:text="@string/layout_main_go_connect"
                         android:textColor="@color/m3_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -584,7 +586,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="声音"
+                            android:contentDescription="@string/layout_main_audio_cd"
                             android:src="@drawable/ic_speaker" />
                     </FrameLayout>
 
@@ -598,7 +600,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="车机侧声音"
+                            android:text="@string/layout_main_hu_audio"
                             android:textColor="@color/m3_on_surface"
                             android:textSize="14.5sp"
                             android:textStyle="bold" />
@@ -608,7 +610,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="需要「投屏」权限，可选 · 关闭时车机无声音"
+                            android:text="@string/layout_main_hu_audio_desc"
                             android:textColor="@color/m3_on_var"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -638,7 +640,7 @@
                     android:layout_height="wrap_content"
                     android:paddingTop="14dp"
                     android:letterSpacing="0.06"
-                    android:text="车机显示"
+                    android:text="@string/layout_main_hu_display_section"
                     android:textColor="#8FA09F"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
@@ -671,7 +673,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="假息屏"
+                            android:contentDescription="@string/layout_main_fake_screen_off_cd"
                             android:src="@drawable/ic_moon" />
                     </FrameLayout>
 
@@ -685,7 +687,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="立即息屏"
+                            android:text="@string/layout_main_screen_off_now"
                             android:textColor="@color/m3_on_surface"
                             android:textSize="14.5sp"
                             android:textStyle="bold" />
@@ -694,7 +696,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="点击手机屏幕任意处恢复"
+                            android:text="@string/layout_main_screen_off_desc"
                             android:textColor="@color/m3_on_var"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -702,7 +704,7 @@
                     <ImageView
                         android:layout_width="22dp"
                         android:layout_height="22dp"
-                        android:contentDescription="进入"
+                        android:contentDescription="@string/layout_main_enter_cd"
                         android:src="@drawable/ic_chev_right" />
                 </LinearLayout>
 
@@ -735,7 +737,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:contentDescription="横屏"
+                        android:contentDescription="@string/layout_main_landscape_cd"
                         android:src="@drawable/ic_menu_grid" />
                 </FrameLayout>
 
@@ -749,7 +751,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="车机设置"
+                        android:text="@string/layout_main_hu_settings"
                         android:textColor="@color/m3_on_surface"
                         android:textSize="14.5sp"
                         android:textStyle="bold" />
@@ -758,7 +760,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="桌面应用 · 应用横屏 · dock 栏 · 仪表盘"
+                        android:text="@string/layout_main_hu_settings_desc"
                         android:textColor="@color/m3_on_var"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -766,7 +768,7 @@
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:contentDescription="进入"
+                    android:contentDescription="@string/layout_main_enter_cd"
                     android:src="@drawable/ic_chev_right" />
             </LinearLayout>
 
@@ -806,7 +808,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="终端"
+                            android:contentDescription="@string/layout_main_terminal_cd"
                             android:src="@drawable/ic_terminal" />
                     </FrameLayout>
 
@@ -820,7 +822,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Shell 全局状态"
+                            android:text="@string/layout_main_shell_state_title"
                             android:textColor="@color/m3_on_surface"
                             android:textSize="14.5sp"
                             android:textStyle="bold" />
@@ -829,7 +831,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="letterbox / 虚拟屏 / wm 覆盖 —— 调试排查用"
+                            android:text="@string/layout_main_shell_state_desc"
                             android:textColor="@color/m3_on_var"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -838,7 +840,7 @@
                         android:id="@+id/advChevron"
                         android:layout_width="22dp"
                         android:layout_height="22dp"
-                        android:contentDescription="展开"
+                        android:contentDescription="@string/layout_main_expand_cd"
                         android:src="@drawable/ic_chev_down" />
                 </LinearLayout>
 
@@ -858,7 +860,7 @@
                         android:background="@drawable/bg_console"
                         android:fontFamily="monospace"
                         android:padding="12dp"
-                        android:text="(点「刷新」读取)"
+                        android:text="@string/layout_main_shell_state_placeholder"
                         android:textColor="@color/m3_mono_dim"
                         android:textIsSelectable="true"
                         android:textSize="11sp" />
@@ -884,7 +886,7 @@
                             <ImageView
                                 android:layout_width="15dp"
                                 android:layout_height="15dp"
-                                android:contentDescription="刷新"
+                                android:contentDescription="@string/layout_main_refresh"
                                 android:src="@drawable/ic_refresh" />
 
                             <TextView
@@ -892,7 +894,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="7dp"
                                 android:letterSpacing="0.03"
-                                android:text="刷新"
+                                android:text="@string/layout_main_refresh"
                                 android:textColor="@color/m3_on_sec_container"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -913,7 +915,7 @@
                             <ImageView
                                 android:layout_width="15dp"
                                 android:layout_height="15dp"
-                                android:contentDescription="复位"
+                                android:contentDescription="@string/layout_main_reset_cd"
                                 android:src="@drawable/ic_restart" />
 
                             <TextView
@@ -921,7 +923,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="7dp"
                                 android:letterSpacing="0.03"
-                                android:text="复位默认"
+                                android:text="@string/layout_main_reset_defaults"
                                 android:textColor="@color/m3_on_err_container"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -966,7 +968,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="日志"
+                            android:contentDescription="@string/layout_main_log_cd"
                             android:src="@drawable/ic_doc" />
                     </FrameLayout>
 
@@ -980,7 +982,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="运行日志"
+                            android:text="@string/layout_main_runtime_log"
                             android:textColor="@color/m3_on_surface"
                             android:textSize="14.5sp"
                             android:textStyle="bold" />
@@ -989,7 +991,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="最近日志 · 可复制反馈问题"
+                            android:text="@string/layout_main_runtime_log_desc"
                             android:textColor="@color/m3_on_var"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -998,7 +1000,7 @@
                         android:id="@+id/logChevron"
                         android:layout_width="22dp"
                         android:layout_height="22dp"
-                        android:contentDescription="展开"
+                        android:contentDescription="@string/layout_main_expand_cd"
                         android:src="@drawable/ic_chev_down" />
                 </LinearLayout>
 
@@ -1021,7 +1023,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="4dp"
-                            android:text="监听日志"
+                            android:text="@string/layout_main_watch_log"
                             android:textColor="@color/m3_on_var"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -1044,7 +1046,7 @@
                             android:layout_width="36dp"
                             android:layout_height="36dp"
                             android:background="@drawable/bg_ripple_circle"
-                            android:contentDescription="清除日志"
+                            android:contentDescription="@string/layout_main_clear_log_cd"
                             android:padding="9dp"
                             android:src="@drawable/ic_trash" />
 
@@ -1054,7 +1056,7 @@
                             android:layout_height="36dp"
                             android:layout_marginStart="4dp"
                             android:background="@drawable/bg_ripple_circle"
-                            android:contentDescription="复制日志"
+                            android:contentDescription="@string/layout_main_copy_log_cd"
                             android:padding="9dp"
                             android:src="@drawable/ic_copy" />
 
@@ -1064,7 +1066,7 @@
                             android:layout_height="36dp"
                             android:layout_marginStart="4dp"
                             android:background="@drawable/bg_ripple_circle"
-                            android:contentDescription="导出日志文件"
+                            android:contentDescription="@string/layout_main_export_log_cd"
                             android:padding="9dp"
                             android:src="@drawable/ic_export" />
                     </LinearLayout>
@@ -1095,7 +1097,7 @@
                             android:layout_gravity="bottom|end"
                             android:layout_margin="8dp"
                             android:background="@drawable/bg_icon_tile"
-                            android:contentDescription="跳到底部"
+                            android:contentDescription="@string/layout_main_scroll_bottom_cd"
                             android:elevation="4dp"
                             android:padding="7dp"
                             android:src="@drawable/ic_chev_down"
@@ -1130,7 +1132,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:contentDescription="免责声明"
+                        android:contentDescription="@string/layout_main_disclaimer"
                         android:src="@drawable/ic_info_circle" />
                 </FrameLayout>
 
@@ -1144,7 +1146,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="免责声明"
+                        android:text="@string/layout_main_disclaimer"
                         android:textColor="@color/m3_on_surface"
                         android:textSize="14.5sp"
                         android:textStyle="bold" />
@@ -1153,7 +1155,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="测试范围 · 驾驶风险 · 系统权限"
+                        android:text="@string/layout_main_disclaimer_desc"
                         android:textColor="@color/m3_on_var"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -1161,7 +1163,7 @@
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:contentDescription="进入"
+                    android:contentDescription="@string/layout_main_enter_cd"
                     android:src="@drawable/ic_chev_right" />
             </LinearLayout>
 
@@ -1192,7 +1194,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:contentDescription="远程调试"
+                        android:contentDescription="@string/layout_main_remote_debug"
                         android:src="@drawable/ic_remote_debug" />
                 </FrameLayout>
 
@@ -1206,7 +1208,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="远程调试"
+                        android:text="@string/layout_main_remote_debug"
                         android:textColor="@color/m3_on_surface"
                         android:textSize="14.5sp"
                         android:textStyle="bold" />
@@ -1215,7 +1217,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="服务器地址 · 配对码 · 日志上报"
+                        android:text="@string/layout_main_remote_debug_desc"
                         android:textColor="@color/m3_on_var"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -1223,7 +1225,7 @@
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:contentDescription="进入"
+                    android:contentDescription="@string/layout_main_enter_cd"
                     android:src="@drawable/ic_chev_right" />
             </LinearLayout>
 
@@ -1232,7 +1234,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="连接由前台服务保活 · 退出本界面不影响会话"
+                android:text="@string/layout_main_footer"
                 android:textColor="#576767"
                 android:textSize="11sp" />
 

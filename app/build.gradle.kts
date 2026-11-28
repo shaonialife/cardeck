@@ -178,6 +178,8 @@ android {
         // android 调用在 JVM 上返回默认值即可（否则 "not mocked" 直接炸）
         unitTests.isReturnDefaultValues = true
         unitTests.all { test ->
+            // i18n 资源一致性测试直接读 res/：只改 XML 时也要重跑
+            test.inputs.dir("src/main/res").withPathSensitivity(org.gradle.api.tasks.PathSensitivity.RELATIVE)
             // 快速集开关（2026-10-25）：-Dtest.quick=true 跳过重放回归（BtLinkReplayTest
             // 单类 240s，占全量 89%）——实验迭代期用，提交前必须跑一次全量（无 -D 即全量）
             if (System.getProperty("test.quick") == "true") {

@@ -21,7 +21,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="11dp"
-            android:text="仪表盘地图屏使用的地图应用，选中即生效。"
+            android:text="@string/layout_map_app_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -36,7 +36,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="11dp"
-            android:text="右侧卡片：仪表盘另一侧的卡片内容。固定应用以手机侧密度独立成屏，点桌面图标可全屏；切换实时生效。"
+            android:text="@string/layout_map_right_card_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -51,7 +51,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="11dp"
-            android:text="左右卡片比例：自由 = 车机侧拖动分屏把手调整（现状）；固定 = 比例锁定，由下方拖动条控制，松手才生效（车机侧把手隐藏）。"
+            android:text="@string/layout_map_ratio_mode_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -71,7 +71,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="自由"
+                android:text="@string/layout_map_ratio_free"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -86,7 +86,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="固定"
+                android:text="@string/layout_map_ratio_fixed"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -123,7 +123,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="比例=左侧（地图）卡片占主轴的百分比，范围 20%~80%；拖动中只更新数字，松手才生效（车机立即 resize）。"
+            android:text="@string/layout_map_ratio_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -132,7 +132,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="11dp"
-            android:text="点击地图卡片：是 = 轻点地图卡片进入全屏地图（现状）；否 = 轻点不切全屏，仅操作卡片内地图。"
+            android:text="@string/layout_map_tap_fullscreen_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -152,7 +152,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="是"
+                android:text="@string/layout_map_yes"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -167,7 +167,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="否"
+                android:text="@string/layout_map_no"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />

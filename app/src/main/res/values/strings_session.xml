@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_hint_connect_cancelled">已取消连接</string>
+    <string name="session_hint_hotspot_lost">车机热点已断开（%1$s）</string>
+    <string name="session_toast_hotspot_lost">车机热点 \"%1$s\" 已断开——请重新启动连接</string>
+    <string name="session_hint_bt_ready_waiting">蓝牙就绪，等待车机回连…</string>
+    <string name="session_hint_got_credentials">拿到车机热点凭据，绑定 WiFi…</string>
+    <string name="session_hint_bind_failed_reconnect">已连上车机热点但未能绑定网络——请重新连接</string>
+    <string name="session_hint_silent_joining">正在静默连接车机热点 %1$s…</string>
+    <string name="session_hint_switching">正在切换到车机热点 %1$s…</string>
+    <string name="session_hint_joining_app_network">正在加入车机热点 %1$s…（不影响移动数据）</string>
+    <string name="session_hint_confirm_system_dialog">请在系统弹窗中确认连接车机热点</string>
+    <string name="session_hint_joined">已加入车机热点</string>
+    <string name="session_dialog_saved_title">已保存该车机热点</string>
+    <string name="session_dialog_saved_message">系统里保存过 \"%1$s\"。保留会让手机在进入范围时自动连接它，若该热点没有互联网，可能导致手机无法使用移动数据。\n\n「清除」只是不再自动连接，不影响本次使用；如果车机热点本身提供网络，选「保留」。</string>
+    <string name="session_dialog_saved_forget">清除保存</string>
+    <string name="session_dialog_saved_keep">保留</string>
+    <string name="session_dialog_wifi_off_title">WiFi 未开启</string>
+    <string name="session_dialog_wifi_off_message">连接车机热点需要打开手机 WLAN。是否打开 WLAN 设置？</string>
+    <string name="session_action_open_wifi_settings">打开 WLAN 设置</string>
+    <string name="session_action_cancel">取消</string>
+    <string name="session_toast_turn_on_wifi">请在 WLAN 设置中打开 WiFi 开关</string>
+    <string name="session_hint_cancelled_wifi_required">已取消——连接车机热点需要开启 WLAN</string>
+    <string name="session_hint_wifi_off_required">WiFi 未开启——连接车机热点需要开启 WLAN</string>
+    <string name="session_hint_waiting_wifi_on">等待打开 WLAN（最长 120 秒，取消连接可中止）</string>
+    <string name="session_hint_wifi_off_cannot_connect">WiFi 未开启——无法连接车机热点</string>
+    <string name="session_dialog_join_failed_title">未能加入车机热点</string>
+    <string name="session_dialog_join_failed_message">自动加入 \"%1$s\" 没有成功（热点可能不在范围内，或系统拒绝了连接）。\n\n「重试」会再自动加入一次（先走免弹窗的静默路径，仍不行才会弹系统确认框）；也可以到 WLAN 设置手动连接（密码已复制到剪贴板）。</string>
+    <string name="session_action_retry">重试</string>
+    <string name="session_hint_join_failed_manual">未能加入车机热点——请到 WLAN 设置手动连接</string>
+    <string name="session_hint_join_failed_reconnect">未能加入车机热点——请重新连接</string>
+    <string name="session_hint_connect_in_settings">请在 WLAN 设置中连接 %1$s…</string>
+    <string name="session_hint_not_connected_aborted">尚未连接 %1$s——自动加入已中止</string>
+    <string name="session_hint_not_on_hotspot">手机不在车机热点——请到 WLAN 设置加入 %1$s</string>
+    <string name="session_dialog_join_title">连接车机热点</string>
+    <string name="session_dialog_join_message">将自动加入 \"%1$s\" 热点。该热点无互联网，系统可能自动切回原 WiFi。\n\n出现断连时，请到 WLAN 设置中主动连接 \"%1$s\"（手动连接不会被切回）。</string>
+    <string name="session_action_continue_auto_join">继续自动加入</string>
+    <string name="session_hint_auto_joining">正在自动加入车机热点 %1$s…</string>
+    <string name="session_hint_auto_join_failed">自动加入热点失败——请到 WLAN 设置加入 %1$s</string>
+    <string name="session_hint_joining_may_switch_back">正在加入车机热点 %1$s…若被切回原 WiFi，请在 WLAN 中手动连接</string>
+    <string name="session_hint_cannot_stay_on_hotspot">未能在热点驻留——请到 WLAN 设置手动连接 %1$s</string>
+    <string name="session_toast_cannot_stay_on_hotspot">未能在热点驻留——请到 WLAN 设置中主动连接 %1$s</string>
+    <string name="session_hint_bind_network_failed">未能绑定车机热点 %1$s 的网络通道</string>
+    <string name="session_hint_endpoint_no_wifi">车机端点缺少热点信息（0x4301 组1），等待重发…</string>
+    <string name="session_hint_bt_connected_resolving">蓝牙已连上车机，解析热点地址…</string>
+    <string name="session_hint_airplay_connecting">AirPlay 连接中…</string>
+    <string name="session_hint_carplay_setup">建立 CarPlay 会话…</string>
+    <string name="session_hint_setup_rejected">接收端拒绝了会话建立（SETUP 未通过）</string>
+    <string name="session_toast_setup_rejected">接收端拒绝了会话建立（SETUP）——请查看日志中的 deviceID 提示</string>
+    <string name="session_hint_waiting_phone_join">等待手机加入车机热点 %1$s…</string>
+    <string name="session_toast_not_joined_hotspot">未连上车机热点 \"%1$s\"——请到 WLAN 设置中主动连接</string>
+    <plurals name="session_toast_password_copied">
+        <item quantity="other">热点密码已复制（%1$d 位）——粘贴到密码框即可</item>
+    </plurals>
+</resources>

@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import io.github.shaonialife.cardeck.MainActivity
+import io.github.shaonialife.cardeck.R
 import io.github.shaonialife.cardeck.SessionController
 import io.github.shaonialife.cardeck.audio.AudioPref
 import io.github.shaonialife.cardeck.audio.SilentProjectionActivity
@@ -136,7 +137,7 @@ class CarPlayService : Service() {
                     // 提示先行（2026-11-20 用户要求）：后台自动连接要弹投屏授权窗，
                     // 通知条/英雄卡先说明原因，避免用户疑惑
                     if (mediaProjection == null) {
-                        val hint = "车机声音需要投屏授权——请在弹出的窗口点「立即开始」"
+                        val hint = app.getString(R.string.core_service_hint_projection_needed)
                         SessionController.phaseHint = hint
                         ConnectingBanner.holdStatus(hint)
                     }
@@ -273,10 +274,10 @@ class CarPlayService : Service() {
             manager.createNotificationChannel(
                 NotificationChannel(
                     CHANNEL_ID,
-                    "CarDeck 连接",
+                    getString(R.string.core_service_channel_name),
                     NotificationManager.IMPORTANCE_LOW,
                 ).apply {
-                    description = "保持与车机的连接"
+                    description = getString(R.string.core_service_channel_description)
                     setShowBadge(false)
                 },
             )
@@ -294,8 +295,8 @@ class CarPlayService : Service() {
         return NotificationCompat
             .Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_data_bluetooth)
-            .setContentTitle("CarDeck 运行中")
-            .setContentText("正在保持与车机的连接，点开应用可查看日志")
+            .setContentTitle(getString(R.string.core_service_notification_title))
+            .setContentText(getString(R.string.core_service_notification_text))
             .setContentIntent(contentIntent)
             .setAutoCancel(false)
             .setOngoing(true)

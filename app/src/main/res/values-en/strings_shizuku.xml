@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shizuku_guidance_not_installed_title">Install Shizuku first</string>
+    <string name="shizuku_guidance_not_installed_message">Connecting to the head unit relies on the shell permission provided by Shizuku: creating virtual displays, injecting touches and reading window state all go through it.\n\nAny of these implementations works: Shizuku (official, no root, started via ADB / wireless debugging), Sui (official root version, Magisk module), Shizuku+ (community fork). After installing and starting the service, come back here and tap “Check again”.</string>
+    <string name="shizuku_guidance_not_running_title">Shizuku service not running</string>
+    <string name="shizuku_guidance_not_running_message">A Shizuku implementation is installed, but its service is not running right now, so connecting will fail (no picture on the head unit, touch unavailable).\n\nOpen the corresponding app to start the service (official Shizuku must be started again after each phone reboot; Sui runs as a Magisk module and usually starts at boot, so if it is not running, check that the module is enabled), then come back and tap “Check again”.</string>
+    <string name="shizuku_guidance_not_running_action">Open Shizuku</string>
+    <string name="shizuku_guidance_unauthorized_title">CarDeck is not authorized to use Shizuku</string>
+    <string name="shizuku_guidance_unauthorized_message">The Shizuku service is running, but this app has not been authorized yet, so connecting will fail (no picture on the head unit, touch unavailable).\n\nTap “Request access” and then “Allow” in the window that appears. If you denied it before, go to the Shizuku app → “Authorized apps” and allow this app manually.</string>
+    <string name="shizuku_guidance_unauthorized_action">Request access</string>
+    <string name="shizuku_guidance_ready_title">Shizuku ready</string>
+</resources>

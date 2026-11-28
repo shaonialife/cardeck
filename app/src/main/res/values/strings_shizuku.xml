@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shizuku 未就绪引导（ShizukuGate.guidanceRes，按状态取用） -->
+    <string name="shizuku_guidance_not_installed_title">需要先安装 Shizuku</string>
+    <string name="shizuku_guidance_not_installed_message">连接车机依赖 Shizuku 提供的 shell 权限：创建虚拟屏、注入触摸、读取窗口状态都要经过它。\n\n以下任一实现均可：Shizuku（官方，免 root，ADB / 无线调试启动）、Sui（官方 root 版，Magisk 模块）、Shizuku+（社区分支）。安装并启动服务后，回到这里点「重试检查」。</string>
+    <string name="shizuku_guidance_not_running_title">Shizuku 服务未运行</string>
+    <string name="shizuku_guidance_not_running_message">已安装 Shizuku 系实现，但服务当前没有运行，此时连接会失败（车机没有画面、触摸也不可用）。\n\n请打开对应的 App 启动服务（官方 Shizuku 手机重启后需重新启动一次；Sui 走 Magisk 模块通常开机自启，未运行请检查模块是否启用），然后回来点「重试检查」。</string>
+    <string name="shizuku_guidance_not_running_action">打开 Shizuku</string>
+    <string name="shizuku_guidance_unauthorized_title">未授权本应用使用 Shizuku</string>
+    <string name="shizuku_guidance_unauthorized_message">Shizuku 服务已在运行，但本应用还没有获得授权，此时连接会失败（车机没有画面、触摸也不可用）。\n\n点「请求授权」并在弹出的窗口中点「允许」；若之前拒绝过，请到 Shizuku App →「授权应用」里手动允许本应用。</string>
+    <string name="shizuku_guidance_unauthorized_action">请求授权</string>
+    <string name="shizuku_guidance_ready_title">Shizuku 就绪</string>
+</resources>

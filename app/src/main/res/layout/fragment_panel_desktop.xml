@@ -20,7 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="「横屏」开启后竖屏应用在车机横屏全屏显示，下次连接自动生效；切换时会立即重启该应用（未保存的界面状态会丢失）。"
+        android:text="@string/layout_desktop_landscape_hint"
         android:textColor="#FF8E8E93"
         android:textSize="11.5sp" />
 
@@ -81,7 +81,7 @@
             android:ellipsize="end"
             android:gravity="center"
             android:maxLines="1"
-            android:text="横屏"
+            android:text="@string/layout_desktop_col_landscape"
             android:textColor="#FF8E8E93"
             android:textSize="10sp" />
 
@@ -91,7 +91,7 @@
             android:ellipsize="end"
             android:gravity="center"
             android:maxLines="1"
-            android:text="桌面"
+            android:text="@string/layout_desktop_col_home"
             android:textColor="#FF8E8E93"
             android:textSize="10sp" />
     </LinearLayout>
@@ -108,7 +108,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:gravity="center"
-            android:text="正在读取应用列表…"
+            android:text="@string/layout_desktop_loading"
             android:textColor="#7C8B8B"
             android:textSize="12.5sp" />
 

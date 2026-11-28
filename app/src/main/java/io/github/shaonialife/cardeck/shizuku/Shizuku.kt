@@ -6,6 +6,8 @@ import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.os.IBinder
 import android.util.Log
+import androidx.annotation.StringRes
+import io.github.shaonialife.cardeck.R
 import io.github.shaonialife.cardeck.util.Bg
 import moe.shizuku.server.IShizukuService
 import java.io.FileInputStream
@@ -116,53 +118,61 @@ object ShizukuGate {
     }
 
     /**
-     * 未就绪时的引导文案（纯函数，可单测）。
+     * 未就绪时的引导（纯函数，可单测）：返回资源 id，由 UI 用自己的 Context 取文案。
      *
      * 三种未就绪状态的**处置方式完全不同**（装/启动/授权），混成一句
      * 「Shizuku 未就绪」用户无从下手——这是共享给朋友后最容易被问住的地方。
      */
-    internal fun guidanceOf(state: State): ShizukuGuidance =
+    internal fun guidanceRes(state: State): ShizukuGuidanceRes =
         when (state) {
             State.NOT_INSTALLED ->
-                ShizukuGuidance(
-                    title = "需要先安装 Shizuku",
-                    message =
-                        "连接车机依赖 Shizuku 提供的 shell 权限：创建虚拟屏、注入触摸、" +
-                            "读取窗口状态都要经过它。\n\n" +
-                            "以下任一实现均可：Shizuku（官方，免 root，ADB / 无线调试启动）、" +
-                            "Sui（官方 root 版，Magisk 模块）、Shizuku+（社区分支）。" +
-                            "安装并启动服务后，回到这里点「重试检查」。",
+                ShizukuGuidanceRes(
+                    title = R.string.shizuku_guidance_not_installed_title,
+                    message = R.string.shizuku_guidance_not_installed_message,
                     primaryLabel = null,
                 )
 
             State.NOT_RUNNING ->
-                ShizukuGuidance(
-                    title = "Shizuku 服务未运行",
-                    message =
-                        "已安装 Shizuku 系实现，但服务当前没有运行，此时连接会失败" +
-                            "（车机没有画面、触摸也不可用）。\n\n" +
-                            "请打开对应的 App 启动服务（官方 Shizuku 手机重启后需重新启动一次；" +
-                            "Sui 走 Magisk 模块通常开机自启，未运行请检查模块是否启用），" +
-                            "然后回来点「重试检查」。",
-                    primaryLabel = "打开 Shizuku",
+                ShizukuGuidanceRes(
+                    title = R.string.shizuku_guidance_not_running_title,
+                    message = R.string.shizuku_guidance_not_running_message,
+                    primaryLabel = R.string.shizuku_guidance_not_running_action,
                 )
 
             State.UNAUTHORIZED ->
-                ShizukuGuidance(
-                    title = "未授权本应用使用 Shizuku",
-                    message =
-                        "Shizuku 服务已在运行，但本应用还没有获得授权，此时连接会失败" +
-                            "（车机没有画面、触摸也不可用）。\n\n" +
-                            "点「请求授权」并在弹出的窗口中点「允许」；若之前拒绝过，" +
-                            "请到 Shizuku App →「授权应用」里手动允许本应用。",
-                    primaryLabel = "请求授权",
+                ShizukuGuidanceRes(
+                    title = R.string.shizuku_guidance_unauthorized_title,
+                    message = R.string.shizuku_guidance_unauthorized_message,
+                    primaryLabel = R.string.shizuku_guidance_unauthorized_action,
                 )
 
-            State.READY -> ShizukuGuidance("Shizuku 就绪", "", null)
+            State.READY -> ShizukuGuidanceRes(R.string.shizuku_guidance_ready_title, null, null)
         }
+
+    /** [guidanceRes] 按 [context] 的语言解析成文案（READY 的 message 为空串）。 */
+    internal fun guidanceOf(
+        context: Context,
+        state: State,
+    ): ShizukuGuidance {
+        val res = guidanceRes(state)
+        return ShizukuGuidance(
+            title = context.getString(res.title),
+            message = res.message?.let { context.getString(it) }.orEmpty(),
+            primaryLabel = res.primaryLabel?.let { context.getString(it) },
+        )
+    }
 }
 
-/** Shizuku 未就绪时的引导内容（见 [ShizukuGate.guidanceOf]）。 */
+/** Shizuku 未就绪时的引导资源（见 [ShizukuGate.guidanceRes]）。 */
+internal data class ShizukuGuidanceRes(
+    @StringRes val title: Int,
+    /** null = 无正文（仅 READY）。 */
+    @StringRes val message: Int?,
+    /** null = 本机没有可执行的主操作（未安装时无处可跳）。 */
+    @StringRes val primaryLabel: Int?,
+)
+
+/** Shizuku 未就绪时的引导内容（已按语言解析，见 [ShizukuGate.guidanceOf]）。 */
 internal data class ShizukuGuidance(
     val title: String,
     val message: String,
