@@ -283,15 +283,17 @@ object LetterboxHintController {
         val scale = area.width() / display.first
         val leftBar = (activity.inner.left - activity.full.left) * scale
         val rightBar = (activity.full.right - activity.inner.right) * scale
+        val ctx = VirtualLauncher.appContext() ?: return false
         val density = VirtualLauncher.uiDensity()
         val margin = LetterboxCardPainter.marginPx(density)
-        val needed = LetterboxCardPainter.minWidthPx(density) + 2f * margin
+        val needed = LetterboxCardPainter.minWidthPx(ctx, density) + 2f * margin
         // 黑边太窄（与全屏横屏已无区别）→ 不显示
         val side = chooseLetterboxSide(leftBar, rightBar, needed) ?: return false
         val barWidth = if (side == LetterboxSide.LEFT) leftBar else rightBar
         val width = minOf(LetterboxCardPainter.maxWidthPx(density), barWidth - 2f * margin).toInt()
         val bitmap =
             LetterboxCardPainter.render(
+                context = ctx,
                 density = density,
                 widthPx = width,
                 maxHeightPx = area.height().toInt(),
@@ -385,10 +387,11 @@ object LetterboxHintController {
 
     /** BUSY 态重画：沿用当前卡片的宽度/位置，避免重新解析。 */
     private fun reRenderBusy() {
+        val ctx = VirtualLauncher.appContext() ?: return
         val density = VirtualLauncher.uiDensity()
         val width = (cardRight - cardLeft).toInt()
         val maxHeight = (VirtualLauncher.appAreaRect()?.height() ?: 0f).toInt()
-        val bitmap = LetterboxCardPainter.render(density, width, maxHeight, LetterboxCardState.BUSY) ?: return
+        val bitmap = LetterboxCardPainter.render(ctx, density, width, maxHeight, LetterboxCardState.BUSY) ?: return
         // 上下以原矩形中心对齐（高度可能变化）
         val centerY = (cardTop + cardBottom) / 2f
         cardTop = centerY - bitmap.height / 2f

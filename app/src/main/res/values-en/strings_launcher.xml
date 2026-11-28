@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ui/ConnectingBanner: background connection overlay banner -->
+    <string name="launcher_ui_banner_title">Connecting to CarPlay</string>
+    <string name="launcher_ui_banner_connecting">Connecting…</string>
+
+    <!-- launcher/GridActivity: dashboard media card -->
+    <string name="launcher_media_unreadable">Can\'t read playback info</string>
+    <string name="launcher_media_not_playing">Not playing</string>
+    <string name="launcher_media_no_notification_access">Notification access not granted. Enable it in system settings</string>
+    <string name="launcher_media_playing">Playing</string>
+
+    <!-- launcher/LetterboxHint: "landscape not applied" card (drawn on Canvas, width measured from text) -->
+    <string name="launcher_letterbox_title_not_applied">No landscape</string>
+    <string name="launcher_letterbox_body_still_portrait">Window is still portrait</string>
+    <string name="launcher_letterbox_button_restart">Force restart</string>
+    <string name="launcher_letterbox_title_restarting">Restarting</string>
+    <string name="launcher_letterbox_body_will_open_landscape">Will open in landscape</string>
+    <string name="launcher_letterbox_button_wait">Please wait</string>
+    <string name="launcher_letterbox_title_still_portrait">Still portrait</string>
+    <string name="launcher_letterbox_body_maybe_unsupported">May not be supported</string>
+    <string name="launcher_letterbox_button_close">Close</string>
+</resources>

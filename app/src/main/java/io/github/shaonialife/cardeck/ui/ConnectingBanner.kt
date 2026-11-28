@@ -16,6 +16,7 @@ import android.view.ViewOutlineProvider
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
+import io.github.shaonialife.cardeck.R
 import io.github.shaonialife.cardeck.SenderApp
 import io.github.shaonialife.cardeck.SessionController
 
@@ -138,7 +139,7 @@ object ConnectingBanner {
             }
         textBox.addView(
             TextView(ctx).apply {
-                text = "正在连接 CarPlay"
+                text = ctx.getString(R.string.launcher_ui_banner_title)
                 setTextColor(titleColor)
                 textSize = 13.5f
                 typeface = Typeface.DEFAULT_BOLD
@@ -216,7 +217,7 @@ object ConnectingBanner {
             .alpha(1f)
             .setDuration(280)
             .start()
-        statusText?.text = SessionController.phaseHint ?: "正在连接…"
+        statusText?.text = SessionController.phaseHint ?: ctx.getString(R.string.launcher_ui_banner_connecting)
         if (!polling) {
             polling = true
             main.postDelayed(poll, 700)
@@ -230,7 +231,10 @@ object ConnectingBanner {
                     polling = false
                     return
                 }
-                statusText?.text = heldStatus ?: (SessionController.phaseHint ?: "正在连接…")
+                statusText?.let {
+                    it.text = heldStatus
+                        ?: (SessionController.phaseHint ?: it.context.getString(R.string.launcher_ui_banner_connecting))
+                }
                 val age = SystemClock.uptimeMillis() - shownAtMs
                 when {
                     // 连接成功：推流已运行 → 收起（用户要求）
