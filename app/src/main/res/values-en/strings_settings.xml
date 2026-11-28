@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings menu (SettingsMenus) -->
-    <string name="settings_menu_desktop_title">Desktop apps</string>
-    <string name="settings_menu_desktop_desc">Choose apps for the head unit desktop and force landscape per app</string>
-    <string name="settings_menu_dock_title">Dock</string>
+    <string name="settings_menu_desktop_title">Manage home apps</string>
+    <string name="settings_menu_desktop_desc">Choose apps for the head unit home screen and turn on app landscape per app</string>
+    <string name="settings_menu_dock_title">Dock settings</string>
     <string name="settings_menu_dock_desc">Wallpaper scrim opacity and blur</string>
     <string name="settings_menu_dashboard_title">Dashboard</string>
     <string name="settings_menu_dashboard_desc">Dashboard map and right-hand card</string>
@@ -13,17 +13,17 @@
     <string name="settings_menu_misc_desc">Auto-connect, touch throttling and debug log switches</string>
 
     <!-- App list group headers (SettingsRows) -->
-    <string name="settings_rows_header_on_desktop">On desktop (%1$d)</string>
-    <string name="settings_rows_header_off_desktop">Not on desktop (%1$d)</string>
+    <string name="settings_rows_header_on_desktop">On home screen (%1$d)</string>
+    <string name="settings_rows_header_off_desktop">Not on home screen (%1$d)</string>
 
     <!-- Desktop apps panel -->
     <string name="settings_desktop_selected_count">%1$d selected</string>
-    <string name="settings_desktop_added">\"%1$s\" added to desktop</string>
-    <string name="settings_desktop_removed">\"%1$s\" removed from desktop</string>
-    <string name="settings_ori_unsupported_banner">This system does not support forced landscape: Android 14 or later is required (both landscape compat changes were added to the platform in Android 14).\nCurrent: Android %1$s (SDK %2$d). The \"Landscape\" column is disabled; desktop selection is not affected.</string>
+    <string name="settings_desktop_added">\"%1$s\" added to home screen</string>
+    <string name="settings_desktop_removed">\"%1$s\" removed from home screen</string>
+    <string name="settings_ori_unsupported_banner">This system does not support app landscape: Android 14 or later is required (both landscape compat changes were added to the platform in Android 14).\nCurrent: Android %1$s (SDK %2$d). The \"Landscape\" column is disabled; home screen selection is not affected.</string>
     <string name="settings_ori_orphan_separator">", "</string>
     <string name="settings_ori_orphan_more">" and %1$d more"</string>
-    <string name="settings_ori_orphan_banner">%1$d landscape leftovers outside the list: %2$s\nTap to clear</string>
+    <string name="settings_ori_orphan_banner">Landscape leftovers outside the list (%1$d): %2$s\nTap to clear</string>
     <string name="settings_ori_clear_title">Clear landscape leftovers</string>
     <string name="settings_ori_orphan_dialog_message">These entries are no longer in the app list, but their system landscape override is still on:\n%1$s\n\nClearing restarts any of these apps that are running (unsaved screen state is lost); uninstalled entries are not affected. Continue?</string>
     <string name="settings_action_cancel">Cancel</string>
@@ -72,8 +72,8 @@
     <string name="settings_screen_off_on">On: turn phone screen off while connected</string>
     <string name="settings_screen_off_off">Off: only dim while connected</string>
     <string name="settings_always_on_need_overlay">On. Overlay permission still needed (grant it from the phone home screen as prompted)</string>
-    <string name="settings_always_on_on">On: keep screen on + dim</string>
-    <string name="settings_always_on_off">Off: keep screen on + dim</string>
+    <string name="settings_always_on_on">On: stay awake + dim overlay</string>
+    <string name="settings_always_on_off">Off: stay awake + dim overlay</string>
     <string name="settings_scale_note_running">Applies on next connection; current connection runs at %1$d%%</string>
     <string name="settings_scale_note">Applies on next connection</string>
     <string name="settings_scale_saved">Resolution %1$d%% saved, applies on next connection</string>
@@ -107,7 +107,7 @@
         <item quantity="one">Retention retry windows: %1$d (about %1$d minute)</item>
         <item quantity="other">Retention retry windows: %1$d (about %1$d minutes)</item>
     </plurals>
-    <string name="settings_keep_ori_note_on">When the session disconnects, apps on the head unit (such as navigation) move back to the phone and keep running: they do not exit and keep their screen state. Listed apps keep their landscape override and are not restarted; apps that already exited are restored as usual. Turning off landscape for an app in \"Desktop apps\" still applies immediately (the app restarts).</string>
+    <string name="settings_keep_ori_note_on">When the session disconnects, apps on the head unit (such as navigation) move back to the phone and keep running: they do not exit and keep their screen state. Listed apps keep their landscape override and are not restarted; apps that already exited are restored as usual. Turning off landscape for an app in \"Manage home apps\" still applies immediately (the app restarts).</string>
     <string name="settings_keep_ori_note_off">Off: on disconnect, the landscape override of all listed apps is removed (running apps are restarted); the apps still move back to the phone and keep running.</string>
     <string name="settings_keep_ori_on">On: apps still running after disconnect keep landscape (no restart)</string>
     <string name="settings_keep_ori_off">Off: restore all apps from landscape on disconnect (running apps restart)</string>

@@ -17,7 +17,7 @@
     <string name="layout_main_ready">Ready</string>
     <string name="layout_main_bluetooth_cd">Bluetooth</string>
     <string name="layout_main_bt_pairing">Bluetooth pairing</string>
-    <string name="layout_main_select_device">Select device</string>
+    <string name="layout_main_select_device">Choose device</string>
     <string name="layout_main_bt_pairing_desc">Pair with the head unit via Bluetooth · reconnects automatically</string>
     <string name="layout_main_hotspot_cd">Hotspot</string>
     <string name="layout_main_hu_hotspot">Head unit hotspot</string>
@@ -32,7 +32,7 @@
     <string name="layout_main_enter_cd">Open</string>
     <string name="layout_main_landscape_cd">Landscape</string>
     <string name="layout_main_hu_settings">Head unit settings</string>
-    <string name="layout_main_hu_settings_desc">Home apps · landscape apps · dock · dashboard</string>
+    <string name="layout_main_hu_settings_desc">Home apps · app landscape · dock · dashboard</string>
     <string name="layout_main_terminal_cd">Terminal</string>
     <string name="layout_main_shell_state_title">Shell global state</string>
     <string name="layout_main_shell_state_desc">letterbox / virtual display / wm overrides — for debugging</string>

@@ -3,5 +3,5 @@
     <string name="app_name">CarDeck</string>
     <string name="app_subtitle">Unofficial experimental CarPlay-compatible sender</string>
     <string name="car_settings">Head unit settings</string>
-    <string name="accessibility_description">Mirror mode: injects head-unit touch gestures into the phone screen; does not read screen content</string>
+    <string name="accessibility_description">Mirror mode: injects head unit touch gestures into the phone screen; does not read screen content</string>
 </resources>

@@ -2,7 +2,7 @@
 <!-- MainActivity (phone-side console) UI strings. -->
 <resources>
     <!-- Hero card -->
-    <string name="main_connecting_hint_default">Bluetooth iAP2 handshake → join head-unit hotspot → start CarPlay session</string>
+    <string name="main_connecting_hint_default">Bluetooth iAP2 handshake → join head unit hotspot → start CarPlay session</string>
     <string name="main_hero_idle">Not connected</string>
     <string name="main_hero_connecting">Connecting</string>
     <string name="main_hero_connected">Connected</string>
@@ -16,12 +16,12 @@
     </plurals>
     <string name="main_hero_idle_hint">After pairing with the head unit over Bluetooth, tap the button below to connect wirelessly</string>
     <string name="main_hero_connected_subline">Connected · %1$s · %2$02d:%3$02d · Streaming video</string>
-    <string name="main_hotspot_fallback">Head-unit hotspot</string>
+    <string name="main_hotspot_fallback">Head unit hotspot</string>
     <string name="main_cta_connect">Connect</string>
     <string name="main_cta_cancel">Cancel</string>
     <string name="main_cta_disconnect">Disconnect</string>
-    <string name="main_audio_tag_on">Head-unit sound · On</string>
-    <string name="main_audio_tag_off">Head-unit sound · Off</string>
+    <string name="main_audio_tag_on">Head unit audio · On</string>
+    <string name="main_audio_tag_off">Head unit audio · Off</string>
 
     <!-- Common buttons -->
     <string name="main_action_cancel">Cancel</string>
@@ -32,7 +32,7 @@
     <string name="main_action_enable">Turn on</string>
     <string name="main_action_retry_check">Check again</string>
     <string name="main_action_open_shizuku">Open %1$s</string>
-    <string name="main_action_request_permission">Grant access</string>
+    <string name="main_action_request_permission">Request access</string>
     <string name="main_action_open_file">Open file</string>
     <string name="main_action_open_folder">Open folder</string>
     <string name="main_action_share_file">Share file</string>
@@ -47,9 +47,9 @@
     <string name="main_bt_off_title">Bluetooth is off</string>
     <string name="main_bt_off_message">Wireless pairing with the head unit relies on Bluetooth. Turn on Bluetooth and make sure the phone is paired with the head unit.</string>
     <string name="main_location_off_title">Location services required</string>
-    <string name="main_location_off_message">On Android 12, joining the head-unit hotspot (app-specific Wi-Fi) requires location services. The system uses them to find connectable Wi-Fi and does not record your location.\n\nTurn on location services and try again, or connect to the hotspot manually in Wi-Fi settings.</string>
+    <string name="main_location_off_message">On Android 12, joining the head unit hotspot (app-specific Wi-Fi) requires location services. The system uses them to find connectable Wi-Fi and does not record your location.\n\nTurn on location services and try again, or connect to the hotspot manually in Wi-Fi settings.</string>
     <string name="main_disconnect_title">Disconnect?</string>
-    <string name="main_disconnect_message">Streaming to the head unit stops and the keep-alive service closes; the head-unit picture cuts out immediately.\n\nNote: the screen-capture permission expires when the service stops. Grant it again next time if you want sound on the head unit.</string>
+    <string name="main_disconnect_message">Streaming to the head unit stops and the keep-alive service closes; the head unit picture cuts out immediately.\n\nNote: the casting permission expires when the service stops. Grant it again next time if you want sound on the head unit.</string>
 
     <!-- Shizuku -->
     <string name="main_shizuku_open_failed">Can\'t open the %1$s app. Please open it manually</string>
@@ -60,7 +60,7 @@
     <string name="main_shizuku_desc_not_running">Service not running. Tap to see how to start it</string>
     <string name="main_shizuku_desc_unauthorized">This app isn\'t authorized. Tap to grant access</string>
     <string name="main_shizuku_desc_not_installed">Shizuku isn\'t installed. Tap for instructions</string>
-    <string name="main_chip_online">Head-unit service online</string>
+    <string name="main_chip_online">Head unit service online</string>
     <string name="main_chip_shizuku_not_ready">Shizuku not ready</string>
     <string name="main_subtitle_shizuku_ready">%1$s · Shizuku ready</string>
     <string name="main_subtitle_shizuku_not_ready">%1$s · Shizuku not ready</string>
@@ -72,8 +72,8 @@
     </plurals>
     <string name="main_wifi_psk_missing">No hotspot password yet. It is fetched automatically once Bluetooth connects</string>
     <string name="main_ssid_waiting">Waiting for the head unit (fetched automatically once Bluetooth connects)</string>
-    <string name="main_dimmer_not_ready">Dimmer not ready (enabled automatically once connected)</string>
-    <string name="main_overlay_reason_always_on">\"Always on + dimmer\" is enabled.</string>
+    <string name="main_dimmer_not_ready">Dim overlay not ready (enabled automatically once connected)</string>
+    <string name="main_overlay_reason_always_on">\"Stay awake + dim overlay\" is enabled.</string>
     <string name="main_badge_ready">Ready</string>
     <string name="main_badge_not_ready">Not ready</string>
     <string name="main_badge_unpaired">Not paired</string>
@@ -87,7 +87,7 @@
     <string name="main_bt_unpaired">Not paired yet. Tap \"Choose device\" to scan for and pair the head unit</string>
     <string name="main_bt_target_gone">Target \"%1$s\" is no longer paired. Please choose a device again</string>
 
-    <!-- Target head-unit picker -->
+    <!-- Target head unit picker -->
     <string name="main_bt_off_snack">Bluetooth is off. Please turn it on first</string>
     <string name="main_target_auto_name">Automatic (no target)</string>
     <string name="main_target_auto_desc">Try each · accept any device</string>
@@ -116,7 +116,7 @@
         <item quantity="one">Copied %1$d character of log</item>
         <item quantity="other">Copied %1$d characters of log</item>
     </plurals>
-    <string name="main_log_capture_off">Log capture is off (turn the log switch back on to resume)</string>
+    <string name="main_log_capture_off">Log capture is off (turn the \"Live log\" switch back on to resume)</string>
     <string name="main_export_all_progress">Exporting all logs…</string>
     <string name="main_export_session_progress">Exporting logs since app launch…</string>
     <string name="main_export_failed">Export failed. Check available storage and try again</string>
@@ -161,5 +161,5 @@
 
     <!-- Overlay permission -->
     <string name="main_overlay_title">\"Display over other apps\" permission required</string>
-    <string name="main_overlay_message">%1$s\n\nPurpose: truly turns the screen off when idle (screen powered down but not locked, so head-unit touch keeps working). It does not read or cover other apps\' content; tap the screen to restore it immediately.</string>
+    <string name="main_overlay_message">%1$s\n\nPurpose: truly turns the screen off when idle (screen powered down but not locked, so head unit touch keeps working). It does not read or cover other apps\' content; tap the screen to restore it immediately.</string>
 </resources>

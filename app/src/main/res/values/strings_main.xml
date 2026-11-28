@@ -131,12 +131,12 @@
     <!-- 高级：Shell 全局状态 -->
     <string name="main_shell_reading">读取中…</string>
     <string name="main_shell_state_needs_shizuku">Shizuku 未就绪——shell 状态读取需要 Shizuku</string>
-    <string name="main_shell_letterbox">letterbox 宽高比: %1$s  （1.05=会话调优生效；0.0=系统默认）</string>
-    <string name="main_shell_force_resizable">force_resizable: %1$s  （平板模式实验；默认 null/0）</string>
-    <string name="main_shell_overlay">overlay_display_devices: %1$s  （叠加屏实验残留；应为 null）</string>
+    <string name="main_shell_letterbox">letterbox 宽高比: %1$s \u0020（1.05=会话调优生效；0.0=系统默认）</string>
+    <string name="main_shell_force_resizable">force_resizable: %1$s \u0020（平板模式实验；默认 null/0）</string>
+    <string name="main_shell_overlay">overlay_display_devices: %1$s \u0020（叠加屏实验残留；应为 null）</string>
     <string name="main_shell_displays">CarPlay 虚拟屏: %1$s</string>
     <string name="main_shell_displays_none">无</string>
-    <string name="main_shell_screen_timeout">screen_off_timeout: %1$s  （App 常亮功能管理）</string>
+    <string name="main_shell_screen_timeout">screen_off_timeout: %1$s \u0020（App 常亮功能管理）</string>
     <string name="main_shell_resetting">复位中…</string>
     <string name="main_shell_reset_needs_shizuku">Shizuku 未就绪——shell 复位需要 Shizuku</string>
     <string name="main_shell_reset_step_letterbox">letterbox 宽高比</string>
