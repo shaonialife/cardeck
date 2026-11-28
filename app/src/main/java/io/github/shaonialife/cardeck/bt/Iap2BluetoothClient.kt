@@ -91,12 +91,13 @@ class Iap2BluetoothClient(
      * SecurityException 由 runCatching 吸收（探测失败按无服务处理，不断音频）。
      */
     @SuppressLint("MissingPermission")
-    private fun awaitIap2Service(device: BluetoothDevice): Boolean {
+    @androidx.annotation.VisibleForTesting
+    internal fun awaitIap2Service(device: BluetoothDevice): Boolean {
         iap2ServiceCache[device.address]?.let { return it }
 
         fun cachedHas(): Boolean =
             runCatching {
-                device.uuids?.any { it == ACCESSORY_IAP2_UUID } == true
+                device.uuids?.any { it.uuid == ACCESSORY_IAP2_UUID } == true
             }.getOrDefault(false)
 
         if (cachedHas()) {

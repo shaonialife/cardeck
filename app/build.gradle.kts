@@ -213,4 +213,8 @@ dependencies {
     // 本地单测里 Android 的 org.json 是 stub（方法全抛 not mocked）：
     // 用同 API 的参考实现替换（replay fixture 与 nav 解析测试都需要）
     testImplementation("org.json:json:20240303")
+    // 真实 ParcelUuid/BluetoothDevice 语义（stub 下 ParcelUuid.equals/getUuid 恒默认值，
+    // 测不出 ParcelUuid 与 UUID 比较这类包装类型错误）——仅 Iap2BluetoothClientTest 使用
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core:1.6.1")
 }
