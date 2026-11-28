@@ -57,9 +57,7 @@ import java.util.Locale
 class MainActivity : AppCompatActivity() {
     private enum class HeroState { IDLE, CONNECTING, CONNECTED }
 
-    /** 连接中的默认副标题（无阶段提示时）。 */
     private companion object {
-        const val DEFAULT_CONNECTING_HINT = "蓝牙 iAP2 握手 → 加入车机热点 → 建立 CarPlay 会话"
         const val KEY_DISCLAIMER_DEADLINE = "disclaimer_deadline"
     }
 
@@ -236,12 +234,12 @@ class MainActivity : AppCompatActivity() {
     private fun promptCancelConnecting() {
         DarkMessageDialog.show(
             activity = this,
-            title = "取消连接？",
-            message = "将停止当前连接尝试：蓝牙与 WiFi 链路都会断开，需重新点「启动连接」。",
+            title = getString(R.string.main_cancel_connect_title),
+            message = getString(R.string.main_cancel_connect_message),
             actions =
                 listOf(
-                    DarkMessageDialog.Action("继续连接") {},
-                    DarkMessageDialog.Action("取消连接", DarkMessageDialog.Emphasis.DANGER) {
+                    DarkMessageDialog.Action(getString(R.string.main_action_keep_connecting)) {},
+                    DarkMessageDialog.Action(getString(R.string.main_action_stop_connecting), DarkMessageDialog.Emphasis.DANGER) {
                         // 关闭仍在等待的「加入热点」确认弹窗（其 onChoice(null) 会与
                         // connectCancelled 一起让 autoJoin 流程立即中止）
                         wifiJoinDialog?.cancel()
@@ -277,12 +275,12 @@ class MainActivity : AppCompatActivity() {
             if (!on) {
                 DarkMessageDialog.show(
                     activity = this,
-                    title = "蓝牙未开启",
-                    message = "与车机的无线配对通信依赖蓝牙。请先开启手机蓝牙，并确认已与车机配对。",
+                    title = getString(R.string.main_bt_off_title),
+                    message = getString(R.string.main_bt_off_message),
                     actions =
                         listOf(
-                            DarkMessageDialog.Action("取消") {},
-                            DarkMessageDialog.Action("去开启蓝牙", DarkMessageDialog.Emphasis.PRIMARY) {
+                            DarkMessageDialog.Action(getString(R.string.main_action_cancel)) {},
+                            DarkMessageDialog.Action(getString(R.string.main_action_enable_bt), DarkMessageDialog.Emphasis.PRIMARY) {
                                 runCatching {
                                     startActivity(
                                         android.content.Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS),
@@ -326,15 +324,12 @@ class MainActivity : AppCompatActivity() {
         if (!locationOn) {
             DarkMessageDialog.show(
                 activity = this,
-                title = "需要开启位置服务",
-                message =
-                    "Android 12 加入车机热点（应用专属 WiFi）要求位置服务开启——系统用它判定" +
-                        "可连接的 WiFi，不会记录你的位置。\n\n请打开位置服务后重试；也可以到" +
-                        "WLAN 设置手动连接热点。",
+                title = getString(R.string.main_location_off_title),
+                message = getString(R.string.main_location_off_message),
                 actions =
                     listOf(
-                        DarkMessageDialog.Action("取消") {},
-                        DarkMessageDialog.Action("去开启", DarkMessageDialog.Emphasis.PRIMARY) {
+                        DarkMessageDialog.Action(getString(R.string.main_action_cancel)) {},
+                        DarkMessageDialog.Action(getString(R.string.main_action_enable), DarkMessageDialog.Emphasis.PRIMARY) {
                             runCatching {
                                 startActivity(
                                     android.content.Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS),
@@ -369,14 +364,12 @@ class MainActivity : AppCompatActivity() {
     private fun promptDisconnect() {
         DarkMessageDialog.show(
             activity = this,
-            title = "断开连接？",
-            message =
-                "将停止车机推流并关闭保活服务，车机画面会立即中断。\n\n" +
-                    "注意：投屏授权会随服务停止失效，下次如需车机侧声音请重新授权。",
+            title = getString(R.string.main_disconnect_title),
+            message = getString(R.string.main_disconnect_message),
             actions =
                 listOf(
-                    DarkMessageDialog.Action("取消") {},
-                    DarkMessageDialog.Action("断开", DarkMessageDialog.Emphasis.DANGER) {
+                    DarkMessageDialog.Action(getString(R.string.main_action_cancel)) {},
+                    DarkMessageDialog.Action(getString(R.string.main_action_disconnect), DarkMessageDialog.Emphasis.DANGER) {
                         SessionController.disconnect(this, userInitiated = true)
                     },
                 ),
@@ -429,9 +422,9 @@ class MainActivity : AppCompatActivity() {
     private fun promptShizukuNotReady(state: ShizukuGate.State) {
         val guidance = ShizukuGate.guidanceOf(state)
         val actions = mutableListOf<DarkMessageDialog.Action>()
-        actions += DarkMessageDialog.Action("取消") {}
+        actions += DarkMessageDialog.Action(getString(R.string.main_action_cancel)) {}
         actions +=
-            DarkMessageDialog.Action("重试检查") {
+            DarkMessageDialog.Action(getString(R.string.main_action_retry_check)) {
                 ensureShizukuReady { beginConnect() }
             }
         when (state) {
@@ -440,25 +433,25 @@ class MainActivity : AppCompatActivity() {
                 val impl = ShizukuGate.installed(this)
                 actions +=
                     DarkMessageDialog.Action(
-                        "打开 ${impl?.label ?: "Shizuku"}",
+                        getString(R.string.main_action_open_shizuku, impl?.label ?: "Shizuku"),
                         DarkMessageDialog.Emphasis.PRIMARY,
                     ) {
                         val intent = impl?.let { packageManager.getLaunchIntentForPackage(it.pkg) }
                         if (intent == null) {
-                            snack("无法打开 ${impl?.label ?: "Shizuku"} App——请手动打开")
+                            snack(getString(R.string.main_shizuku_open_failed, impl?.label ?: "Shizuku"))
                         } else {
                             runCatching { startActivity(intent) }
-                                .onFailure { snack("无法打开 ${impl?.label ?: "Shizuku"} App——请手动打开") }
+                                .onFailure { snack(getString(R.string.main_shizuku_open_failed, impl?.label ?: "Shizuku")) }
                         }
                     }
             }
 
             ShizukuGate.State.UNAUTHORIZED ->
                 actions +=
-                    DarkMessageDialog.Action("请求授权", DarkMessageDialog.Emphasis.PRIMARY) {
+                    DarkMessageDialog.Action(getString(R.string.main_action_request_permission), DarkMessageDialog.Emphasis.PRIMARY) {
                         pendingShizukuThenConnect = true
                         ShizukuGate.requestPermission()
-                        snack("请在 Shizuku 的授权窗口点「允许」——允许后会自动继续")
+                        snack(getString(R.string.main_shizuku_permission_hint))
                     }
 
             // 未安装：没有可执行的主操作（不给编造的安装链接）
@@ -656,7 +649,7 @@ class MainActivity : AppCompatActivity() {
                             pendingShizukuThenConnect = false
                             ensureShizukuReady { beginConnect() }
                         } else if (!granted) {
-                            snack("未获得 Shizuku 授权——连接仍不可用")
+                            snack(getString(R.string.main_shizuku_permission_denied))
                         }
                     }
                 }.also {
@@ -786,7 +779,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.rowShizuku).setOnClickListener {
             val state = ShizukuGate.state(this)
             if (state == ShizukuGate.State.READY) {
-                snack("Shizuku 已就绪——虚拟屏与触摸注入可用")
+                snack(getString(R.string.main_shizuku_ready_snack))
             } else {
                 promptShizukuNotReady(state)
             }
@@ -817,13 +810,13 @@ class MainActivity : AppCompatActivity() {
             if (psk != null) {
                 val cm = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 cm.setPrimaryClip(android.content.ClipData.newPlainText("carplay-wifi", psk))
-                snack("热点密码已复制（${psk.length} 位）——粘贴到密码框即可")
+                snack(resources.getQuantityString(R.plurals.main_wifi_psk_copied, psk.length, psk.length))
                 log(
                     "WiFi: 热点密码已复制到剪贴板，选择 \"$ssid\" 粘贴密码；" +
                         "若提示\"无法访问互联网\"请选择保持连接",
                 )
             } else {
-                snack("暂无热点密码——蓝牙连上后自动获取")
+                snack(getString(R.string.main_wifi_psk_missing))
                 log("WiFi: 尚未拿到热点密码（需蓝牙会话 0x5703）——打开 WLAN 设置手动选择 \"$ssid\"")
             }
             try {
@@ -850,7 +843,7 @@ class MainActivity : AppCompatActivity() {
             if (!ScreenDimmer
                     .isAttached()
             ) {
-                snack("暗幕未就绪（连接成功后自动启用）")
+                snack(getString(R.string.main_dimmer_not_ready))
                 return@setOnClickListener
             }
             ScreenDimmer
@@ -886,12 +879,12 @@ class MainActivity : AppCompatActivity() {
         findViewById<ImageView>(R.id.btnCopyLog).setOnClickListener {
             val text = SessionController.logText()
             if (text.isEmpty()) {
-                snack("日志为空")
+                snack(getString(R.string.main_log_empty))
                 return@setOnClickListener
             }
             val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            clipboard.setPrimaryClip(ClipData.newPlainText("CarDeck 日志", text))
-            snack("已复制 ${text.length} 字符日志")
+            clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.main_log_clip_label), text))
+            snack(resources.getQuantityString(R.plurals.main_log_copied, text.length, text.length))
         }
         findViewById<ImageView>(R.id.btnExportLog).setOnClickListener { exportLogFile() }
         // 长按导全部历史：默认只导本次启动，历史日志量大时按需手动取
@@ -919,7 +912,7 @@ class MainActivity : AppCompatActivity() {
         // 启动即检查：常亮开 + 无悬浮窗权限 → 主动请求
         if (ScreenDimmer.enabled) {
             if (!android.provider.Settings.canDrawOverlays(this)) {
-                promptOverlayPermission("「常亮+暗幕」已开启。")
+                promptOverlayPermission(getString(R.string.main_overlay_reason_always_on))
             } else {
                 // attach 只挂触摸探针、不排自动暗幕定时器：自动暗幕/常亮由会话驱动
                 // （ScreenDimmer.setSessionActive），否则未连接时也会 45s 后变黑
@@ -971,12 +964,12 @@ class MainActivity : AppCompatActivity() {
         }
         // 连接中：副标题跟随阶段提示（英雄卡内即可见，不必划到底部看日志）
         if (s == HeroState.CONNECTING) {
-            heroSubline.text = SessionController.phaseHint ?: DEFAULT_CONNECTING_HINT
+            heroSubline.text = SessionController.phaseHint ?: getString(R.string.main_connecting_hint_default)
         }
         // 启动残留屏检查进行中：状态与副标题临时切换为检查提示
         if (s == HeroState.IDLE && startupCheckRunning) {
-            heroStateText.text = "检查中"
-            heroSubline.text = "正在检查残留屏…"
+            heroStateText.text = getString(R.string.main_hero_checking)
+            heroSubline.text = getString(R.string.main_hero_checking_residual)
             heroProgress.visibility = View.VISIBLE
         }
         // 空闲但 Shizuku 未就绪：副标题直接说明「点了也连不上」，避免用户反复点
@@ -984,8 +977,7 @@ class MainActivity : AppCompatActivity() {
             val gate = ShizukuGate.state(this)
             if (gate != ShizukuGate.State.READY) {
                 heroSubline.text =
-                    "Shizuku 未就绪（${ShizukuGate.guidanceOf(gate).title}）——" +
-                    "无法连接，点下方「Shizuku」查看怎么处理"
+                    getString(R.string.main_hero_shizuku_not_ready, ShizukuGate.guidanceOf(gate).title)
             }
         }
         updateConnectedSubline()
@@ -1010,8 +1002,12 @@ class MainActivity : AppCompatActivity() {
         val fps = sent - lastSentFrames
         lastSentFrames = sent
         heroStats.text =
-            "分辨率 ${SessionController.activeScalePercent}% · " +
-            "$fps/${SessionController.activeTargetFps} fps"
+            getString(
+                R.string.main_hero_stats,
+                SessionController.activeScalePercent,
+                fps,
+                SessionController.activeTargetFps,
+            )
     }
 
     /** 「车机侧声音」行刷新：开关状态回显（描述与常亮行同为静态文案）。 */
@@ -1057,9 +1053,9 @@ class MainActivity : AppCompatActivity() {
 
         heroStateText.text =
             when (s) {
-                HeroState.IDLE -> "未连接"
-                HeroState.CONNECTING -> "正在连接"
-                HeroState.CONNECTED -> "已连接"
+                HeroState.IDLE -> getString(R.string.main_hero_idle)
+                HeroState.CONNECTING -> getString(R.string.main_hero_connecting)
+                HeroState.CONNECTED -> getString(R.string.main_hero_connected)
             }
         heroProgress.visibility = if (s == HeroState.CONNECTING) View.VISIBLE else View.GONE
         heroStats.visibility = if (s == HeroState.CONNECTED) View.VISIBLE else View.GONE
@@ -1069,20 +1065,20 @@ class MainActivity : AppCompatActivity() {
                 val pending = pendingResidualDisplays
                 heroSubline.text =
                     if (pending != null) {
-                        "上次会话异常退出，遗留 ${pending.size} 个虚拟屏待清理"
+                        resources.getQuantityString(R.plurals.main_hero_residual_pending, pending.size, pending.size)
                     } else {
-                        "与车机蓝牙完成配对后，点击下方按钮发起无线连接"
+                        getString(R.string.main_hero_idle_hint)
                     }
-                styleCta(R.drawable.bg_cta_fill, R.color.m3_on_primary, R.drawable.ic_play, "启动连接")
+                styleCta(R.drawable.bg_cta_fill, R.color.m3_on_primary, R.drawable.ic_play, getString(R.string.main_cta_connect))
                 audioTag.visibility = View.GONE
             }
             HeroState.CONNECTING -> {
-                heroSubline.text = SessionController.phaseHint ?: DEFAULT_CONNECTING_HINT
-                styleCta(R.drawable.bg_cta_fill, R.color.m3_on_primary, R.drawable.ic_close, "取消连接")
+                heroSubline.text = SessionController.phaseHint ?: getString(R.string.main_connecting_hint_default)
+                styleCta(R.drawable.bg_cta_fill, R.color.m3_on_primary, R.drawable.ic_close, getString(R.string.main_cta_cancel))
                 audioTag.visibility = View.GONE
             }
             HeroState.CONNECTED -> {
-                styleCta(R.drawable.bg_cta_outline_err, R.color.m3_error, R.drawable.ic_power, "断开连接")
+                styleCta(R.drawable.bg_cta_outline_err, R.color.m3_error, R.drawable.ic_power, getString(R.string.main_cta_disconnect))
                 audioTag.visibility = View.VISIBLE
             }
         }
@@ -1115,7 +1111,7 @@ class MainActivity : AppCompatActivity() {
     private fun renderSsid(ssid: String?) {
         val name = ssid?.trim().orEmpty()
         if (name.isEmpty()) {
-            ssidValue.text = "等待车机下发（蓝牙连上后自动获取）"
+            ssidValue.text = getString(R.string.main_ssid_waiting)
             ssidValue.setTextColor(0xFF5A6B7A.toInt())
         } else {
             ssidValue.text = name
@@ -1131,8 +1127,8 @@ class MainActivity : AppCompatActivity() {
         val elapsed = SystemClock.elapsedRealtime() - connectedAt
         val mm = elapsed / 60_000
         val ss = elapsed % 60_000 / 1_000
-        val ssid = currentSsid().ifEmpty { "车机热点" }
-        heroSubline.text = String.format(Locale.US, "已连接 · %s · %02d:%02d · 视频推流中", ssid, mm, ss)
+        val ssid = currentSsid().ifEmpty { getString(R.string.main_hotspot_fallback) }
+        heroSubline.text = String.format(Locale.US, getString(R.string.main_hero_connected_subline), ssid, mm, ss)
     }
 
     private fun updateAudioTag() {
@@ -1147,7 +1143,7 @@ class MainActivity : AppCompatActivity() {
             )!!
         DrawableCompat.setTint(icon.mutate(), getColor(if (on) R.color.m3_ok else R.color.m3_outline))
         audioTag.setCompoundDrawablesWithIntrinsicBounds(icon, null, null, null)
-        audioTag.text = if (on) "车机侧声音 · 开启" else "车机侧声音 · 关闭"
+        audioTag.text = getString(if (on) R.string.main_audio_tag_on else R.string.main_audio_tag_off)
     }
 
     /**
@@ -1186,19 +1182,19 @@ class MainActivity : AppCompatActivity() {
             val target = TargetDevicePrefs.get(this)
             if (bondedCount > 0) {
                 btBadge.background.mutate().setTint(getColor(R.color.m3_ok_dot))
-                btBadge.text = "就绪"
+                btBadge.text = getString(R.string.main_badge_ready)
                 btDesc.text =
                     if (target != null) {
-                        "目标「${target.name}」· 只向该设备发请求"
+                        getString(R.string.main_bt_target, target.name)
                     } else if (bondedCount > 1) {
-                        "已配对 $bondedCount 台 · 未指定目标将逐个尝试"
+                        getString(R.string.main_bt_paired_multi, bondedCount)
                     } else {
-                        "已与 $bondedCount 台设备配对 · 连接自动回连"
+                        resources.getQuantityString(R.plurals.main_bt_paired_count, bondedCount, bondedCount)
                     }
             } else {
                 btBadge.background.mutate().setTint(getColor(R.color.m3_amber))
-                btBadge.text = "未配对"
-                btDesc.text = "尚未配对——点「选择设备」扫描并配对车机"
+                btBadge.text = getString(R.string.main_badge_unpaired)
+                btDesc.text = getString(R.string.main_bt_unpaired)
             }
             // 目标设备已不在已配对列表（如系统里删了配对）时提示重选
             if (target != null && bondedCount > 0) {
@@ -1213,8 +1209,8 @@ class MainActivity : AppCompatActivity() {
                     }
                 if (!stillBonded) {
                     btBadge.background.mutate().setTint(getColor(R.color.m3_amber))
-                    btBadge.text = "需重选"
-                    btDesc.text = "目标「${target.name}」已不在配对列表——请重新选择设备"
+                    btBadge.text = getString(R.string.main_badge_reselect)
+                    btDesc.text = getString(R.string.main_bt_target_gone, target.name)
                 }
             }
             // 弹窗内可扫描并直接配对未配对设备，因此不再只在「已有配对」时显示：
@@ -1237,13 +1233,13 @@ class MainActivity : AppCompatActivity() {
             getColor(if (ready) R.color.m3_ok_dot else R.color.m3_amber),
         )
         shizukuBadge.setTextColor(getColor(if (ready) R.color.m3_ok else R.color.m3_on_sec_container))
-        shizukuBadge.text = if (ready) "就绪" else "未就绪"
+        shizukuBadge.text = getString(if (ready) R.string.main_badge_ready else R.string.main_badge_not_ready)
         shizukuDesc.text =
             when (state) {
-                ShizukuGate.State.READY -> "shell 权限已就绪 · 虚拟屏与触摸可用"
-                ShizukuGate.State.NOT_RUNNING -> "服务未运行——点此查看怎么启动"
-                ShizukuGate.State.UNAUTHORIZED -> "未授权本应用——点此请求授权"
-                ShizukuGate.State.NOT_INSTALLED -> "未安装 Shizuku——点此查看说明"
+                ShizukuGate.State.READY -> getString(R.string.main_shizuku_desc_ready)
+                ShizukuGate.State.NOT_RUNNING -> getString(R.string.main_shizuku_desc_not_running)
+                ShizukuGate.State.UNAUTHORIZED -> getString(R.string.main_shizuku_desc_unauthorized)
+                ShizukuGate.State.NOT_INSTALLED -> getString(R.string.main_shizuku_desc_not_installed)
             }
     }
 
@@ -1279,8 +1275,8 @@ class MainActivity : AppCompatActivity() {
             } else if (!granted) {
                 pendingTargetScan = false
                 targetPicker?.let { _ ->
-                    updatePickerStatus("未授予「附近的设备」权限——无法扫描；可到系统设置授权后重开本弹窗", warn = true)
-                    pickerToast("未授予「附近的设备」权限——无法扫描附近设备")
+                    updatePickerStatus(getString(R.string.main_picker_scan_denied_status), warn = true)
+                    pickerToast(getString(R.string.main_picker_scan_denied_toast))
                 }
             }
         }
@@ -1304,7 +1300,7 @@ class MainActivity : AppCompatActivity() {
                 null
             }
         if (adapter == null || !adapter.isEnabled) {
-            snack("蓝牙未开启——请先开启蓝牙")
+            snack(getString(R.string.main_bt_off_snack))
             return
         }
         val view = layoutInflater.inflate(R.layout.dialog_target_picker, null)
@@ -1346,9 +1342,9 @@ class MainActivity : AppCompatActivity() {
             removeAllViews()
             addView(
                 inflateTargetRow(
-                    name = "自动（不指定目标）",
-                    address = "逐个尝试 · 接受任一设备连入",
-                    action = if (current == null) "当前" else "选择",
+                    name = getString(R.string.main_target_auto_name),
+                    address = getString(R.string.main_target_auto_desc),
+                    action = getString(if (current == null) R.string.main_target_action_current else R.string.main_target_action_select),
                     highlighted = current == null,
                     iconTint = R.color.m3_outline,
                 ) {
@@ -1356,7 +1352,7 @@ class MainActivity : AppCompatActivity() {
                     log("TARGET: 已取消目标指定——出站逐个尝试已配对设备，入站接受任一设备")
                     // 先关弹窗再提示（snackbar 在 Activity 窗口内，会被弹窗盖住）
                     targetPicker?.dismiss()
-                    snack("已切换为自动（不指定目标）")
+                    snack(getString(R.string.main_target_auto_selected))
                 },
             )
         }
@@ -1370,7 +1366,7 @@ class MainActivity : AppCompatActivity() {
                 inflateTargetRow(
                     name = name,
                     address = address,
-                    action = if (isCurrent) "当前" else "选择",
+                    action = getString(if (isCurrent) R.string.main_target_action_current else R.string.main_target_action_select),
                     highlighted = isCurrent,
                     iconTint = R.color.m3_primary,
                 ) {
@@ -1437,7 +1433,7 @@ class MainActivity : AppCompatActivity() {
                 PackageManager.PERMISSION_GRANTED
         if (!granted) {
             pendingTargetScan = true
-            updatePickerStatus("需要「附近的设备」权限才能扫描…", warn = true)
+            updatePickerStatus(getString(R.string.main_picker_need_permission), warn = true)
             targetScanPermissionLauncher.launch(Manifest.permission.BLUETOOTH_SCAN)
             return
         }
@@ -1449,7 +1445,7 @@ class MainActivity : AppCompatActivity() {
                 .toSet()
         scannedTargets.clear()
         scannedList.removeAllViews()
-        updatePickerStatus("正在扫描附近的蓝牙设备…")
+        updatePickerStatus(getString(R.string.main_picker_scanning))
         stopTargetScan()
         val receiver =
             object : BroadcastReceiver() {
@@ -1492,7 +1488,7 @@ class MainActivity : AppCompatActivity() {
                 false
             }
         if (!started) {
-            updatePickerStatus("扫描启动失败——请确认蓝牙已开启后点「重新扫描」", warn = true)
+            updatePickerStatus(getString(R.string.main_picker_scan_failed), warn = true)
         } else {
             log("BT-SCAN: 开始扫描附近蓝牙设备")
         }
@@ -1518,7 +1514,12 @@ class MainActivity : AppCompatActivity() {
         // 扫描仍在继续：状态行保留并计数，用户知道还可以继续等其它设备。
         // 刻意不走 updatePickerStatus——它会把列表滚到状态行，发现新设备时抢滚动位置。
         dialog.findViewById<TextView>(R.id.scanStatus)?.apply {
-            text = "继续扫描中…已发现 ${scannedTargets.size} 台未配对设备"
+            text =
+                resources.getQuantityString(
+                    R.plurals.main_picker_scanning_found,
+                    scannedTargets.size,
+                    scannedTargets.size,
+                )
             setTextColor(getColor(R.color.m3_mono_dim))
             visibility = View.VISIBLE
         }
@@ -1526,7 +1527,7 @@ class MainActivity : AppCompatActivity() {
             inflateTargetRow(
                 name = name,
                 address = "$address · ${rssi}dBm",
-                action = "配对",
+                action = getString(R.string.main_target_action_pair),
                 highlighted = false,
                 iconTint = R.color.m3_amber,
             ) {
@@ -1555,11 +1556,11 @@ class MainActivity : AppCompatActivity() {
             }
         if (ok) {
             log("BT-PAIR: 已发起与「$name」($address) 的配对——请在系统弹窗确认")
-            pickerNotice("正在配对「$name」：请在系统弹窗确认")
+            pickerNotice(getString(R.string.main_pair_pending, name))
         } else {
             pendingBondAddress = null
             log("BT-PAIR: 配对「$name」($address) 发起失败（设备可能已配对或蓝牙忙）")
-            pickerNotice("无法发起配对——请在系统蓝牙设置中手动配对")
+            pickerNotice(getString(R.string.main_pair_start_failed))
         }
     }
 
@@ -1673,7 +1674,7 @@ class MainActivity : AppCompatActivity() {
                 pendingBondAddress = null
                 log("BT-PAIR: 与 $address 配对未完成（用户取消或失败）")
                 // 弹窗仍开着：用 Toast（浮在弹窗之上）+ 弹窗内状态行，不用被遮挡的 snackbar
-                pickerNotice("配对未完成——可再点「配对」重试，或到系统蓝牙设置手动配对")
+                pickerNotice(getString(R.string.main_pair_incomplete))
             }
             // BOND_BONDING：继续等（系统确认框未应答）
         }
@@ -1702,7 +1703,7 @@ class MainActivity : AppCompatActivity() {
                     ""
                 },
         )
-        snack("目标已设为「$name」——只向该设备发请求")
+        snack(getString(R.string.main_target_set, name))
         updateReadyRow()
     }
 
@@ -1765,7 +1766,7 @@ class MainActivity : AppCompatActivity() {
             ShizukuGate
                 .state(this) ==
                 ShizukuGate.State.READY
-        shizukuChip.text = if (ready) "车机服务在线" else "Shizuku 未就绪"
+        shizukuChip.text = getString(if (ready) R.string.main_chip_online else R.string.main_chip_shizuku_not_ready)
         shizukuChip.compoundDrawables.getOrNull(0)?.let {
             DrawableCompat.setTint(
                 it.mutate(),
@@ -1773,7 +1774,11 @@ class MainActivity : AppCompatActivity() {
             )
         }
         // 副标题与原型一致：设备名 · Shizuku 状态（点色随状态）
-        deviceSubtitle.text = "${deviceName()} · ${if (ready) "Shizuku 就绪" else "Shizuku 未就绪"}"
+        deviceSubtitle.text =
+            getString(
+                if (ready) R.string.main_subtitle_shizuku_ready else R.string.main_subtitle_shizuku_not_ready,
+                deviceName(),
+            )
         deviceSubtitle.compoundDrawables.getOrNull(0)?.let {
             DrawableCompat.setTint(
                 it.mutate(),
@@ -1809,42 +1814,49 @@ class MainActivity : AppCompatActivity() {
      * 存储满/媒体库异常失败）。
      */
     private fun exportLogFile(scope: LogExporter.Scope = LogExporter.Scope.CURRENT_SESSION) {
-        snack(if (scope == LogExporter.Scope.ALL) "正在导出全部日志…" else "正在导出本次启动的日志…")
+        snack(
+            getString(
+                if (scope == LogExporter.Scope.ALL) R.string.main_export_all_progress else R.string.main_export_session_progress,
+            ),
+        )
         val fallback = SessionController.logText()
         Bg.run("export-log") {
             val result = LogExporter.export(applicationContext, fallback, scope)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 if (result == null) {
-                    snack("导出失败——请检查存储空间后重试", 4_000L)
+                    snack(getString(R.string.main_export_failed), 4_000L)
                     return@runOnUiThread
                 }
                 log("日志已导出（${scope.label}）: ${result.displayPath}（${result.bytes} 字节）")
                 val scopeNote =
                     if (scope == LogExporter.Scope.CURRENT_SESSION) {
-                        "仅含本次 App 启动之后的日志。需要更早的历史，请长按导出按钮。"
+                        getString(R.string.main_export_scope_session)
                     } else {
-                        "包含历史日志（文件上限 2MB，超出时只保留最近一段）。"
+                        getString(R.string.main_export_scope_all)
                     }
                 DarkMessageDialog.show(
                     this,
-                    title = "日志已导出",
+                    title = getString(R.string.main_export_done_title),
                     message =
-                        "文件位置：\n${result.displayPath}\n\n" +
-                            "大小：${formatBytes(result.bytes)}\n$scopeNote\n\n" +
-                            "可在「文件管理 → 下载 → CarDeck」中找到，也可直接分享给开发者排查问题。",
+                        getString(
+                            R.string.main_export_done_message,
+                            result.displayPath,
+                            formatBytes(result.bytes),
+                            scopeNote,
+                        ),
                     actions =
                         listOf(
-                            DarkMessageDialog.Action("打开文件", DarkMessageDialog.Emphasis.PRIMARY) {
+                            DarkMessageDialog.Action(getString(R.string.main_action_open_file), DarkMessageDialog.Emphasis.PRIMARY) {
                                 openExportedFile(result.uri, result.displayPath)
                             },
-                            DarkMessageDialog.Action("打开文件夹") {
+                            DarkMessageDialog.Action(getString(R.string.main_action_open_folder)) {
                                 openExportFolder(result.displayPath)
                             },
-                            DarkMessageDialog.Action("分享文件") {
+                            DarkMessageDialog.Action(getString(R.string.main_action_share_file)) {
                                 shareExportedFile(result.uri)
                             },
-                            DarkMessageDialog.Action("关闭", onClick = {}),
+                            DarkMessageDialog.Action(getString(R.string.main_action_close), onClick = {}),
                         ),
                 )
             }
@@ -1854,7 +1866,7 @@ class MainActivity : AppCompatActivity() {
     /** 人类可读大小：<1KB 显示字节（整数除法会显示成误导性的「0 KB」）。 */
     private fun formatBytes(bytes: Long): String =
         when {
-            bytes < 1024 -> "$bytes 字节"
+            bytes < 1024 -> resources.getQuantityString(R.plurals.main_bytes, bytes.toInt(), bytes.toInt())
             bytes < 1024 * 1024 -> "${bytes / 1024} KB"
             else -> String.format(Locale.US, "%.1f MB", bytes / 1024.0 / 1024.0)
         }
@@ -1900,11 +1912,11 @@ class MainActivity : AppCompatActivity() {
             }
         for (intent in listOf(explicit, implicit, storageRoot)) {
             if (runCatching { startActivity(intent) }.isSuccess) {
-                if (intent !== explicit) snack("请按路径打开：$folder", 5_000L)
+                if (intent !== explicit) snack(getString(R.string.main_open_by_path, folder), 5_000L)
                 return
             }
         }
-        snack("请到「文件管理 → 下载 → CarDeck」查看", 5_000L)
+        snack(getString(R.string.main_open_downloads_hint), 5_000L)
     }
 
     /** 用系统默认应用打开（多数 ROM 会落到文件管理器 / 文本查看器预览）。 */
@@ -1928,10 +1940,10 @@ class MainActivity : AppCompatActivity() {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
         if (runCatching { startActivity(storageRoot) }.isSuccess) {
-            snack("请按路径打开：$displayPath", 5_000L)
+            snack(getString(R.string.main_open_by_path, displayPath), 5_000L)
             return
         }
-        snack("没有可打开文件的应用——请到文件管理器中按上述路径查找", 5_000L)
+        snack(getString(R.string.main_no_app_to_open), 5_000L)
     }
 
     /** 分享日志文件（微信/QQ/邮件等），内容 URI 带临时读权限。 */
@@ -1942,8 +1954,8 @@ class MainActivity : AppCompatActivity() {
                 putExtra(Intent.EXTRA_STREAM, uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-        runCatching { startActivity(Intent.createChooser(send, "分享日志文件")) }
-            .onFailure { snack("没有可分享的应用") }
+        runCatching { startActivity(Intent.createChooser(send, getString(R.string.main_share_chooser_title))) }
+            .onFailure { snack(getString(R.string.main_no_app_to_share)) }
     }
 
     private fun updateLogBottomButton() {
@@ -1974,7 +1986,7 @@ class MainActivity : AppCompatActivity() {
         val follow = consoleAtBottom()
         logLines.clear()
         if (!SessionController.logEnabled) {
-            logLines.addLast("日志采集已关闭（打开「监听日志」开关恢复）")
+            logLines.addLast(getString(R.string.main_log_capture_off))
         } else {
             text.lineSequence().forEach { line ->
                 if (line.isNotEmpty()) logLines.addLast(line)
@@ -2094,7 +2106,7 @@ class MainActivity : AppCompatActivity() {
             startupCheckRunning = true
             tickHero()
         }
-        shellStateText.text = "读取中…"
+        shellStateText.text = getString(R.string.main_shell_reading)
         Bg.run("shell-state") {
             if (ShizukuGate
                     .state(this) !=
@@ -2103,7 +2115,7 @@ class MainActivity : AppCompatActivity() {
                 runOnUiThread {
                     startupCheckRunning = false
                     if (heroState == HeroState.IDLE) applyHeroState(HeroState.IDLE)
-                    shellStateText.text = "Shizuku 未就绪——shell 状态读取需要 Shizuku"
+                    shellStateText.text = getString(R.string.main_shell_state_needs_shizuku)
                 }
                 return@run
             }
@@ -2122,13 +2134,18 @@ class MainActivity : AppCompatActivity() {
             val timeout = sh("settings get system screen_off_timeout").ifBlank { "?" }
             val text =
                 buildString {
-                    appendLine("letterbox 宽高比: $letterbox  （1.05=会话调优生效；0.0=系统默认）")
-                    appendLine("force_resizable: $forceResizable  （平板模式实验；默认 null/0）")
-                    appendLine("overlay_display_devices: $overlay  （叠加屏实验残留；应为 null）")
+                    appendLine(getString(R.string.main_shell_letterbox, letterbox))
+                    appendLine(getString(R.string.main_shell_force_resizable, forceResizable))
+                    appendLine(getString(R.string.main_shell_overlay, overlay))
                     appendLine("wm size: $wmSize")
                     appendLine("wm density: $wmDensity")
-                    appendLine("CarPlay 虚拟屏: " + displays.trim().replace("\n", ", ").ifEmpty { "无" })
-                    appendLine("screen_off_timeout: $timeout  （App 常亮功能管理）")
+                    appendLine(
+                        getString(
+                            R.string.main_shell_displays,
+                            displays.trim().replace("\n", ", ").ifEmpty { getString(R.string.main_shell_displays_none) },
+                        ),
+                    )
+                    appendLine(getString(R.string.main_shell_screen_timeout, timeout))
                 }
             runOnUiThread { shellStateText.text = text.trim() }
             if (startupCheck) {
@@ -2210,17 +2227,16 @@ class MainActivity : AppCompatActivity() {
     /** 启动检测到残留 CarPlay 虚拟屏：询问是否立即清理（上次会话异常退出遗留）。 */
     private fun promptResidualDisplays(residual: List<Pair<Int, String>>) {
         if (isFinishing || isDestroyed) return
-        val names = residual.joinToString("\n") { "· ${it.second}（displayId=${it.first}）" }
+        val names = residual.joinToString("\n") { getString(R.string.main_residual_item, it.second, it.first) }
         DarkMessageDialog.show(
             activity = this,
-            title = "检测到残留虚拟屏",
+            title = getString(R.string.main_residual_title),
             message =
-                "发现 ${residual.size} 个上次会话遗留的 CarPlay 虚拟屏：\n$names\n\n" +
-                    "残留屏会持续占用显示资源，并可能影响下次连接。是否立即清理？",
+                resources.getQuantityString(R.plurals.main_residual_message, residual.size, residual.size, names),
             actions =
                 listOf(
-                    DarkMessageDialog.Action("暂不") {},
-                    DarkMessageDialog.Action("清理", DarkMessageDialog.Emphasis.PRIMARY) {
+                    DarkMessageDialog.Action(getString(R.string.main_action_not_now)) {},
+                    DarkMessageDialog.Action(getString(R.string.main_action_clean), DarkMessageDialog.Emphasis.PRIMARY) {
                         pendingResidualDisplays = null
                         updateResidualChip()
                         if (heroState == HeroState.IDLE) applyHeroState(HeroState.IDLE)
@@ -2228,7 +2244,7 @@ class MainActivity : AppCompatActivity() {
                             val released = releaseDisplays(residual.map { it.first })
                             log("SHELL: 残留虚拟屏清理完成（释放 $released/${residual.size}）")
                             runOnUiThread {
-                                snack("已释放 $released/${residual.size} 个残留屏")
+                                snack(getString(R.string.main_residual_released, released, residual.size))
                                 refreshShellState()
                             }
                         }
@@ -2277,31 +2293,37 @@ class MainActivity : AppCompatActivity() {
 
     /** 一键把 shell 全局状态复位为系统默认值（含残留虚拟屏释放，保留当前会话屏）。 */
     private fun resetShellState() {
-        shellStateText.text = "复位中…"
+        shellStateText.text = getString(R.string.main_shell_resetting)
         Bg.run("shell-reset") {
             if (ShizukuGate
                     .state(this) !=
                 ShizukuGate.State.READY
             ) {
-                runOnUiThread { shellStateText.text = "Shizuku 未就绪——shell 复位需要 Shizuku" }
+                runOnUiThread { shellStateText.text = getString(R.string.main_shell_reset_needs_shizuku) }
                 return@run
             }
 
             fun sh(cmd: String) =
                 Shell
                     .exec(cmd, 5_000L)
+            // (日志名, 界面名资源（null = 技术名原样显示）, 命令)：日志保持中文，界面走资源
             val steps =
                 listOf(
-                    "letterbox 宽高比" to "cmd window reset-letterbox-style aspectRatio",
-                    "overlay 叠加屏" to "settings delete global overlay_display_devices",
-                    "force_resizable" to "settings delete global force_resizable_activities",
-                    "wm size" to "wm size reset",
-                    "wm density" to "wm density reset",
+                    Triple("letterbox 宽高比", R.string.main_shell_reset_step_letterbox, "cmd window reset-letterbox-style aspectRatio"),
+                    Triple("overlay 叠加屏", R.string.main_shell_reset_step_overlay, "settings delete global overlay_display_devices"),
+                    Triple("force_resizable", null, "settings delete global force_resizable_activities"),
+                    Triple("wm size", null, "wm size reset"),
+                    Triple("wm density", null, "wm density reset"),
                 )
+            val outcomes = steps.map { (name, labelRes, cmd) -> Triple(name, labelRes, sh(cmd)) }
             val results =
-                steps.map { (name, cmd) ->
-                    val r = sh(cmd)
+                outcomes.map { (name, _, r) ->
                     if (r.ok) "✓ $name" else "✗ $name（${r.output.take(40)}）"
+                }
+            val uiResults =
+                outcomes.map { (name, labelRes, r) ->
+                    val label = labelRes?.let { getString(it) } ?: name
+                    if (r.ok) "✓ $label" else getString(R.string.main_shell_reset_step_failed, label, r.output.take(40))
                 }
             // 残留虚拟屏释放：保留当前会话的各屏，其余 CarPlay* 屏逐一释放
             val ids =
@@ -2313,9 +2335,8 @@ class MainActivity : AppCompatActivity() {
             val summary = results.joinToString("；") + "；残留屏释放 $released/${ids.size}"
             log("SHELL-RESET: $summary")
             runOnUiThread {
-                shellStateText.text = "复位结果：\n" + results.joinToString("\n") +
-                    "\n残留虚拟屏: 释放 $released/${ids.size}（保留当前会话屏）\n" +
-                    "提示：letterbox 调优会在下次连接时自动重新应用"
+                shellStateText.text =
+                    getString(R.string.main_shell_reset_result, uiResults.joinToString("\n"), released, ids.size)
                 refreshShellState()
             }
         }
@@ -2326,17 +2347,14 @@ class MainActivity : AppCompatActivity() {
         if (android.provider.Settings.canDrawOverlays(this)) return
         DarkMessageDialog.show(
             activity = this,
-            title = "需要「显示在其他应用上层」权限",
-            message =
-                "$reason\n\n" +
-                    "用途：无操作时真息屏（屏幕断电但不锁屏，防止手机锁屏后车机触摸失效）。" +
-                    "不会读取或遮挡其他应用内容，点击屏幕立即恢复。",
+            title = getString(R.string.main_overlay_title),
+            message = getString(R.string.main_overlay_message, reason),
             actions =
                 listOf(
-                    DarkMessageDialog.Action("暂不") {
+                    DarkMessageDialog.Action(getString(R.string.main_action_not_now)) {
                         log("DIMMER: 用户暂未授权悬浮窗（暗幕不可用，常亮仍生效）")
                     },
-                    DarkMessageDialog.Action("去授权", DarkMessageDialog.Emphasis.PRIMARY) {
+                    DarkMessageDialog.Action(getString(R.string.main_action_grant), DarkMessageDialog.Emphasis.PRIMARY) {
                         try {
                             startActivity(
                                 android.content.Intent(
