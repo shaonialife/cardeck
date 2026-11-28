@@ -18,6 +18,6 @@
     <string name="launcher_letterbox_body_will_open_landscape">Откроется в альбомном</string>
     <string name="launcher_letterbox_button_wait">Подождите</string>
     <string name="launcher_letterbox_title_still_portrait">Всё ещё книжный</string>
-    <string name="launcher_letterbox_body_maybe_unsupported">Возможно, не поддерживается</string>
+    <string name="launcher_letterbox_body_maybe_unsupported">Может не поддерживаться</string>
     <string name="launcher_letterbox_button_close">Закрыть</string>
 </resources>

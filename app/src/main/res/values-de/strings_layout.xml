@@ -6,7 +6,7 @@
     <string name="layout_main_hu_service_online">Head-Unit-Dienst online</string>
     <string name="layout_main_head_unit_cd">Head-Unit</string>
     <string name="layout_main_not_connected">Nicht verbunden</string>
-    <string name="layout_main_clean_leftover_displays">Reste-Displays löschen</string>
+    <string name="layout_main_clean_leftover_displays">Verbliebene Displays löschen</string>
     <string name="layout_main_hero_hint">Kopple dein Handy per Bluetooth mit der Head-Unit und tippe dann unten, um kabellos zu verbinden</string>
     <string name="layout_main_hero_stats" formatted="false">Auflösung 100% · 30/30 fps</string>
     <string name="layout_main_action_cd">Aktion</string>
@@ -26,7 +26,7 @@
     <string name="layout_main_hu_audio">Ton über Head-Unit</string>
     <string name="layout_main_hu_audio_desc">Benötigt Übertragungsberechtigung, optional · aus = kein Ton im Fahrzeug</string>
     <string name="layout_main_hu_display_section">Head-Unit-Anzeige</string>
-    <string name="layout_main_fake_screen_off_cd">Scheinbar ausgeschalteter Bildschirm</string>
+    <string name="layout_main_fake_screen_off_cd">Bildschirm scheinbar aus</string>
     <string name="layout_main_screen_off_now">Bildschirm jetzt aus</string>
     <string name="layout_main_screen_off_desc">Tippe irgendwo auf den Handybildschirm, um ihn wieder einzuschalten</string>
     <string name="layout_main_enter_cd">Öffnen</string>

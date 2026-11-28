@@ -20,7 +20,7 @@
     <string name="main_hero_connected_subline">Подключено · %1$s · %2$02d:%3$02d · Идёт передача видео</string>
     <string name="main_hotspot_fallback">Точка доступа головного устройства</string>
     <string name="main_cta_connect">Подключить</string>
-    <string name="main_cta_cancel">Отменить подключение</string>
+    <string name="main_cta_cancel">Отменить</string>
     <string name="main_cta_disconnect">Отключить</string>
     <string name="main_audio_tag_on">Звук через головное устройство · Вкл.</string>
     <string name="main_audio_tag_off">Звук через головное устройство · Выкл.</string>
@@ -77,7 +77,7 @@
     <string name="main_wifi_psk_missing">Пароля точки доступа пока нет — он будет получен автоматически после подключения Bluetooth</string>
     <string name="main_ssid_waiting">Ожидание данных от головного устройства (будут получены автоматически после подключения Bluetooth)</string>
     <string name="main_dimmer_not_ready">Затемнение не готово (включится автоматически после подключения)</string>
-    <string name="main_overlay_reason_always_on">Режим «Не выключать экран + затемнение» включён.</string>
+    <string name="main_overlay_reason_always_on">Режим «Не выключать + затемнение» включён.</string>
     <string name="main_badge_ready">Готово</string>
     <string name="main_badge_not_ready">Не готово</string>
     <string name="main_badge_unpaired">Нет сопряжения</string>
@@ -106,7 +106,7 @@
     <string name="main_picker_scan_denied_toast">Нет разрешения «Устройства поблизости» — невозможно найти устройства поблизости</string>
     <string name="main_picker_need_permission">Для поиска нужно разрешение «Устройства поблизости»…</string>
     <string name="main_picker_scanning">Поиск Bluetooth-устройств поблизости…</string>
-    <string name="main_picker_scan_failed">Не удалось начать поиск — убедитесь, что Bluetooth включён, и нажмите «Повторить поиск»</string>
+    <string name="main_picker_scan_failed">Не удалось начать поиск — убедитесь, что Bluetooth включён, и нажмите «Искать снова»</string>
     <plurals name="main_picker_scanning_found">
         <item quantity="one">Поиск продолжается… найдено %1$d несопряжённое устройство</item>
         <item quantity="few">Поиск продолжается… найдено %1$d несопряжённых устройства</item>
@@ -126,7 +126,7 @@
         <item quantity="many">Скопировано %1$d символов журнала</item>
         <item quantity="other">Скопировано %1$d символа журнала</item>
     </plurals>
-    <string name="main_log_capture_off">Запись журнала отключена (чтобы возобновить, снова включите переключатель журнала)</string>
+    <string name="main_log_capture_off">Запись журнала отключена (чтобы возобновить, снова включите «Журнал в реальном времени»)</string>
     <string name="main_export_all_progress">Экспорт всех журналов…</string>
     <string name="main_export_session_progress">Экспорт журналов с момента текущего запуска…</string>
     <string name="main_export_failed">Не удалось экспортировать — проверьте свободное место и повторите попытку</string>

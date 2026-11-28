@@ -22,7 +22,7 @@
     <string name="session_toast_turn_on_wifi">Schalte WLAN in den WLAN-Einstellungen ein</string>
     <string name="session_hint_cancelled_wifi_required">Abgebrochen. Für den Hotspot der Head-Unit muss WLAN an sein</string>
     <string name="session_hint_wifi_off_required">WLAN ist aus. Für den Hotspot der Head-Unit muss WLAN an sein</string>
-    <string name="session_hint_waiting_wifi_on">Warte auf WLAN (max. 120 s, mit „Verbindung abbrechen“ beenden)</string>
+    <string name="session_hint_waiting_wifi_on">Warte auf WLAN (max. 120 s, mit „Abbrechen“ beenden)</string>
     <string name="session_hint_wifi_off_cannot_connect">WLAN ist aus. Keine Verbindung zum Hotspot der Head-Unit möglich</string>
     <string name="session_dialog_join_failed_title">Verbindung zum Head-Unit-Hotspot fehlgeschlagen</string>
     <string name="session_dialog_join_failed_message">Automatische Verbindung mit \"%1$s\" fehlgeschlagen (Hotspot evtl. außer Reichweite oder vom System abgelehnt).\n\n„Wiederholen“ versucht es noch einmal automatisch (zuerst still ohne Dialog, erst danach mit Systembestätigung). Du kannst dich auch manuell in den WLAN-Einstellungen verbinden (das Passwort ist in der Zwischenablage).</string>

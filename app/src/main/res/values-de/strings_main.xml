@@ -18,7 +18,7 @@
     <string name="main_hero_connected_subline">Verbunden · %1$s · %2$02d:%3$02d · Video wird übertragen</string>
     <string name="main_hotspot_fallback">Hotspot der Head-Unit</string>
     <string name="main_cta_connect">Verbinden</string>
-    <string name="main_cta_cancel">Verbindung abbrechen</string>
+    <string name="main_cta_cancel">Abbrechen</string>
     <string name="main_cta_disconnect">Verbindung trennen</string>
     <string name="main_audio_tag_on">Ton über Head-Unit · An</string>
     <string name="main_audio_tag_off">Ton über Head-Unit · Aus</string>
@@ -39,7 +39,7 @@
     <string name="main_action_close">Schließen</string>
     <string name="main_action_not_now">Nicht jetzt</string>
     <string name="main_action_clean">Bereinigen</string>
-    <string name="main_action_grant">Berechtigen</string>
+    <string name="main_action_grant">Erteilen</string>
 
     <!-- Dialoge vor dem Verbinden -->
     <string name="main_cancel_connect_title">Verbindung abbrechen?</string>
@@ -73,7 +73,7 @@
     <string name="main_wifi_psk_missing">Noch kein Hotspot-Passwort – wird nach der Bluetooth-Verbindung automatisch abgerufen</string>
     <string name="main_ssid_waiting">Warte auf die Head-Unit (wird nach der Bluetooth-Verbindung automatisch abgerufen)</string>
     <string name="main_dimmer_not_ready">Abdunklung nicht bereit (wird nach erfolgreicher Verbindung automatisch aktiviert)</string>
-    <string name="main_overlay_reason_always_on">„Immer an + Abdunklung“ ist aktiviert.</string>
+    <string name="main_overlay_reason_always_on">„Immer an + Abdunkeln“ ist aktiviert.</string>
     <string name="main_badge_ready">Bereit</string>
     <string name="main_badge_not_ready">Nicht bereit</string>
     <string name="main_badge_unpaired">Nicht gekoppelt</string>
@@ -100,7 +100,7 @@
     <string name="main_picker_scan_denied_toast">Berechtigung „Geräte in der Nähe“ fehlt – Geräte in der Nähe können nicht gesucht werden</string>
     <string name="main_picker_need_permission">Für die Suche ist die Berechtigung „Geräte in der Nähe“ nötig…</string>
     <string name="main_picker_scanning">Suche nach Bluetooth-Geräten in der Nähe…</string>
-    <string name="main_picker_scan_failed">Suche konnte nicht gestartet werden – prüfe, ob Bluetooth an ist, und tippe auf „Neu suchen“</string>
+    <string name="main_picker_scan_failed">Suche konnte nicht gestartet werden – prüfe, ob Bluetooth an ist, und tippe auf „Erneut suchen“</string>
     <plurals name="main_picker_scanning_found">
         <item quantity="one">Suche läuft weiter… %1$d nicht gekoppeltes Gerät gefunden</item>
         <item quantity="other">Suche läuft weiter… %1$d nicht gekoppelte Geräte gefunden</item>
@@ -109,20 +109,20 @@
     <string name="main_pair_start_failed">Kopplung lässt sich nicht starten – kopple manuell in den Bluetooth-Einstellungen des Systems</string>
     <string name="main_pair_incomplete">Kopplung nicht abgeschlossen – tippe erneut auf „Koppeln“ oder kopple manuell in den Bluetooth-Einstellungen des Systems</string>
 
-    <!-- Protokollkarte / Export -->
-    <string name="main_log_empty">Protokoll ist leer</string>
-    <string name="main_log_clip_label">CarDeck-Protokoll</string>
+    <!-- Log-Karte / Export -->
+    <string name="main_log_empty">Log ist leer</string>
+    <string name="main_log_clip_label">CarDeck-Log</string>
     <plurals name="main_log_copied">
-        <item quantity="one">%1$d Zeichen Protokoll kopiert</item>
-        <item quantity="other">%1$d Zeichen Protokoll kopiert</item>
+        <item quantity="one">%1$d Zeichen Log kopiert</item>
+        <item quantity="other">%1$d Zeichen Log kopiert</item>
     </plurals>
-    <string name="main_log_capture_off">Protokollaufzeichnung ist aus (schalte den Protokollschalter wieder ein, um sie fortzusetzen)</string>
-    <string name="main_export_all_progress">Alle Protokolle werden exportiert…</string>
-    <string name="main_export_session_progress">Protokolle seit diesem Start werden exportiert…</string>
+    <string name="main_log_capture_off">Log-Aufzeichnung ist aus (schalte „Live-Log“ wieder ein, um sie fortzusetzen)</string>
+    <string name="main_export_all_progress">Alle Logs werden exportiert…</string>
+    <string name="main_export_session_progress">Logs seit diesem Start werden exportiert…</string>
     <string name="main_export_failed">Export fehlgeschlagen – prüfe den Speicherplatz und versuche es erneut</string>
-    <string name="main_export_scope_session">Enthält nur Protokolle seit dem aktuellen App-Start. Für ältere Einträge halte die Export-Schaltfläche gedrückt.</string>
-    <string name="main_export_scope_all">Enthält ältere Protokolle (Dateigrenze 2 MB, darüber wird nur der neueste Teil behalten).</string>
-    <string name="main_export_done_title">Protokoll exportiert</string>
+    <string name="main_export_scope_session">Enthält nur Logs seit dem aktuellen App-Start. Für ältere Einträge halte die Export-Schaltfläche gedrückt.</string>
+    <string name="main_export_scope_all">Enthält ältere Logs (Dateigrenze 2 MB, darüber wird nur der neueste Teil behalten).</string>
+    <string name="main_export_done_title">Log exportiert</string>
     <string name="main_export_done_message">Speicherort:\n%1$s\n\nGröße: %2$s\n%3$s\n\nDu findest die Datei unter „Dateimanager → Download → CarDeck“ oder kannst sie direkt mit dem Entwickler teilen, um Probleme zu untersuchen.</string>
     <plurals name="main_bytes">
         <item quantity="one">%1$d Byte</item>
@@ -131,7 +131,7 @@
     <string name="main_open_by_path">Öffne diesen Pfad: %1$s</string>
     <string name="main_open_downloads_hint">Sieh unter „Dateimanager → Download → CarDeck“ nach</string>
     <string name="main_no_app_to_open">Keine App zum Öffnen der Datei – suche sie im Dateimanager unter dem obigen Pfad</string>
-    <string name="main_share_chooser_title">Protokolldatei teilen</string>
+    <string name="main_share_chooser_title">Log-Datei teilen</string>
     <string name="main_no_app_to_share">Keine App zum Teilen verfügbar</string>
 
     <!-- Erweitert: globaler Shell-Status -->

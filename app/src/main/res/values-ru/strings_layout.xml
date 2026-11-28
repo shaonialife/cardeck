@@ -11,7 +11,7 @@
     <string name="layout_main_hero_stats" formatted="false">Разрешение 100% · 30/30 fps</string>
     <string name="layout_main_action_cd">Действие</string>
     <string name="layout_main_start_connection">Подключить</string>
-    <string name="layout_main_hu_audio_on">Звук на головном устройстве · Вкл.</string>
+    <string name="layout_main_hu_audio_on">Звук через головное устройство · Вкл.</string>
     <string name="layout_main_prep_title">Подготовка подключения</string>
     <string name="layout_main_checking">Проверка…</string>
     <string name="layout_main_ready">Готово</string>
@@ -23,7 +23,7 @@
     <string name="layout_main_hu_hotspot">Точка доступа головного устройства</string>
     <string name="layout_main_go_connect">Подключить</string>
     <string name="layout_main_audio_cd">Звук</string>
-    <string name="layout_main_hu_audio">Звук на головном устройстве</string>
+    <string name="layout_main_hu_audio">Звук через головное устройство</string>
     <string name="layout_main_hu_audio_desc">Нужно разрешение на трансляцию, необязательно · если выключено, звука в машине нет</string>
     <string name="layout_main_hu_display_section">Экран головного устройства</string>
     <string name="layout_main_fake_screen_off_cd">Имитация выключенного экрана</string>
@@ -32,7 +32,7 @@
     <string name="layout_main_enter_cd">Открыть</string>
     <string name="layout_main_landscape_cd">Альбомная ориентация</string>
     <string name="layout_main_hu_settings">Настройки головного устройства</string>
-    <string name="layout_main_hu_settings_desc">Приложения на главном экране · альбомная ориентация · Dock · панель Dashboard</string>
+    <string name="layout_main_hu_settings_desc">Приложения на главном экране · альбомная ориентация приложений · Dock · панель Dashboard</string>
     <string name="layout_main_terminal_cd">Терминал</string>
     <string name="layout_main_shell_state_title">Глобальное состояние shell</string>
     <string name="layout_main_shell_state_desc">letterbox / виртуальный экран / переопределения wm — для отладки</string>
@@ -73,7 +73,7 @@
     <string name="layout_picker_rescan">Искать снова</string>
     <string name="layout_picker_scanning">Поиск Bluetooth-устройств поблизости…</string>
     <string name="layout_picker_cancel">Отмена</string>
-    <string name="layout_desktop_landscape_hint">Если включена «Альбомная ориентация», приложения с книжной ориентацией отображаются на головном устройстве в альбомной ориентации на весь экран, начиная со следующего подключения. При переключении приложение сразу перезапускается (несохранённое состояние экрана будет потеряно).</string>
+    <string name="layout_desktop_landscape_hint">Если включена «Альбомная», приложения с книжной ориентацией отображаются на головном устройстве в альбомной ориентации на весь экран, начиная со следующего подключения. При переключении приложение сразу перезапускается (несохранённое состояние экрана будет потеряно).</string>
     <string name="layout_desktop_col_landscape">Альбомная</string>
     <string name="layout_desktop_col_home">Главный экран</string>
     <string name="layout_desktop_loading">Загрузка списка приложений…</string>
