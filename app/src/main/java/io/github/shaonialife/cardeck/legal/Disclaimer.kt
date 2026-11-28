@@ -14,6 +14,9 @@ object DisclaimerPrefs {
      * 用户接受的是「当时那一版」内容，条款变了就该重新确认。
      *
      * v2（2026-10-18）：应用改名 CarDeck，补「非官方」「非 MFi」与 MIT 开源说明。
+     *
+     * 多语言：values-xx 里的译文必须与中文原文（res/values/strings_legal.xml）**含义一致**，
+     * 仅新增/修订译文不改版本号；条款内容有实质变化时（任一语言）版本号 +1。
      */
     const val CURRENT_VERSION = 2
 
@@ -68,20 +71,29 @@ internal fun needsDisclaimerAtLaunch(
     currentVersion: Int,
 ): Boolean = acceptedVersion < currentVersion
 
+/** 「接受」暂不可点的原因（UI 据此取 legal_disclaimer_block_* 文案）。 */
+internal enum class DisclaimerBlockReason {
+    /** 既要滑到底，也要等倒计时。 */
+    SCROLL_AND_WAIT,
+
+    /** 只差倒计时。 */
+    WAIT,
+
+    /** 只差滑到底。 */
+    SCROLL,
+}
+
 /**
- * 底部提示文案（让用户知道「为什么按钮点不动」）。返回 null 表示可以点。
+ * 底部提示的原因（让用户知道「为什么按钮点不动」）。返回 null 表示可以点。
  */
 internal fun disclaimerBlockReason(
     countdownDone: Boolean,
     contentScrollable: Boolean,
     scrolledToBottom: Boolean,
-    remainingSeconds: Int,
-): String? =
+): DisclaimerBlockReason? =
     when {
-        !countdownDone && contentScrollable && !scrolledToBottom ->
-            "请滑动阅读至底部，并等待 $remainingSeconds 秒"
-
-        !countdownDone -> "请等待 $remainingSeconds 秒后接受"
-        contentScrollable && !scrolledToBottom -> "请滑动阅读至底部"
+        !countdownDone && contentScrollable && !scrolledToBottom -> DisclaimerBlockReason.SCROLL_AND_WAIT
+        !countdownDone -> DisclaimerBlockReason.WAIT
+        contentScrollable && !scrolledToBottom -> DisclaimerBlockReason.SCROLL
         else -> null
     }

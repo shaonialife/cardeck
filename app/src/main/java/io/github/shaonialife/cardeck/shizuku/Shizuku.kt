@@ -6,6 +6,8 @@ import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.os.IBinder
 import android.util.Log
+import androidx.annotation.StringRes
+import io.github.shaonialife.cardeck.R
 import io.github.shaonialife.cardeck.util.Bg
 import moe.shizuku.server.IShizukuService
 import java.io.FileInputStream
@@ -116,10 +118,53 @@ object ShizukuGate {
     }
 
     /**
-     * 未就绪时的引导文案（纯函数，可单测）。
+     * 未就绪时的引导（纯函数，可单测）：返回资源 id，由 UI 用自己的 Context 取文案。
      *
      * 三种未就绪状态的**处置方式完全不同**（装/启动/授权），混成一句
      * 「Shizuku 未就绪」用户无从下手——这是共享给朋友后最容易被问住的地方。
+     */
+    internal fun guidanceRes(state: State): ShizukuGuidanceRes =
+        when (state) {
+            State.NOT_INSTALLED ->
+                ShizukuGuidanceRes(
+                    title = R.string.shizuku_guidance_not_installed_title,
+                    message = R.string.shizuku_guidance_not_installed_message,
+                    primaryLabel = null,
+                )
+
+            State.NOT_RUNNING ->
+                ShizukuGuidanceRes(
+                    title = R.string.shizuku_guidance_not_running_title,
+                    message = R.string.shizuku_guidance_not_running_message,
+                    primaryLabel = R.string.shizuku_guidance_not_running_action,
+                )
+
+            State.UNAUTHORIZED ->
+                ShizukuGuidanceRes(
+                    title = R.string.shizuku_guidance_unauthorized_title,
+                    message = R.string.shizuku_guidance_unauthorized_message,
+                    primaryLabel = R.string.shizuku_guidance_unauthorized_action,
+                )
+
+            State.READY -> ShizukuGuidanceRes(R.string.shizuku_guidance_ready_title, null, null)
+        }
+
+    /** [guidanceRes] 按 [context] 的语言解析成文案（READY 的 message 为空串）。 */
+    internal fun guidanceOf(
+        context: Context,
+        state: State,
+    ): ShizukuGuidance {
+        val res = guidanceRes(state)
+        return ShizukuGuidance(
+            title = context.getString(res.title),
+            message = res.message?.let { context.getString(it) }.orEmpty(),
+            primaryLabel = res.primaryLabel?.let { context.getString(it) },
+        )
+    }
+
+    /**
+     * **过渡用**：无 Context 的旧接口，固定返回中文（与 res/values/strings_shizuku.xml 逐字一致，
+     * 由 ShizukuGuidanceTest 校验）。调用方改用 [guidanceOf] (context, state) 后删除。
      */
     internal fun guidanceOf(state: State): ShizukuGuidance =
         when (state) {
@@ -162,7 +207,16 @@ object ShizukuGate {
         }
 }
 
-/** Shizuku 未就绪时的引导内容（见 [ShizukuGate.guidanceOf]）。 */
+/** Shizuku 未就绪时的引导资源（见 [ShizukuGate.guidanceRes]）。 */
+internal data class ShizukuGuidanceRes(
+    @StringRes val title: Int,
+    /** null = 无正文（仅 READY）。 */
+    @StringRes val message: Int?,
+    /** null = 本机没有可执行的主操作（未安装时无处可跳）。 */
+    @StringRes val primaryLabel: Int?,
+)
+
+/** Shizuku 未就绪时的引导内容（已按语言解析，见 [ShizukuGate.guidanceOf]）。 */
 internal data class ShizukuGuidance(
     val title: String,
     val message: String,
