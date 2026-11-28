@@ -161,50 +161,6 @@ object ShizukuGate {
             primaryLabel = res.primaryLabel?.let { context.getString(it) },
         )
     }
-
-    /**
-     * **过渡用**：无 Context 的旧接口，固定返回中文（与 res/values/strings_shizuku.xml 逐字一致，
-     * 由 ShizukuGuidanceTest 校验）。调用方改用 [guidanceOf] (context, state) 后删除。
-     */
-    internal fun guidanceOf(state: State): ShizukuGuidance =
-        when (state) {
-            State.NOT_INSTALLED ->
-                ShizukuGuidance(
-                    title = "需要先安装 Shizuku",
-                    message =
-                        "连接车机依赖 Shizuku 提供的 shell 权限：创建虚拟屏、注入触摸、" +
-                            "读取窗口状态都要经过它。\n\n" +
-                            "以下任一实现均可：Shizuku（官方，免 root，ADB / 无线调试启动）、" +
-                            "Sui（官方 root 版，Magisk 模块）、Shizuku+（社区分支）。" +
-                            "安装并启动服务后，回到这里点「重试检查」。",
-                    primaryLabel = null,
-                )
-
-            State.NOT_RUNNING ->
-                ShizukuGuidance(
-                    title = "Shizuku 服务未运行",
-                    message =
-                        "已安装 Shizuku 系实现，但服务当前没有运行，此时连接会失败" +
-                            "（车机没有画面、触摸也不可用）。\n\n" +
-                            "请打开对应的 App 启动服务（官方 Shizuku 手机重启后需重新启动一次；" +
-                            "Sui 走 Magisk 模块通常开机自启，未运行请检查模块是否启用），" +
-                            "然后回来点「重试检查」。",
-                    primaryLabel = "打开 Shizuku",
-                )
-
-            State.UNAUTHORIZED ->
-                ShizukuGuidance(
-                    title = "未授权本应用使用 Shizuku",
-                    message =
-                        "Shizuku 服务已在运行，但本应用还没有获得授权，此时连接会失败" +
-                            "（车机没有画面、触摸也不可用）。\n\n" +
-                            "点「请求授权」并在弹出的窗口中点「允许」；若之前拒绝过，" +
-                            "请到 Shizuku App →「授权应用」里手动允许本应用。",
-                    primaryLabel = "请求授权",
-                )
-
-            State.READY -> ShizukuGuidance("Shizuku 就绪", "", null)
-        }
 }
 
 /** Shizuku 未就绪时的引导资源（见 [ShizukuGate.guidanceRes]）。 */

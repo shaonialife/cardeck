@@ -103,18 +103,6 @@ class ShizukuGuidanceTest {
     }
 
     @Test
-    fun legacyChineseGuidanceMatchesResources() {
-        // 过渡期旧接口（无 Context，中文字面量）必须与资源逐字一致，防止两处文案漂移
-        ShizukuGate.State.entries.forEach { state ->
-            val legacy = ShizukuGate.guidanceOf(state)
-            val res = ShizukuGate.guidanceRes(state)
-            assertEquals(state.name, zhText(res.title), legacy.title)
-            assertEquals(state.name, zhText(res.message).orEmpty(), legacy.message)
-            assertEquals(state.name, zhText(res.primaryLabel), legacy.primaryLabel)
-        }
-    }
-
-    @Test
     fun fallbackImplementationListCoversOfficialSuiAndPlus() {
         // 兜底清单（权限定义发现的备用路径）：互不相同、官方包名探测首位
         val pkgs = ShizukuGate.KNOWN_IMPLEMENTATIONS

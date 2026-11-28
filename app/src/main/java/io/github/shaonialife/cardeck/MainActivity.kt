@@ -420,7 +420,7 @@ class MainActivity : AppCompatActivity() {
      * 走 [DarkMessageDialog] 自绘面板——系统 AlertDialog 是浅色主题，与深色 UI 割裂。
      */
     private fun promptShizukuNotReady(state: ShizukuGate.State) {
-        val guidance = ShizukuGate.guidanceOf(state)
+        val guidance = ShizukuGate.guidanceOf(this, state)
         val actions = mutableListOf<DarkMessageDialog.Action>()
         actions += DarkMessageDialog.Action(getString(R.string.main_action_cancel)) {}
         actions +=
@@ -977,7 +977,7 @@ class MainActivity : AppCompatActivity() {
             val gate = ShizukuGate.state(this)
             if (gate != ShizukuGate.State.READY) {
                 heroSubline.text =
-                    getString(R.string.main_hero_shizuku_not_ready, ShizukuGate.guidanceOf(gate).title)
+                    getString(R.string.main_hero_shizuku_not_ready, ShizukuGate.guidanceOf(this, gate).title)
             }
         }
         updateConnectedSubline()
