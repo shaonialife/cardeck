@@ -37,7 +37,7 @@
             android:layout_width="38.10dp"
             android:layout_height="match_parent"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="回到桌面"
+            android:contentDescription="@string/layout_dock_bar_home_cd"
             android:padding="9.90dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_dock_home" />

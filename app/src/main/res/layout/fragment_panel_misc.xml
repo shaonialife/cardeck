@@ -19,7 +19,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="上车自动连接"
+            android:text="@string/layout_misc_auto_connect"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -40,7 +40,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="开"
+                android:text="@string/layout_misc_on"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -54,7 +54,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="关"
+                android:text="@string/layout_misc_off"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -65,7 +65,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="车机蓝牙连上时自动拉起会话（需 Shizuku 已启动）。需要「显示在其他应用上层」权限才能在后台启动；该权限缺失时会自动补授。"
+            android:text="@string/layout_misc_auto_connect_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -73,7 +73,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="HID 原始日志"
+            android:text="@string/layout_misc_hid_raw_log"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -94,7 +94,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="开"
+                android:text="@string/layout_misc_on"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -108,7 +108,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="关"
+                android:text="@string/layout_misc_off"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -119,7 +119,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="键位校准用：打开后每帧 HID 报文写一行 HID-RAW（uuid + hex 字节），对照按下方向盘/旋钮时打印的字节调整键位映射。平时请关闭，避免日志刷屏。"
+            android:text="@string/layout_misc_hid_raw_log_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -127,7 +127,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="完整触摸日志"
+            android:text="@string/layout_misc_touch_log"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -148,7 +148,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="开"
+                android:text="@string/layout_misc_on"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -163,7 +163,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="关"
+                android:text="@string/layout_misc_off"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -174,7 +174,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="调试车机触摸用：打开后逐条打印触点坐标与注入结果；默认关（只出每 5 秒一条的汇总计数，无坐标），避免连续触摸时日志刷屏。"
+            android:text="@string/layout_misc_touch_log_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -182,7 +182,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="交互滞后但帧率正常（事件派发堆积）时调高试验；拖动即时生效"
+            android:text="@string/layout_misc_input_tuning_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -190,7 +190,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="音频路由自愈"
+            android:text="@string/layout_misc_audio_route_heal"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -211,7 +211,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="开"
+                android:text="@string/layout_misc_on"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -225,7 +225,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="关"
+                android:text="@string/layout_misc_off"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -235,7 +235,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="连接期间检测到媒体输出被蓝牙设备抢走（耳机回连等，车机侧会变无声）时，自动断开该设备恢复声音。"
+            android:text="@string/layout_misc_audio_route_heal_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -244,7 +244,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="断开保留虚拟屏"
+            android:text="@string/layout_misc_keep_vd"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -270,7 +270,7 @@
                     android:paddingTop="6dp"
                     android:paddingRight="18dp"
                     android:paddingBottom="6dp"
-                    android:text="开"
+                    android:text="@string/layout_misc_on"
                     android:textColor="#FFFFFFFF"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -284,7 +284,7 @@
                     android:paddingTop="6dp"
                     android:paddingRight="18dp"
                     android:paddingBottom="6dp"
-                    android:text="关"
+                    android:text="@string/layout_misc_off"
                     android:textColor="#FF8E8E93"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -296,7 +296,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:layout_marginLeft="14dp"
-                android:text="重试窗口"
+                android:text="@string/layout_misc_retry_windows"
                 android:textColor="#FF8E8E93"
                 android:textSize="12sp" />
 
@@ -323,7 +323,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="任何断开（手动/意外）后保留虚拟屏，屏上应用原样存活、页面状态分毫不动；重连成功即恢复原样。每 60s 一个重试窗口，连续 N 窗未恢复则销毁（屏上应用自动挪回手机继续运行）。重装 CarDeck 后重进也能按快照复用。"
+            android:text="@string/layout_misc_keep_vd_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -333,7 +333,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="断开后保留应用横屏"
+            android:text="@string/layout_misc_keep_landscape"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -354,7 +354,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="开"
+                android:text="@string/layout_misc_on"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -369,7 +369,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="关"
+                android:text="@string/layout_misc_off"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -380,7 +380,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="断开会话时，屏上应用（如导航）会自动挪回手机继续运行——不退出、页面状态保留，名单内应用不撤销横屏覆盖、不重启；已退出的应用照常复原。在「管理桌面应用」里手动关闭某应用横屏仍会立即生效（应用会重启）。"
+            android:text="@string/layout_misc_keep_landscape_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -390,7 +390,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="音频采集首选链路"
+            android:text="@string/layout_misc_audio_capture_pref"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -411,7 +411,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="播放捕获"
+                android:text="@string/layout_misc_audio_capture_playback"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -426,7 +426,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="REMOTE_SUBMIX"
+                android:text="@string/layout_misc_audio_capture_submix"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -437,7 +437,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="播放捕获（默认）：走 MediaProjection 投屏授权。REMOTE_SUBMIX：shell 管道直采（需 Shizuku 在场），会接管手机媒体路由、手机本地静音。首选不可用时自动落到另一条；下次连接生效。"
+            android:text="@string/layout_misc_audio_capture_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
