@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_service_channel_name">CarDeck connection</string>
+    <string name="core_service_channel_description">Keeps the connection to the head unit alive</string>
+    <string name="core_service_notification_title">CarDeck is running</string>
+    <string name="core_service_notification_text">Keeping the connection to the head unit alive. Open the app to view logs.</string>
+    <string name="core_service_hint_projection_needed">Head unit audio needs screen-casting permission. Tap \"Start now\" in the dialog that appears.</string>
+</resources>

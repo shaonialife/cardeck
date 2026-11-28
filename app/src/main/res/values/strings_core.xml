@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- service/CarPlayService：前台保活通知（渠道 ID 不变） -->
+    <string name="core_service_channel_name">CarDeck 连接</string>
+    <string name="core_service_channel_description">保持与车机的连接</string>
+    <string name="core_service_notification_title">CarDeck 运行中</string>
+    <string name="core_service_notification_text">正在保持与车机的连接，点开应用可查看日志</string>
+    <!-- service/CarPlayService：自动连接时首页/横幅状态行 -->
+    <string name="core_service_hint_projection_needed">车机声音需要投屏授权——请在弹出的窗口点「立即开始」</string>
+</resources>
