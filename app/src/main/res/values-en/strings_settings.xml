@@ -22,7 +22,7 @@
     <string name="settings_desktop_removed">\"%1$s\" removed from home screen</string>
     <string name="settings_ori_unsupported_banner">This system does not support app landscape: Android 14 or later is required (both landscape compat changes were added to the platform in Android 14).\nCurrent: Android %1$s (SDK %2$d). The \"Landscape\" column is disabled; home screen selection is not affected.</string>
     <string name="settings_ori_orphan_separator">", "</string>
-    <string name="settings_ori_orphan_more">" and %1$d more"</string>
+    <string name="settings_ori_orphan_more">" and others, %1$d in total"</string>
     <string name="settings_ori_orphan_banner">Landscape leftovers outside the list (%1$d): %2$s\nTap to clear</string>
     <string name="settings_ori_clear_title">Clear landscape leftovers</string>
     <string name="settings_ori_orphan_dialog_message">These entries are no longer in the app list, but their system landscape override is still on:\n%1$s\n\nClearing restarts any of these apps that are running (unsaved screen state is lost); uninstalled entries are not affected. Continue?</string>
