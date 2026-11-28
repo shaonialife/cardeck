@@ -32,7 +32,7 @@
     <string name="layout_main_enter_cd">Открыть</string>
     <string name="layout_main_landscape_cd">Альбомная ориентация</string>
     <string name="layout_main_hu_settings">Настройки головного устройства</string>
-    <string name="layout_main_hu_settings_desc">Приложения на главном экране · альбомная ориентация · Dock · приборная панель</string>
+    <string name="layout_main_hu_settings_desc">Приложения на главном экране · альбомная ориентация · Dock · панель Dashboard</string>
     <string name="layout_main_terminal_cd">Терминал</string>
     <string name="layout_main_shell_state_title">Глобальное состояние shell</string>
     <string name="layout_main_shell_state_desc">letterbox / виртуальный экран / переопределения wm — для отладки</string>
@@ -58,7 +58,7 @@
     <string name="layout_settings_title">Настройки головного устройства</string>
     <string name="layout_settings_manage_apps">Приложения на главном экране</string>
     <string name="layout_settings_dock">Настройки Dock</string>
-    <string name="layout_settings_dashboard">Приборная панель</string>
+    <string name="layout_settings_dashboard">Dashboard</string>
     <string name="layout_settings_display">Экран</string>
     <string name="layout_settings_misc">Прочее</string>
     <string name="layout_settings_narrow_back_cd">Назад</string>
@@ -92,14 +92,14 @@
     <string name="layout_display_wallpaper">Обои головного устройства</string>
     <string name="layout_display_wallpaper_change">Изменить</string>
     <string name="layout_display_wallpaper_reset">По умолчанию</string>
-    <string name="layout_display_wallpaper_desc">На весь экран, aspectFill; фрагменты обоев для главного экрана, Dock и карточек приборной панели обновляются вместе, во время сеанса — примерно за 1 с</string>
+    <string name="layout_display_wallpaper_desc">На весь экран, aspectFill; фрагменты обоев для главного экрана, Dock и карточек панели Dashboard обновляются вместе, во время сеанса — примерно за 1 с</string>
     <string name="layout_dock_intro">Настройте затемнение и размытие по Гауссу для обоев Dock; изменения применяются при перетаскивании.</string>
     <string name="layout_dock_dim_opacity">Затемнение</string>
     <string name="layout_dock_blur">Размытие фона</string>
     <string name="layout_dock_width">Ширина панели</string>
     <string name="layout_dock_width_desc" formatted="false">Пропорционально масштабирует весь Dock (значки/часы/текст), 50%–100%; действует после сохранения со следующего подключения</string>
-    <string name="layout_map_app_desc">Приложение карт для экрана карты на приборной панели; применяется сразу после выбора.</string>
-    <string name="layout_map_right_card_desc">Правая карточка: содержимое карточки на другой стороне приборной панели. Закреплённые приложения работают на отдельном экране с плотностью телефона; нажатие на значок главного экрана открывает их на весь экран. Изменения применяются сразу.</string>
+    <string name="layout_map_app_desc">Приложение карт для экрана карты на панели Dashboard; применяется сразу после выбора.</string>
+    <string name="layout_map_right_card_desc">Правая карточка: содержимое карточки на другой стороне панели Dashboard. Закреплённые приложения работают на отдельном экране с плотностью телефона; нажатие на значок главного экрана открывает их на весь экран. Изменения применяются сразу.</string>
     <string name="layout_map_ratio_mode_desc">Соотношение карточек: Свободно = регулируется ручкой разделения на головном устройстве (текущее поведение); Фиксировано = соотношение закреплено, задаётся ползунком ниже и применяется при отпускании (ручка на головном устройстве скрыта).</string>
     <string name="layout_map_ratio_free">Свободно</string>
     <string name="layout_map_ratio_fixed">Фиксировано</string>

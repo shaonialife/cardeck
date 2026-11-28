@@ -4,7 +4,7 @@
     <string name="launcher_ui_banner_title">Подключение к CarPlay</string>
     <string name="launcher_ui_banner_connecting">Подключение…</string>
 
-    <!-- launcher/GridActivity: музыкальная карточка на приборной панели -->
+    <!-- launcher/GridActivity: музыкальная карточка на панели Dashboard -->
     <string name="launcher_media_unreadable">Не удалось получить данные о воспроизведении</string>
     <string name="launcher_media_not_playing">Ничего не воспроизводится</string>
     <string name="launcher_media_no_notification_access">Нет доступа к уведомлениям. Включите его в настройках системы</string>

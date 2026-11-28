@@ -4,7 +4,7 @@
     <string name="launcher_ui_banner_title">CarPlay wird verbunden</string>
     <string name="launcher_ui_banner_connecting">Verbindet…</string>
 
-    <!-- launcher/GridActivity: Musikkachel im Kombiinstrument -->
+    <!-- launcher/GridActivity: Musikkachel im Dashboard -->
     <string name="launcher_media_unreadable">Wiedergabeinfos nicht lesbar</string>
     <string name="launcher_media_not_playing">Keine Wiedergabe</string>
     <string name="launcher_media_no_notification_access">Kein Zugriff auf Benachrichtigungen. Aktiviere ihn in den Systemeinstellungen</string>

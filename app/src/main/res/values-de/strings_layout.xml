@@ -32,7 +32,7 @@
     <string name="layout_main_enter_cd">Öffnen</string>
     <string name="layout_main_landscape_cd">Querformat</string>
     <string name="layout_main_hu_settings">Head-Unit-Einstellungen</string>
-    <string name="layout_main_hu_settings_desc">Start-Apps · Apps im Querformat · Dock · Kombiinstrument</string>
+    <string name="layout_main_hu_settings_desc">Start-Apps · Apps im Querformat · Dock · Dashboard</string>
     <string name="layout_main_terminal_cd">Terminal</string>
     <string name="layout_main_shell_state_title">Globaler Shell-Status</string>
     <string name="layout_main_shell_state_desc">letterbox / virtuelles Display / wm-Overrides – zur Fehlersuche</string>
@@ -58,7 +58,7 @@
     <string name="layout_settings_title">Head-Unit-Einstellungen</string>
     <string name="layout_settings_manage_apps">Start-Apps verwalten</string>
     <string name="layout_settings_dock">Dock-Einstellungen</string>
-    <string name="layout_settings_dashboard">Kombiinstrument</string>
+    <string name="layout_settings_dashboard">Dashboard</string>
     <string name="layout_settings_display">Anzeige</string>
     <string name="layout_settings_misc">Sonstiges</string>
     <string name="layout_settings_narrow_back_cd">Zurück</string>
@@ -92,14 +92,14 @@
     <string name="layout_display_wallpaper">Head-Unit-Hintergrund</string>
     <string name="layout_display_wallpaper_change">Ändern</string>
     <string name="layout_display_wallpaper_reset">Standard</string>
-    <string name="layout_display_wallpaper_desc">Vollbild, aspectFill. Die Hintergrundausschnitte für Startbildschirm, Dock und Kombiinstrument-Kacheln der Head-Unit werden gemeinsam aktualisiert, in der Sitzung innerhalb von etwa 1 s</string>
+    <string name="layout_display_wallpaper_desc">Vollbild, aspectFill. Die Hintergrundausschnitte für Startbildschirm, Dock und Dashboard-Kacheln der Head-Unit werden gemeinsam aktualisiert, in der Sitzung innerhalb von etwa 1 s</string>
     <string name="layout_dock_intro">Stelle Abdunklung und Gaußsche Unschärfe des Dock-Hintergrunds ein. Änderungen wirken beim Ziehen.</string>
     <string name="layout_dock_dim_opacity">Abdunklung</string>
     <string name="layout_dock_blur">Hintergrundunschärfe</string>
     <string name="layout_dock_width">Leistenbreite</string>
     <string name="layout_dock_width_desc" formatted="false">Skaliert das ganze Dock (Symbole/Uhr/Text) proportional, 50%–100%. Gilt nach dem Speichern ab der nächsten Verbindung</string>
-    <string name="layout_map_app_desc">Karten-App für die Kartenansicht im Kombiinstrument. Gilt sofort nach der Auswahl.</string>
-    <string name="layout_map_right_card_desc">Rechte Kachel: Inhalt der Kachel auf der anderen Seite des Kombiinstruments. Angeheftete Apps laufen auf einem eigenen Display mit Handy-Dichte; Tippen auf das Startsymbol öffnet sie im Vollbild. Änderungen wirken sofort.</string>
+    <string name="layout_map_app_desc">Karten-App für die Kartenansicht im Dashboard. Gilt sofort nach der Auswahl.</string>
+    <string name="layout_map_right_card_desc">Rechte Kachel: Inhalt der Kachel auf der anderen Seite des Dashboards. Angeheftete Apps laufen auf einem eigenen Display mit Handy-Dichte; Tippen auf das Startsymbol öffnet sie im Vollbild. Änderungen wirken sofort.</string>
     <string name="layout_map_ratio_mode_desc">Kachelverhältnis: Frei = mit dem Teilungsgriff auf der Head-Unit einstellen (bisheriges Verhalten); Fest = Verhältnis gesperrt, mit dem Schieberegler unten einstellen, gilt beim Loslassen (Griff auf der Head-Unit ausgeblendet).</string>
     <string name="layout_map_ratio_free">Frei</string>
     <string name="layout_map_ratio_fixed">Fest</string>

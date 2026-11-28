@@ -5,8 +5,8 @@
     <string name="settings_menu_desktop_desc">Выбор приложений для рабочего стола головного устройства и альбомная ориентация для каждого</string>
     <string name="settings_menu_dock_title">Dock</string>
     <string name="settings_menu_dock_desc">Затемнение и размытие обоев</string>
-    <string name="settings_menu_dashboard_title">Приборная панель</string>
-    <string name="settings_menu_dashboard_desc">Карта и правая карточка на приборной панели</string>
+    <string name="settings_menu_dashboard_title">Dashboard</string>
+    <string name="settings_menu_dashboard_desc">Карта и правая карточка на панели Dashboard</string>
     <string name="settings_menu_display_title">Экран</string>
     <string name="settings_menu_display_desc">Разрешение потока, частота кадров и плотность виртуального экрана</string>
     <string name="settings_menu_misc_title">Прочее</string>
@@ -44,9 +44,9 @@
     <!-- Dock -->
     <string name="settings_dock_width_saved">Ширина Dock %1$d%% сохранена, вступит в силу при следующем подключении</string>
 
-    <!-- Приборная панель -->
+    <!-- Dashboard -->
     <string name="settings_ratio_note_fixed" formatted="false">Пропорция = доля левой карточки (карты) по главной оси, диапазон 20%–80%. При перетаскивании меняется только число; применяется, когда вы отпустите ползунок (головное устройство сразу меняет размер).</string>
-    <string name="settings_ratio_note_free">Свободный режим: перетаскивайте разделитель на приборной панели головного устройства, чтобы изменить пропорцию. После отпускания она применяется и запоминается (сохранится и при следующем подключении).</string>
+    <string name="settings_ratio_note_free">Свободный режим: перетаскивайте разделитель на панели Dashboard головного устройства, чтобы изменить пропорцию. После отпускания она применяется и запоминается (сохранится и при следующем подключении).</string>
     <string name="settings_ratio_free_toast">Пропорция карточек: свободная (перетаскивайте разделитель на головном устройстве)</string>
     <string name="settings_ratio_fixed_toast">Пропорция карточек: фиксированная (задаётся ползунком, применяется при отпускании)</string>
     <string name="settings_ratio_applied">Пропорция карточек %1$s применена</string>

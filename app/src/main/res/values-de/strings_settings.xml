@@ -5,8 +5,8 @@
     <string name="settings_menu_desktop_desc">Apps für den Head-Unit-Desktop auswählen und einzeln ins Querformat zwingen</string>
     <string name="settings_menu_dock_title">Dock</string>
     <string name="settings_menu_dock_desc">Abdunklung und Unschärfe des Hintergrundbilds</string>
-    <string name="settings_menu_dashboard_title">Kombiinstrument</string>
-    <string name="settings_menu_dashboard_desc">Karte und rechte Kachel im Kombiinstrument</string>
+    <string name="settings_menu_dashboard_title">Dashboard</string>
+    <string name="settings_menu_dashboard_desc">Karte und rechte Kachel im Dashboard</string>
     <string name="settings_menu_display_title">Anzeige</string>
     <string name="settings_menu_display_desc">Stream-Auflösung, Bildrate und Dichte des virtuellen Displays</string>
     <string name="settings_menu_misc_title">Sonstiges</string>
@@ -44,9 +44,9 @@
     <!-- Dock -->
     <string name="settings_dock_width_saved">Dock-Breite %1$d%% gespeichert, gilt ab der nächsten Verbindung</string>
 
-    <!-- Kombiinstrument -->
+    <!-- Dashboard -->
     <string name="settings_ratio_note_fixed" formatted="false">Verhältnis = Anteil der linken Kachel (Karte) an der Hauptachse, Bereich 20%–80%. Beim Ziehen ändert sich nur die Zahl, übernommen wird beim Loslassen (die Head-Unit passt die Größe sofort an).</string>
-    <string name="settings_ratio_note_free">Freier Modus: Zieh im Kombiinstrument der Head-Unit den Teilungsgriff, um das Verhältnis anzupassen. Beim Loslassen wird es übernommen und gespeichert (gilt auch bei der nächsten Verbindung).</string>
+    <string name="settings_ratio_note_free">Freier Modus: Zieh im Dashboard der Head-Unit den Teilungsgriff, um das Verhältnis anzupassen. Beim Loslassen wird es übernommen und gespeichert (gilt auch bei der nächsten Verbindung).</string>
     <string name="settings_ratio_free_toast">Kachelverhältnis: frei (Griff an der Head-Unit ziehen)</string>
     <string name="settings_ratio_fixed_toast">Kachelverhältnis: fest (per Schieberegler, gilt beim Loslassen)</string>
     <string name="settings_ratio_applied">Kachelverhältnis %1$s übernommen</string>
