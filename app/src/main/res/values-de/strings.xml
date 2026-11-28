@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CarDeck</string>
+    <string name="app_subtitle">Inoffizieller, experimenteller CarPlay-kompatibler Sender</string>
+    <string name="car_settings">Head-Unit-Einstellungen</string>
+    <string name="accessibility_description">Spiegelmodus: überträgt Touch-Gesten der Head-Unit auf den Handybildschirm, liest keine Bildschirminhalte</string>
+</resources>

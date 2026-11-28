@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CarDeck</string>
+    <string name="app_subtitle">Неофициальный экспериментальный передатчик, совместимый с CarPlay</string>
+    <string name="car_settings">Настройки головного устройства</string>
+    <string name="accessibility_description">Режим зеркалирования: передаёт жесты касания с головного устройства на экран телефона, не считывает содержимое экрана</string>
+</resources>

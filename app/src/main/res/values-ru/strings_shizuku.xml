@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shizuku_guidance_not_installed_title">Сначала установите Shizuku</string>
+    <string name="shizuku_guidance_not_installed_message">Для подключения к головному устройству нужно shell-разрешение, которое предоставляет Shizuku: через него создаются виртуальные экраны, передаются касания и считывается состояние окон.\n\nПодойдёт любая из реализаций: Shizuku (официальная, без root, запуск через ADB / отладку по Wi-Fi), Sui (официальная root-версия, модуль Magisk), Shizuku+ (форк сообщества). Установите и запустите службу, затем вернитесь сюда и нажмите «Проверить снова».</string>
+    <string name="shizuku_guidance_not_running_title">Служба Shizuku не запущена</string>
+    <string name="shizuku_guidance_not_running_message">Реализация Shizuku установлена, но её служба сейчас не запущена, поэтому подключение не удастся (на головном устройстве не будет изображения, касания работать не будут).\n\nОткройте соответствующее приложение и запустите службу (официальный Shizuku нужно запускать заново после каждой перезагрузки телефона; Sui как модуль Magisk обычно запускается автоматически — если он не работает, проверьте, включён ли модуль), затем вернитесь и нажмите «Проверить снова».</string>
+    <string name="shizuku_guidance_not_running_action">Открыть Shizuku</string>
+    <string name="shizuku_guidance_unauthorized_title">Приложению не разрешено использовать Shizuku</string>
+    <string name="shizuku_guidance_unauthorized_message">Служба Shizuku запущена, но это приложение ещё не получило разрешение, поэтому подключение не удастся (на головном устройстве не будет изображения, касания работать не будут).\n\nНажмите «Запросить доступ», а затем «Разрешить» в появившемся окне. Если ранее вы отказали, откройте приложение Shizuku → «Авторизованные приложения» и разрешите это приложение вручную.</string>
+    <string name="shizuku_guidance_unauthorized_action">Запросить доступ</string>
+    <string name="shizuku_guidance_ready_title">Shizuku готов</string>
+</resources>
