@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ui/ConnectingBanner: Verbindungsbanner im Hintergrund -->
+    <string name="launcher_ui_banner_title">CarPlay wird verbunden</string>
+    <string name="launcher_ui_banner_connecting">Verbindet…</string>
+
+    <!-- launcher/GridActivity: Musikkachel im Kombiinstrument -->
+    <string name="launcher_media_unreadable">Wiedergabeinfos nicht lesbar</string>
+    <string name="launcher_media_not_playing">Keine Wiedergabe</string>
+    <string name="launcher_media_no_notification_access">Kein Zugriff auf Benachrichtigungen. Aktiviere ihn in den Systemeinstellungen</string>
+    <string name="launcher_media_playing">Wird abgespielt</string>
+
+    <!-- launcher/LetterboxHint: Hinweiskarte „Querformat nicht aktiv“ (auf Canvas gezeichnet, Breite nach Text) -->
+    <string name="launcher_letterbox_title_not_applied">Kein Querformat</string>
+    <string name="launcher_letterbox_body_still_portrait">Fenster noch im Hochformat</string>
+    <string name="launcher_letterbox_button_restart">Neustart erzwingen</string>
+    <string name="launcher_letterbox_title_restarting">Startet neu</string>
+    <string name="launcher_letterbox_body_will_open_landscape">Öffnet im Querformat</string>
+    <string name="launcher_letterbox_button_wait">Bitte warten</string>
+    <string name="launcher_letterbox_title_still_portrait">Noch Hochformat</string>
+    <string name="launcher_letterbox_body_maybe_unsupported">Evtl. nicht unterstützt</string>
+    <string name="launcher_letterbox_button_close">Schließen</string>
+</resources>

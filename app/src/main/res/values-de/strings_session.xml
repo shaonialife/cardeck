@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_hint_connect_cancelled">Verbindung abgebrochen</string>
+    <string name="session_hint_hotspot_lost">Hotspot der Head-Unit getrennt (%1$s)</string>
+    <string name="session_toast_hotspot_lost">Hotspot der Head-Unit \"%1$s\" getrennt. Starte die Verbindung neu</string>
+    <string name="session_hint_bt_ready_waiting">Bluetooth bereit, warte auf Verbindung von der Head-Unit…</string>
+    <string name="session_hint_got_credentials">Hotspot-Zugangsdaten der Head-Unit erhalten, WLAN wird gebunden…</string>
+    <string name="session_hint_bind_failed_reconnect">Mit dem Hotspot der Head-Unit verbunden, aber Netzwerk nicht gebunden. Verbinde dich neu</string>
+    <string name="session_hint_silent_joining">Verbinde still mit Head-Unit-Hotspot %1$s…</string>
+    <string name="session_hint_switching">Wechsle zum Head-Unit-Hotspot %1$s…</string>
+    <string name="session_hint_joining_app_network">Verbinde mit Head-Unit-Hotspot %1$s… (mobile Daten bleiben aktiv)</string>
+    <string name="session_hint_confirm_system_dialog">Bestätige die Verbindung zum Head-Unit-Hotspot im Systemdialog</string>
+    <string name="session_hint_joined">Mit Head-Unit-Hotspot verbunden</string>
+    <string name="session_dialog_saved_title">Head-Unit-Hotspot ist gespeichert</string>
+    <string name="session_dialog_saved_message">\"%1$s\" ist im System gespeichert. Behältst du ihn, verbindet sich das Handy automatisch, sobald er in Reichweite ist. Hat der Hotspot kein Internet, funktionieren mobile Daten dann eventuell nicht.\n\n„Entfernen“ beendet nur die automatische Verbindung und wirkt sich nicht auf diese Sitzung aus. Bietet der Hotspot der Head-Unit selbst Internet, wähle „Behalten“.</string>
+    <string name="session_dialog_saved_forget">Entfernen</string>
+    <string name="session_dialog_saved_keep">Behalten</string>
+    <string name="session_dialog_wifi_off_title">WLAN ist aus</string>
+    <string name="session_dialog_wifi_off_message">Für die Verbindung zum Hotspot der Head-Unit muss WLAN am Handy an sein. WLAN-Einstellungen öffnen?</string>
+    <string name="session_action_open_wifi_settings">WLAN-Einstellungen öffnen</string>
+    <string name="session_action_cancel">Abbrechen</string>
+    <string name="session_toast_turn_on_wifi">Schalte WLAN in den WLAN-Einstellungen ein</string>
+    <string name="session_hint_cancelled_wifi_required">Abgebrochen. Für den Hotspot der Head-Unit muss WLAN an sein</string>
+    <string name="session_hint_wifi_off_required">WLAN ist aus. Für den Hotspot der Head-Unit muss WLAN an sein</string>
+    <string name="session_hint_waiting_wifi_on">Warte auf WLAN (max. 120 s, mit „Verbindung abbrechen“ beenden)</string>
+    <string name="session_hint_wifi_off_cannot_connect">WLAN ist aus. Keine Verbindung zum Hotspot der Head-Unit möglich</string>
+    <string name="session_dialog_join_failed_title">Verbindung zum Head-Unit-Hotspot fehlgeschlagen</string>
+    <string name="session_dialog_join_failed_message">Automatische Verbindung mit \"%1$s\" fehlgeschlagen (Hotspot evtl. außer Reichweite oder vom System abgelehnt).\n\n„Wiederholen“ versucht es noch einmal automatisch (zuerst still ohne Dialog, erst danach mit Systembestätigung). Du kannst dich auch manuell in den WLAN-Einstellungen verbinden (das Passwort ist in der Zwischenablage).</string>
+    <string name="session_action_retry">Wiederholen</string>
+    <string name="session_hint_join_failed_manual">Verbindung zum Head-Unit-Hotspot fehlgeschlagen. Verbinde dich manuell in den WLAN-Einstellungen</string>
+    <string name="session_hint_join_failed_reconnect">Verbindung zum Head-Unit-Hotspot fehlgeschlagen. Verbinde dich neu</string>
+    <string name="session_hint_connect_in_settings">Verbinde dich in den WLAN-Einstellungen mit %1$s…</string>
+    <string name="session_hint_not_connected_aborted">Nicht mit %1$s verbunden. Automatisches Verbinden abgebrochen</string>
+    <string name="session_hint_not_on_hotspot">Handy ist nicht im Head-Unit-Hotspot. Verbinde dich in den WLAN-Einstellungen mit %1$s</string>
+    <string name="session_dialog_join_title">Mit Head-Unit-Hotspot verbinden</string>
+    <string name="session_dialog_join_message">Das Handy verbindet sich automatisch mit dem Hotspot \"%1$s\". Er hat kein Internet, daher wechselt das System eventuell zurück ins vorherige WLAN.\n\nBricht die Verbindung ab, verbinde dich in den WLAN-Einstellungen selbst mit \"%1$s\" (eine manuelle Verbindung wird nicht zurückgewechselt).</string>
+    <string name="session_action_continue_auto_join">Automatisch verbinden</string>
+    <string name="session_hint_auto_joining">Verbinde automatisch mit Head-Unit-Hotspot %1$s…</string>
+    <string name="session_hint_auto_join_failed">Automatisches Verbinden fehlgeschlagen. Verbinde dich in den WLAN-Einstellungen mit %1$s</string>
+    <string name="session_hint_joining_may_switch_back">Verbinde mit Head-Unit-Hotspot %1$s… Wechselt das Handy ins vorherige WLAN zurück, verbinde dich manuell in den WLAN-Einstellungen</string>
+    <string name="session_hint_cannot_stay_on_hotspot">Verbindung zum Hotspot hält nicht. Verbinde dich manuell in den WLAN-Einstellungen mit %1$s</string>
+    <string name="session_toast_cannot_stay_on_hotspot">Verbindung zum Hotspot hält nicht. Verbinde dich in den WLAN-Einstellungen selbst mit %1$s</string>
+    <string name="session_hint_bind_network_failed">Netzwerk des Head-Unit-Hotspots %1$s konnte nicht gebunden werden</string>
+    <string name="session_hint_endpoint_no_wifi">Head-Unit-Endpunkt ohne Hotspot-Infos (0x4301 Gruppe 1), warte auf erneutes Senden…</string>
+    <string name="session_hint_bt_connected_resolving">Bluetooth mit Head-Unit verbunden, Hotspot-Adresse wird ermittelt…</string>
+    <string name="session_hint_airplay_connecting">AirPlay wird verbunden…</string>
+    <string name="session_hint_carplay_setup">CarPlay-Sitzung wird aufgebaut…</string>
+    <string name="session_hint_setup_rejected">Der Empfänger hat die Sitzung abgelehnt (SETUP fehlgeschlagen)</string>
+    <string name="session_toast_setup_rejected">Der Empfänger hat die Sitzung abgelehnt (SETUP). Prüfe den deviceID-Hinweis im Log</string>
+    <string name="session_hint_waiting_phone_join">Warte, bis das Handy mit dem Head-Unit-Hotspot %1$s verbunden ist…</string>
+    <string name="session_toast_not_joined_hotspot">Nicht mit dem Head-Unit-Hotspot \"%1$s\" verbunden. Verbinde dich in den WLAN-Einstellungen selbst</string>
+    <plurals name="session_toast_password_copied">
+        <item quantity="one">Hotspot-Passwort kopiert (%1$d Zeichen). Einfach ins Passwortfeld einfügen</item>
+        <item quantity="other">Hotspot-Passwort kopiert (%1$d Zeichen). Einfach ins Passwortfeld einfügen</item>
+    </plurals>
+</resources>

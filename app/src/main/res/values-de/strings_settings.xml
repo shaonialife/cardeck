@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Einstellungsmenü (SettingsMenus) -->
+    <string name="settings_menu_desktop_title">Desktop-Apps verwalten</string>
+    <string name="settings_menu_desktop_desc">Apps für den Head-Unit-Desktop auswählen und einzeln ins Querformat zwingen</string>
+    <string name="settings_menu_dock_title">Dock</string>
+    <string name="settings_menu_dock_desc">Abdunklung und Unschärfe des Hintergrundbilds</string>
+    <string name="settings_menu_dashboard_title">Kombiinstrument</string>
+    <string name="settings_menu_dashboard_desc">Karte und rechte Kachel im Kombiinstrument</string>
+    <string name="settings_menu_display_title">Anzeige</string>
+    <string name="settings_menu_display_desc">Stream-Auflösung, Bildrate und Dichte des virtuellen Displays</string>
+    <string name="settings_menu_misc_title">Sonstiges</string>
+    <string name="settings_menu_misc_desc">Automatisch verbinden, Touch-Drosselung und Debug-Logs</string>
+
+    <!-- Gruppenüberschriften der App-Liste (SettingsRows) -->
+    <string name="settings_rows_header_on_desktop">Auf dem Desktop (%1$d)</string>
+    <string name="settings_rows_header_off_desktop">Nicht auf dem Desktop (%1$d)</string>
+
+    <!-- Desktop-Apps verwalten -->
+    <string name="settings_desktop_selected_count">%1$d ausgewählt</string>
+    <string name="settings_desktop_added">„%1$s“ zum Desktop hinzugefügt</string>
+    <string name="settings_desktop_removed">„%1$s“ vom Desktop entfernt</string>
+    <string name="settings_ori_unsupported_banner">Dieses System unterstützt kein App-Querformat: Android 14 oder höher ist erforderlich (beide Querformat-Kompatibilitätsoptionen gibt es erst ab Android 14).\nAktuell: Android %1$s (SDK %2$d). Die Spalte „Querformat“ ist deaktiviert, die Desktop-Auswahl ist nicht betroffen.</string>
+    <string name="settings_ori_orphan_separator">", "</string>
+    <string name="settings_ori_orphan_more">" u. a., insgesamt %1$d"</string>
+    <string name="settings_ori_orphan_banner">%1$d weitere Querformat-Reste außerhalb der Liste: %2$s\nTippen zum Entfernen</string>
+    <string name="settings_ori_clear_title">Querformat-Reste entfernen</string>
+    <string name="settings_ori_orphan_dialog_message">Diese Einträge sind nicht mehr in der App-Liste, aber ihre systemseitige Querformat-Überschreibung ist noch aktiv:\n%1$s\n\nBeim Entfernen werden laufende Apps davon sofort neu gestartet (nicht gespeicherte Ansichten gehen verloren). Deinstallierte Einträge sind nicht betroffen. Fortfahren?</string>
+    <string name="settings_action_cancel">Abbrechen</string>
+    <string name="settings_action_clear">Entfernen</string>
+    <string name="settings_action_ok">OK</string>
+    <string name="settings_ori_orphan_cleared">%1$d/%2$d Querformat-Reste entfernt</string>
+    <string name="settings_ori_toggled_on">„%1$s“ Querformat: an. Die App startet mit der neuen Einstellung neu</string>
+    <string name="settings_ori_toggled_off">„%1$s“ Querformat: aus. Die App startet mit der neuen Einstellung neu</string>
+    <string name="settings_ori_user_build_restricted">Systembeschränkung: In User-Builds lassen sich Kompatibilitätseinstellungen nur für debugfähige (debuggable) Apps ändern</string>
+    <string name="settings_ori_unsupported_toast">Dieses System unterstützt die Funktion nicht (Android 14 oder höher erforderlich)</string>
+    <string name="settings_ori_write_failed">Schreiben fehlgeschlagen (Shizuku nicht bereit oder Zeitüberschreitung). Versuch es später erneut</string>
+    <string name="settings_ori_hint_enabled">Querformat an</string>
+    <string name="settings_ori_hint_residual">Systemrest: Querformat noch aktiv · Tippen zum Entfernen</string>
+    <string name="settings_ori_row_clear_message">Die systemseitige Querformat-Überschreibung für „%1$s“ ist noch aktiv (eventuell ein Rest von vor der Deinstallation).\n\nBeim Entfernen startet die App sofort neu (eine laufende App verliert nicht gespeicherte Ansichten). Fortfahren?</string>
+    <string name="settings_ori_row_cleared">Querformat-Rest von „%1$s“ entfernt. Die App startet neu</string>
+    <string name="settings_ori_row_clear_failed">Entfernen fehlgeschlagen (Shizuku-Fehler)</string>
+
+    <!-- Dock -->
+    <string name="settings_dock_width_saved">Dock-Breite %1$d%% gespeichert, gilt ab der nächsten Verbindung</string>
+
+    <!-- Kombiinstrument -->
+    <string name="settings_ratio_note_fixed" formatted="false">Verhältnis = Anteil der linken Kachel (Karte) an der Hauptachse, Bereich 20%–80%. Beim Ziehen ändert sich nur die Zahl, übernommen wird beim Loslassen (die Head-Unit passt die Größe sofort an).</string>
+    <string name="settings_ratio_note_free">Freier Modus: Zieh im Kombiinstrument der Head-Unit den Teilungsgriff, um das Verhältnis anzupassen. Beim Loslassen wird es übernommen und gespeichert (gilt auch bei der nächsten Verbindung).</string>
+    <string name="settings_ratio_free_toast">Kachelverhältnis: frei (Griff an der Head-Unit ziehen)</string>
+    <string name="settings_ratio_fixed_toast">Kachelverhältnis: fest (per Schieberegler, gilt beim Loslassen)</string>
+    <string name="settings_ratio_applied">Kachelverhältnis %1$s übernommen</string>
+    <string name="settings_tap_fullscreen_yes_toast">Tippen auf Kartenkachel: Vollbildkarte öffnen</string>
+    <string name="settings_tap_fullscreen_no_toast">Tippen auf Kartenkachel: kein Vollbild (nur die Karte in der Kachel bedienen)</string>
+    <string name="settings_map_none_installed">Keine unterstützte Karten-App installiert (Amap/Baidu für Head-Units, Amap/Baidu/Tencent fürs Handy). Unten über „Eigene App“ kannst du jede beliebige App wählen</string>
+    <string name="settings_map_default_toast">Standardkarte: %1$s</string>
+    <string name="settings_map_custom_selected">Eigene App (%1$s)</string>
+    <string name="settings_map_custom_hint">Eigene App… (beliebige App als Kartenkachel)</string>
+    <string name="settings_picker_no_apps">Keine Apps verfügbar</string>
+    <string name="settings_map_picker_title">Karten-App wählen</string>
+    <string name="settings_picker_loading">App-Liste wird geladen…</string>
+    <string name="settings_card_music">Musikkachel</string>
+    <string name="settings_card_app">Feste App</string>
+    <string name="settings_card_app_unavailable">Gewählte App nicht verfügbar, zurück zur Musikkachel</string>
+    <string name="settings_card_toast">Rechte Kachel: %1$s</string>
+    <string name="settings_pinned_picker_title">Feste App wählen</string>
+
+    <!-- Anzeige -->
+    <string name="settings_wallpaper_none_picked">Kein Bild ausgewählt</string>
+    <string name="settings_wallpaper_updated">Hintergrundbild aktualisiert (erscheint während einer Sitzung nach ca. 1 s auf der Head-Unit)</string>
+    <string name="settings_wallpaper_save_failed">Speichern fehlgeschlagen</string>
+    <string name="settings_screen_off_on">An: Handydisplay bei Verbindung ausschalten</string>
+    <string name="settings_screen_off_off">Aus: bei Verbindung nur abdunkeln</string>
+    <string name="settings_always_on_need_overlay">An. Die Berechtigung „Über anderen Apps einblenden“ fehlt noch (auf dem Startbildschirm des Handys dem Hinweis folgen)</string>
+    <string name="settings_always_on_on">An: Display bleibt an + abgedunkelt</string>
+    <string name="settings_always_on_off">Aus: Display bleibt an + abgedunkelt</string>
+    <string name="settings_scale_note_running">Gilt nach dem Speichern ab der nächsten Verbindung; die aktuelle Verbindung läuft mit %1$d%%</string>
+    <string name="settings_scale_note">Gilt nach dem Speichern ab der nächsten Verbindung</string>
+    <string name="settings_scale_saved">Auflösung %1$d%% gespeichert, gilt ab der nächsten Verbindung</string>
+    <string name="settings_fps_switched">Bildrate auf %1$d fps umgestellt</string>
+    <string name="settings_fps_switched_live">Bildrate auf %1$d fps umgestellt (sofort wirksam)</string>
+    <string name="settings_baseline_app">App-Display</string>
+    <string name="settings_baseline_map">Karten-Display</string>
+    <string name="settings_baseline_pinned">Display für feste App</string>
+    <string name="settings_baseline_toast">Dichte-Basis %1$s: %2$s (gilt ab der nächsten Verbindung)</string>
+    <string name="settings_wallpaper_reset_done">Standard-Hintergrundbild wiederhergestellt</string>
+    <string name="settings_wallpaper_reset_failed">Wiederherstellen fehlgeschlagen</string>
+
+    <!-- Sonstiges -->
+    <string name="settings_auto_connect_on">An: beim Einsteigen automatisch verbinden</string>
+    <string name="settings_auto_connect_off">Aus: beim Einsteigen kein automatischer Start</string>
+    <string name="settings_hid_raw_on">HID-Rohlog an (nach der Kalibrierung ausschalten)</string>
+    <string name="settings_hid_raw_off">HID-Rohlog aus</string>
+    <string name="settings_touch_full_on">Vollständiges Touch-Log an (jede Koordinate; nach der Fehlersuche ausschalten)</string>
+    <string name="settings_touch_full_off">Vollständiges Touch-Log aus (nur 5-s-Zusammenfassungen)</string>
+    <string name="settings_audio_reclaim_on">An: Audio-Routing selbst reparieren</string>
+    <string name="settings_audio_reclaim_off">Aus: Audio-Routing selbst reparieren (Kopfhörer werden nicht mehr automatisch getrennt)</string>
+    <string name="settings_keep_displays_note_on">Nach jeder Trennung (manuell oder unerwartet) bleiben die virtuellen Displays erhalten: Die Apps darauf laufen weiter, ihr Zustand bleibt unverändert, und nach erfolgreicher Neuverbindung ist alles wie vorher. Alle 60 s gibt es ein Wiederholungsfenster; nach N Fenstern ohne Wiederherstellung werden sie gelöscht (die Apps wechseln aufs Handy und laufen dort weiter). Auch nach einer Neuinstallation von CarDeck lassen sie sich beim erneuten Öffnen per Snapshot wiederverwenden.</string>
+    <string name="settings_keep_displays_note_off">Aus: Jede Trennung löscht die virtuellen Displays sofort (die Apps darauf werden beendet); bei der Neuverbindung werden sie neu aufgebaut.</string>
+    <plurals name="settings_retention_retries_value">
+        <item quantity="one">%1$d Fenster</item>
+        <item quantity="other">%1$d Fenster</item>
+    </plurals>
+    <string name="settings_keep_displays_on">An: virtuelle Displays und Apps nach Trennung behalten, bei Neuverbindung wiederherstellen</string>
+    <string name="settings_keep_displays_off">Aus: virtuelle Displays bei Trennung sofort löschen</string>
+    <plurals name="settings_retention_retries_saved">
+        <item quantity="one">Wiederholungsfenster: %1$d (ca. %1$d Minute)</item>
+        <item quantity="other">Wiederholungsfenster: %1$d (ca. %1$d Minuten)</item>
+    </plurals>
+    <string name="settings_keep_ori_note_on">Beim Trennen der Sitzung wechseln die Apps auf der Head-Unit (z. B. Navigation) automatisch aufs Handy und laufen weiter: Sie werden nicht beendet und behalten ihren Zustand. Apps aus der Liste behalten ihre Querformat-Überschreibung und starten nicht neu; bereits beendete Apps werden wie gewohnt zurückgesetzt. Schaltest du unter „Desktop-Apps verwalten“ das Querformat einer App aus, gilt das weiterhin sofort (die App startet neu).</string>
+    <string name="settings_keep_ori_note_off">Aus: Beim Trennen wird die Querformat-Überschreibung aller Apps aus der Liste aufgehoben (laufende Apps starten neu); die Apps wechseln trotzdem aufs Handy und laufen weiter.</string>
+    <string name="settings_keep_ori_on">An: Laufende Apps behalten nach der Trennung das Querformat (kein Neustart)</string>
+    <string name="settings_keep_ori_off">Aus: Beim Trennen Querformat aller Apps zurücksetzen (laufende Apps starten neu)</string>
+    <string name="settings_audio_cap_note_submix">REMOTE_SUBMIX: direkte Aufnahme per Shell-Pipe (Shizuku erforderlich). Übernimmt das Medien-Routing des Handys und schaltet das Handy stumm; fällt bei Nichtverfügbarkeit auf Wiedergabeaufnahme zurück. Gilt ab der nächsten Verbindung.</string>
+    <string name="settings_audio_cap_note_projection">Wiedergabeaufnahme (Standard): nutzt die MediaProjection-Freigabe (Bildschirmübertragung); ohne diese Berechtigung Rückfall auf REMOTE_SUBMIX. Gilt ab der nächsten Verbindung.</string>
+    <string name="settings_audio_cap_submix_toast">Bevorzugte Audioaufnahme: REMOTE_SUBMIX (gilt ab der nächsten Verbindung)</string>
+    <string name="settings_audio_cap_projection_toast">Bevorzugte Audioaufnahme: Wiedergabeaufnahme (gilt ab der nächsten Verbindung)</string>
+</resources>

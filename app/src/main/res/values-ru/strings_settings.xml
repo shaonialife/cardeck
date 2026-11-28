@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Меню настроек (SettingsMenus) -->
+    <string name="settings_menu_desktop_title">Приложения на рабочем столе</string>
+    <string name="settings_menu_desktop_desc">Выбор приложений для рабочего стола головного устройства и альбомная ориентация для каждого</string>
+    <string name="settings_menu_dock_title">Dock</string>
+    <string name="settings_menu_dock_desc">Затемнение и размытие обоев</string>
+    <string name="settings_menu_dashboard_title">Приборная панель</string>
+    <string name="settings_menu_dashboard_desc">Карта и правая карточка на приборной панели</string>
+    <string name="settings_menu_display_title">Экран</string>
+    <string name="settings_menu_display_desc">Разрешение потока, частота кадров и плотность виртуального экрана</string>
+    <string name="settings_menu_misc_title">Прочее</string>
+    <string name="settings_menu_misc_desc">Автоподключение, ограничение частоты касаний и отладочные журналы</string>
+
+    <!-- Заголовки групп списка приложений (SettingsRows) -->
+    <string name="settings_rows_header_on_desktop">На рабочем столе (%1$d)</string>
+    <string name="settings_rows_header_off_desktop">Не на рабочем столе (%1$d)</string>
+
+    <!-- Приложения на рабочем столе -->
+    <string name="settings_desktop_selected_count">Выбрано: %1$d</string>
+    <string name="settings_desktop_added">«%1$s» добавлено на рабочий стол</string>
+    <string name="settings_desktop_removed">«%1$s» удалено с рабочего стола</string>
+    <string name="settings_ori_unsupported_banner">Система не поддерживает альбомную ориентацию приложений: нужен Android 14 или новее (обе настройки совместимости для альбомной ориентации появились в Android 14).\nСейчас: Android %1$s (SDK %2$d). Столбец «Альбомная» недоступен; выбор для рабочего стола работает как обычно.</string>
+    <string name="settings_ori_orphan_separator">", "</string>
+    <string name="settings_ori_orphan_more">" и др., всего %1$d"</string>
+    <string name="settings_ori_orphan_banner">Ещё остатков альбомной ориентации вне списка: %1$d — %2$s\nНажмите, чтобы очистить</string>
+    <string name="settings_ori_clear_title">Очистить остатки альбомной ориентации</string>
+    <string name="settings_ori_orphan_dialog_message">Этих записей уже нет в списке приложений, но системное переопределение альбомной ориентации для них всё ещё включено:\n%1$s\n\nОчистка сразу перезапустит те из них, что запущены (несохранённое состояние экрана будет потеряно); удалённые приложения не затрагиваются. Продолжить?</string>
+    <string name="settings_action_cancel">Отмена</string>
+    <string name="settings_action_clear">Очистить</string>
+    <string name="settings_action_ok">ОК</string>
+    <string name="settings_ori_orphan_cleared">Очищено остатков альбомной ориентации: %1$d/%2$d</string>
+    <string name="settings_ori_toggled_on">«%1$s», альбомная ориентация: вкл. Приложение перезапустится с новой настройкой</string>
+    <string name="settings_ori_toggled_off">«%1$s», альбомная ориентация: выкл. Приложение перезапустится с новой настройкой</string>
+    <string name="settings_ori_user_build_restricted">Ограничение системы: в сборках user можно менять настройки совместимости только у отлаживаемых (debuggable) приложений</string>
+    <string name="settings_ori_unsupported_toast">Система не поддерживает эту функцию (нужен Android 14 или новее)</string>
+    <string name="settings_ori_write_failed">Не удалось записать (Shizuku не готов или истекло время ожидания). Повторите попытку позже</string>
+    <string name="settings_ori_hint_enabled">Альбомная ориентация включена</string>
+    <string name="settings_ori_hint_residual">Остаток в системе: альбомная ориентация всё ещё действует · Нажмите, чтобы очистить</string>
+    <string name="settings_ori_row_clear_message">Системное переопределение альбомной ориентации для «%1$s» всё ещё действует (возможно, осталось с момента до удаления).\n\nОчистка сразу перезапустит приложение (запущенное приложение потеряет несохранённое состояние экрана). Продолжить?</string>
+    <string name="settings_ori_row_cleared">Остаток альбомной ориентации для «%1$s» очищен. Приложение перезапустится</string>
+    <string name="settings_ori_row_clear_failed">Не удалось очистить (ошибка Shizuku)</string>
+
+    <!-- Dock -->
+    <string name="settings_dock_width_saved">Ширина Dock %1$d%% сохранена, вступит в силу при следующем подключении</string>
+
+    <!-- Приборная панель -->
+    <string name="settings_ratio_note_fixed" formatted="false">Пропорция = доля левой карточки (карты) по главной оси, диапазон 20%–80%. При перетаскивании меняется только число; применяется, когда вы отпустите ползунок (головное устройство сразу меняет размер).</string>
+    <string name="settings_ratio_note_free">Свободный режим: перетаскивайте разделитель на приборной панели головного устройства, чтобы изменить пропорцию. После отпускания она применяется и запоминается (сохранится и при следующем подключении).</string>
+    <string name="settings_ratio_free_toast">Пропорция карточек: свободная (перетаскивайте разделитель на головном устройстве)</string>
+    <string name="settings_ratio_fixed_toast">Пропорция карточек: фиксированная (задаётся ползунком, применяется при отпускании)</string>
+    <string name="settings_ratio_applied">Пропорция карточек %1$s применена</string>
+    <string name="settings_tap_fullscreen_yes_toast">Нажатие на карточку карты: открыть карту на весь экран</string>
+    <string name="settings_tap_fullscreen_no_toast">Нажатие на карточку карты: без полноэкранного режима (управление картой внутри карточки)</string>
+    <string name="settings_map_none_installed">Не установлено ни одно поддерживаемое картографическое приложение (Amap/Baidu для головных устройств, Amap/Baidu/Tencent для телефона). Ниже в разделе «Другое приложение» можно выбрать любое приложение</string>
+    <string name="settings_map_default_toast">Карта по умолчанию: %1$s</string>
+    <string name="settings_map_custom_selected">Другое приложение (%1$s)</string>
+    <string name="settings_map_custom_hint">Другое приложение… (любое приложение в карточке карты)</string>
+    <string name="settings_picker_no_apps">Нет доступных приложений</string>
+    <string name="settings_map_picker_title">Выбор приложения карт</string>
+    <string name="settings_picker_loading">Загрузка списка приложений…</string>
+    <string name="settings_card_music">Карточка музыки</string>
+    <string name="settings_card_app">Закреплённое приложение</string>
+    <string name="settings_card_app_unavailable">Выбранное приложение недоступно, показана карточка музыки</string>
+    <string name="settings_card_toast">Правая карточка: %1$s</string>
+    <string name="settings_pinned_picker_title">Выбор закреплённого приложения</string>
+
+    <!-- Экран -->
+    <string name="settings_wallpaper_none_picked">Изображение не выбрано</string>
+    <string name="settings_wallpaper_updated">Обои обновлены (во время сеанса появятся на головном устройстве примерно через 1 с)</string>
+    <string name="settings_wallpaper_save_failed">Не удалось сохранить</string>
+    <string name="settings_screen_off_on">Вкл.: выключать экран телефона при подключении</string>
+    <string name="settings_screen_off_off">Выкл.: при подключении только затемнять</string>
+    <string name="settings_always_on_need_overlay">Вкл. Нужно ещё разрешение «Поверх других приложений» (выдайте его на главном экране телефона по подсказке)</string>
+    <string name="settings_always_on_on">Вкл.: экран не гаснет + затемнение</string>
+    <string name="settings_always_on_off">Выкл.: экран не гаснет + затемнение</string>
+    <string name="settings_scale_note_running">После сохранения вступит в силу при следующем подключении; текущее подключение работает на %1$d%%</string>
+    <string name="settings_scale_note">После сохранения вступит в силу при следующем подключении</string>
+    <string name="settings_scale_saved">Разрешение %1$d%% сохранено, вступит в силу при следующем подключении</string>
+    <string name="settings_fps_switched">Частота кадров: %1$d fps</string>
+    <string name="settings_fps_switched_live">Частота кадров: %1$d fps (применено сразу)</string>
+    <string name="settings_baseline_app">Экран приложений</string>
+    <string name="settings_baseline_map">Экран карты</string>
+    <string name="settings_baseline_pinned">Экран закреплённого приложения</string>
+    <string name="settings_baseline_toast">%1$s, базовая плотность: %2$s (при следующем подключении)</string>
+    <string name="settings_wallpaper_reset_done">Восстановлены обои по умолчанию</string>
+    <string name="settings_wallpaper_reset_failed">Не удалось восстановить</string>
+
+    <!-- Прочее -->
+    <string name="settings_auto_connect_on">Вкл.: автоподключение при посадке в машину</string>
+    <string name="settings_auto_connect_off">Выкл.: без автозапуска при посадке в машину</string>
+    <string name="settings_hid_raw_on">Необработанный журнал HID включён (выключите после калибровки)</string>
+    <string name="settings_hid_raw_off">Необработанный журнал HID выключен</string>
+    <string name="settings_touch_full_on">Полный журнал касаний включён (каждая координата; выключите после отладки)</string>
+    <string name="settings_touch_full_off">Полный журнал касаний выключен (только сводки за 5 с)</string>
+    <string name="settings_audio_reclaim_on">Вкл.: автовосстановление маршрута звука</string>
+    <string name="settings_audio_reclaim_off">Выкл.: автовосстановление маршрута звука (наушники больше не отключаются автоматически)</string>
+    <string name="settings_keep_displays_note_on">После любого отключения (вручную или неожиданного) виртуальные экраны сохраняются: приложения на них продолжают работать, их состояние не меняется, а после успешного переподключения всё восстанавливается как было. Каждые 60 с открывается окно повтора; если за N окон подряд восстановить не удалось, экраны удаляются (приложения переходят на телефон и продолжают работать). Даже после переустановки CarDeck при повторном открытии экраны можно использовать по снимку.</string>
+    <string name="settings_keep_displays_note_off">Выкл.: при любом отключении виртуальные экраны сразу удаляются (приложения на них закрываются); при переподключении они создаются заново.</string>
+    <plurals name="settings_retention_retries_value">
+        <item quantity="one">%1$d окно</item>
+        <item quantity="few">%1$d окна</item>
+        <item quantity="many">%1$d окон</item>
+        <item quantity="other">%1$d окна</item>
+    </plurals>
+    <string name="settings_keep_displays_on">Вкл.: сохранять виртуальные экраны и приложения после отключения, восстанавливать при переподключении</string>
+    <string name="settings_keep_displays_off">Выкл.: сразу удалять виртуальные экраны при отключении</string>
+    <plurals name="settings_retention_retries_saved">
+        <item quantity="one">Окна повтора: %1$d (около %1$d минуты)</item>
+        <item quantity="few">Окна повтора: %1$d (около %1$d минут)</item>
+        <item quantity="many">Окна повтора: %1$d (около %1$d минут)</item>
+        <item quantity="other">Окна повтора: %1$d (около %1$d минуты)</item>
+    </plurals>
+    <string name="settings_keep_ori_note_on">При отключении сеанса приложения на головном устройстве (например, навигация) автоматически переходят на телефон и продолжают работать: они не закрываются и сохраняют состояние. Приложения из списка сохраняют переопределение альбомной ориентации и не перезапускаются; уже закрытые приложения восстанавливаются как обычно. Если в разделе «Приложения на рабочем столе» выключить альбомную ориентацию для приложения, это по-прежнему применяется сразу (приложение перезапустится).</string>
+    <string name="settings_keep_ori_note_off">Выкл.: при отключении переопределение альбомной ориентации снимается со всех приложений из списка (запущенные перезапускаются); сами приложения всё равно переходят на телефон и продолжают работать.</string>
+    <string name="settings_keep_ori_on">Вкл.: запущенные приложения сохраняют альбомную ориентацию после отключения (без перезапуска)</string>
+    <string name="settings_keep_ori_off">Выкл.: при отключении вернуть ориентацию всех приложений (запущенные перезапустятся)</string>
+    <string name="settings_audio_cap_note_submix">REMOTE_SUBMIX: прямой захват через shell-канал (нужен Shizuku). Перехватывает медиамаршрут телефона и отключает звук на телефоне; если недоступно, используется захват воспроизведения. Вступит в силу при следующем подключении.</string>
+    <string name="settings_audio_cap_note_projection">Захват воспроизведения (по умолчанию): через разрешение MediaProjection на трансляцию экрана; без этого разрешения используется REMOTE_SUBMIX. Вступит в силу при следующем подключении.</string>
+    <string name="settings_audio_cap_submix_toast">Предпочтительный захват звука: REMOTE_SUBMIX (при следующем подключении)</string>
+    <string name="settings_audio_cap_projection_toast">Предпочтительный захват звука: захват воспроизведения (при следующем подключении)</string>
+</resources>
