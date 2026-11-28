@@ -157,13 +157,13 @@
                         android:textStyle="bold" />
                 </FrameLayout>
 
-                <!-- 状态行：状态字 + 残留屏清理入口（检测到残留且用户暂缓时出现） -->
-                <LinearLayout
+                <!-- 状态行：状态字 + 残留屏清理入口（检测到残留且用户暂缓时出现）。
+                     流式行：译文较长时按钮换到状态字下方（居中），不被挤成竖排。 -->
+                <io.github.shaonialife.cardeck.ui.WrapRowLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:textAlignment="center">
 
                     <TextView
                         android:id="@+id/heroStateText"
@@ -184,12 +184,13 @@
                         android:paddingTop="5dp"
                         android:paddingEnd="11dp"
                         android:paddingBottom="5dp"
+                        android:maxLines="1"
                         android:text="@string/layout_main_clean_leftover_displays"
                         android:textColor="#FFB4AB"
                         android:textSize="11.5sp"
                         android:textStyle="bold"
                         android:visibility="gone" />
-                </LinearLayout>
+                </io.github.shaonialife.cardeck.ui.WrapRowLayout>
 
                 <TextView
                     android:id="@+id/heroSubline"
@@ -422,12 +423,12 @@
                         android:layout_weight="1"
                         android:orientation="vertical">
 
-                        <!-- 标题行：标题 + 目标选择按钮（靠标题排布，避免与右侧徽标拥挤） -->
-                        <LinearLayout
+                        <!-- 标题行：标题 + 目标选择按钮（靠标题排布，避免与右侧徽标拥挤）。
+                             用流式行：放得下时同一行（中文），放不下时按钮整体换到标题下方——
+                             译文更长或屏幕较窄（如 1080px）时，横向 LinearLayout 会把按钮挤成竖排单字。 -->
+                        <io.github.shaonialife.cardeck.ui.WrapRowLayout
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
+                            android:layout_height="wrap_content">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -449,11 +450,12 @@
                                 android:paddingTop="4dp"
                                 android:paddingEnd="10dp"
                                 android:paddingBottom="4dp"
+                                android:maxLines="1"
                                 android:text="@string/layout_main_select_device"
                                 android:textColor="@color/m3_primary"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
-                        </LinearLayout>
+                        </io.github.shaonialife.cardeck.ui.WrapRowLayout>
 
                         <TextView
                             android:id="@+id/btDesc"
