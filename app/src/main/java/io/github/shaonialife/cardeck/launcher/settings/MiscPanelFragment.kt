@@ -47,7 +47,7 @@ class MiscPanelFragment : SettingsPanelFragment() {
             autoConnectEnabled = enabled
             AutoConnectPrefs.setEnabled(ctx, enabled)
             refreshAutoConnect(enabled)
-            hostToast(if (enabled) "已开启：上车自动连接" else "已关闭：上车不再自动启动")
+            hostToast(getString(if (enabled) R.string.settings_auto_connect_on else R.string.settings_auto_connect_off))
         }
         autoConnectOn.setOnClickListener { applyAutoConnect(true) }
         autoConnectOff.setOnClickListener { applyAutoConnect(false) }
@@ -75,7 +75,7 @@ class MiscPanelFragment : SettingsPanelFragment() {
             hidRawEnabled = enabled
             DisplayPrefs.setHidRawLog(ctx, enabled)
             refreshHidRaw(enabled)
-            hostToast(if (enabled) "已开启 HID 原始日志（校准完请关掉）" else "已关闭 HID 原始日志")
+            hostToast(getString(if (enabled) R.string.settings_hid_raw_on else R.string.settings_hid_raw_off))
         }
         hidRawOn.setOnClickListener { applyHidRaw(true) }
         hidRawOff.setOnClickListener { applyHidRaw(false) }
@@ -104,11 +104,13 @@ class MiscPanelFragment : SettingsPanelFragment() {
             DisplayPrefs.setTouchFullLog(ctx, enabled)
             refreshTouchFull(enabled)
             hostToast(
-                if (enabled) {
-                    "已开启完整触摸日志（逐条坐标；排查完请关掉）"
-                } else {
-                    "已关闭完整触摸日志（只出 5s 汇总）"
-                },
+                getString(
+                    if (enabled) {
+                        R.string.settings_touch_full_on
+                    } else {
+                        R.string.settings_touch_full_off
+                    },
+                ),
             )
         }
         touchFullOn.setOnClickListener { applyTouchFull(true) }
@@ -137,7 +139,7 @@ class MiscPanelFragment : SettingsPanelFragment() {
             reclaimEnabled = enabled
             DisplayPrefs.setAudioRouteReclaim(ctx, enabled)
             refreshReclaim(enabled)
-            hostToast(if (enabled) "已开启：音频路由自愈" else "已关闭：音频路由自愈（不再自动断开耳机）")
+            hostToast(getString(if (enabled) R.string.settings_audio_reclaim_on else R.string.settings_audio_reclaim_off))
         }
         reclaimOn.setOnClickListener { applyReclaim(true) }
         reclaimOff.setOnClickListener { applyReclaim(false) }
@@ -164,31 +166,33 @@ class MiscPanelFragment : SettingsPanelFragment() {
             retriesSeek.alpha = if (enabled) 1f else 0.35f
             retriesValue.alpha = if (enabled) 1f else 0.35f
             retentionNote.text =
-                if (enabled) {
-                    "任何断开（手动/意外）后保留虚拟屏，屏上应用原样存活、页面状态分毫不动；" +
-                        "重连成功即恢复原样。每 60s 一个重试窗口，连续 N 窗未恢复则销毁" +
-                        "（屏上应用自动挪回手机继续运行）。重装 CarDeck 后重进也能按快照复用。"
-                } else {
-                    "已关闭：任何断开都立即销毁虚拟屏（屏上应用退出），重连后全新重建。"
-                }
+                getString(
+                    if (enabled) {
+                        R.string.settings_keep_displays_note_on
+                    } else {
+                        R.string.settings_keep_displays_note_off
+                    },
+                )
         }
 
         val savedKeep = DisplayPrefs.keepDisplaysOnUnexpectedDisconnect(ctx)
         val savedRetries = DisplayPrefs.displayRetentionRetries(ctx)
         refreshKeepDisplays(savedKeep)
         retriesSeek.progress = savedRetries - DisplayPrefs.RETENTION_RETRIES_MIN
-        retriesValue.text = "$savedRetries 窗"
+        retriesValue.text = resources.getQuantityString(R.plurals.settings_retention_retries_value, savedRetries, savedRetries)
 
         fun applyKeep(enabled: Boolean) {
             if (enabled == DisplayPrefs.keepDisplaysOnUnexpectedDisconnect(ctx)) return
             DisplayPrefs.setKeepDisplaysOnUnexpectedDisconnect(ctx, enabled)
             refreshKeepDisplays(enabled)
             hostToast(
-                if (enabled) {
-                    "已开启：断开后保留虚拟屏与应用，重连原样恢复"
-                } else {
-                    "已关闭：断开立即销毁虚拟屏"
-                },
+                getString(
+                    if (enabled) {
+                        R.string.settings_keep_displays_on
+                    } else {
+                        R.string.settings_keep_displays_off
+                    },
+                ),
             )
         }
         keepOn.setOnClickListener { applyKeep(true) }
@@ -202,7 +206,7 @@ class MiscPanelFragment : SettingsPanelFragment() {
                 ) {
                     if (!fromUser) return
                     val retries = progress + DisplayPrefs.RETENTION_RETRIES_MIN
-                    retriesValue.text = "$retries 窗"
+                    retriesValue.text = resources.getQuantityString(R.plurals.settings_retention_retries_value, retries, retries)
                 }
 
                 override fun onStartTrackingTouch(seekBar: SeekBar?) = Unit
@@ -210,7 +214,7 @@ class MiscPanelFragment : SettingsPanelFragment() {
                 override fun onStopTrackingTouch(seekBar: SeekBar?) {
                     val retries = retriesSeek.progress + DisplayPrefs.RETENTION_RETRIES_MIN
                     DisplayPrefs.setDisplayRetentionRetries(ctx, retries)
-                    hostToast("保留期重试窗口：$retries（约 $retries 分钟）")
+                    hostToast(resources.getQuantityString(R.plurals.settings_retention_retries_saved, retries, retries))
                 }
             },
         )
@@ -233,14 +237,13 @@ class MiscPanelFragment : SettingsPanelFragment() {
             )
             keepOriOff.setTextColor(if (enabled) 0xFF8E8E93.toInt() else 0xFFFFFFFF.toInt())
             keepOriNote.text =
-                if (enabled) {
-                    "断开会话时，屏上应用（如导航）会自动挪回手机继续运行——不退出、页面状态保留，" +
-                        "名单内应用不撤销横屏覆盖、不重启；已退出的应用照常复原。" +
-                        "在「管理桌面应用」里手动关闭某应用横屏仍会立即生效（应用会重启）。"
-                } else {
-                    "已关闭：断开时撤销名单内所有应用的横屏覆盖（仍在运行的会被重启）；" +
-                        "应用本身仍会挪回手机继续运行。"
-                }
+                getString(
+                    if (enabled) {
+                        R.string.settings_keep_ori_note_on
+                    } else {
+                        R.string.settings_keep_ori_note_off
+                    },
+                )
         }
 
         val savedKeepOri = DisplayPrefs.keepOrientationForAliveApps(ctx)
@@ -251,11 +254,13 @@ class MiscPanelFragment : SettingsPanelFragment() {
             DisplayPrefs.setKeepOrientationForAliveApps(ctx, enabled)
             refreshKeepOri(enabled)
             hostToast(
-                if (enabled) {
-                    "已开启：断开后仍在运行的应用保留横屏（不重启）"
-                } else {
-                    "已关闭：断开时复原全部应用横屏（运行中的应用会重启）"
-                },
+                getString(
+                    if (enabled) {
+                        R.string.settings_keep_ori_on
+                    } else {
+                        R.string.settings_keep_ori_off
+                    },
+                ),
             )
         }
         keepOriOn.setOnClickListener { applyKeepOri(true) }
@@ -282,13 +287,13 @@ class MiscPanelFragment : SettingsPanelFragment() {
                 if (preferSubmix) 0xFFFFFFFF.toInt() else 0xFF8E8E93.toInt(),
             )
             capNote.text =
-                if (preferSubmix) {
-                    "REMOTE_SUBMIX：shell 管道直采（需 Shizuku 在场），接管手机媒体路由、" +
-                        "手机本地静音；不可用时自动回退播放捕获。下次连接生效。"
-                } else {
-                    "播放捕获（默认）：走 MediaProjection 投屏授权；" +
-                        "无投屏权限时自动回退 REMOTE_SUBMIX。下次连接生效。"
-                }
+                getString(
+                    if (preferSubmix) {
+                        R.string.settings_audio_cap_note_submix
+                    } else {
+                        R.string.settings_audio_cap_note_projection
+                    },
+                )
         }
 
         val savedCap = DisplayPrefs.audioCapturePreferSubmix(ctx)
@@ -299,11 +304,13 @@ class MiscPanelFragment : SettingsPanelFragment() {
             DisplayPrefs.setAudioCapturePreferSubmix(ctx, preferSubmix)
             refreshAudioCap(preferSubmix)
             hostToast(
-                if (preferSubmix) {
-                    "音频采集首选：REMOTE_SUBMIX（下次连接生效）"
-                } else {
-                    "音频采集首选：播放捕获（下次连接生效）"
-                },
+                getString(
+                    if (preferSubmix) {
+                        R.string.settings_audio_cap_submix_toast
+                    } else {
+                        R.string.settings_audio_cap_projection_toast
+                    },
+                ),
             )
         }
         capProjection.setOnClickListener { applyAudioCap(false) }

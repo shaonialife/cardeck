@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 设置菜单（SettingsMenus） -->
+    <string name="settings_menu_desktop_title">管理桌面应用</string>
+    <string name="settings_menu_desktop_desc">勾选显示到车机桌面，并可单独开启应用横屏</string>
+    <string name="settings_menu_dock_title">dock 栏设置</string>
+    <string name="settings_menu_dock_desc">壁纸暗幕透明度与模糊程度</string>
+    <string name="settings_menu_dashboard_title">仪表盘</string>
+    <string name="settings_menu_dashboard_desc">仪表盘地图与右侧卡片</string>
+    <string name="settings_menu_display_title">显示</string>
+    <string name="settings_menu_display_desc">流分辨率、帧率与虚拟屏密度</string>
+    <string name="settings_menu_misc_title">杂项设置</string>
+    <string name="settings_menu_misc_desc">自动连接、触摸节流与调试日志开关</string>
+
+    <!-- 应用列表分组标题（SettingsRows） -->
+    <string name="settings_rows_header_on_desktop">在桌面的应用（%1$d）</string>
+    <string name="settings_rows_header_off_desktop">不在桌面的应用（%1$d）</string>
+
+    <!-- 管理桌面应用面板 -->
+    <string name="settings_desktop_selected_count">已选 %1$d 个</string>
+    <string name="settings_desktop_added">「%1$s」已显示到桌面</string>
+    <string name="settings_desktop_removed">「%1$s」已从桌面移除</string>
+    <string name="settings_ori_unsupported_banner">本机系统不支持应用横屏：需要 Android 14 及以上（这两个横屏兼容项自 Android 14 起才进入平台）。\n当前 Android %1$s（SDK %2$d），「横屏」列置灰不可用；桌面勾选不受影响。</string>
+    <string name="settings_ori_orphan_separator">、</string>
+    <string name="settings_ori_orphan_more">" 等 %1$d 个"</string>
+    <string name="settings_ori_orphan_banner">另有 %1$d 个列表外的横屏残留：%2$s\n点击清除</string>
+    <string name="settings_ori_clear_title">清除横屏残留</string>
+    <string name="settings_ori_orphan_dialog_message">以下条目已不在应用列表，但系统侧横屏覆盖仍开着：\n%1$s\n\n清除会立即重启在运行的这些应用（未保存的界面状态会丢失）；已卸载的条目不受影响。是否继续？</string>
+    <string name="settings_action_cancel">取消</string>
+    <string name="settings_action_clear">清除</string>
+    <string name="settings_action_ok">确定</string>
+    <string name="settings_ori_orphan_cleared">已清除 %1$d/%2$d 个横屏残留</string>
+    <string name="settings_ori_toggled_on">「%1$s」横屏：开——应用将以新设置重启</string>
+    <string name="settings_ori_toggled_off">「%1$s」横屏：关——应用将以新设置重启</string>
+    <string name="settings_ori_user_build_restricted">系统限制：user 版本只能修改可调试(debuggable)应用的兼容设置</string>
+    <string name="settings_ori_unsupported_toast">本机系统不支持该功能（需 Android 14 及以上）</string>
+    <string name="settings_ori_write_failed">写入失败（Shizuku 未就绪或超时）——可稍后重试</string>
+    <string name="settings_ori_hint_enabled">已开启横屏</string>
+    <string name="settings_ori_hint_residual">系统残留：横屏仍在生效 · 点击清除</string>
+    <string name="settings_ori_row_clear_message">「%1$s」的系统侧横屏覆盖仍在生效（可能是卸载前的残留）。\n\n清除会立即重启该应用（正在运行的应用会丢失未保存的界面状态）。是否继续？</string>
+    <string name="settings_ori_row_cleared">「%1$s」横屏残留已清除——应用将重启</string>
+    <string name="settings_ori_row_clear_failed">清除失败（Shizuku 异常）</string>
+
+    <!-- dock 栏面板 -->
+    <string name="settings_dock_width_saved">Dock 栏宽度 %1$d%% 已保存，下次连接起效</string>
+
+    <!-- 仪表盘面板 -->
+    <string name="settings_ratio_note_fixed" formatted="false">比例=左侧（地图）卡片占主轴的百分比，范围 20%~80%；拖动中只更新数字，松手才生效（车机立即 resize）。</string>
+    <string name="settings_ratio_note_free">自由模式：在车机仪表盘拖动分屏把手调整比例，松手落定并记住（下次连接沿用）。</string>
+    <string name="settings_ratio_free_toast">卡片比例：自由（车机侧拖把手调整）</string>
+    <string name="settings_ratio_fixed_toast">卡片比例：固定（拖动条控制，松手生效）</string>
+    <string name="settings_ratio_applied">卡片比例 %1$s 已生效</string>
+    <string name="settings_tap_fullscreen_yes_toast">点击地图卡片：进入全屏地图</string>
+    <string name="settings_tap_fullscreen_no_toast">点击地图卡片：不切全屏（仅操作卡片内地图）</string>
+    <string name="settings_map_none_installed">未安装白名单地图应用（高德/百度车机版、高德/百度/腾讯手机版）——可用下方「自定义应用」选任意应用</string>
+    <string name="settings_map_default_toast">默认地图：%1$s</string>
+    <string name="settings_map_custom_selected">自定义应用（%1$s）</string>
+    <string name="settings_map_custom_hint">自定义应用…（选任意应用作地图卡片）</string>
+    <string name="settings_picker_no_apps">没有可选的应用</string>
+    <string name="settings_map_picker_title">选择地图应用</string>
+    <string name="settings_picker_loading">正在加载应用列表…</string>
+    <string name="settings_card_music">音乐卡片</string>
+    <string name="settings_card_app">指定应用</string>
+    <string name="settings_card_app_unavailable">所选应用不可用，已回退音乐卡片</string>
+    <string name="settings_card_toast">右侧卡片：%1$s</string>
+    <string name="settings_pinned_picker_title">选择固定应用</string>
+
+    <!-- 显示面板 -->
+    <string name="settings_wallpaper_none_picked">未选择图片</string>
+    <string name="settings_wallpaper_updated">壁纸已更新（会话进行中约 1 秒内上车）</string>
+    <string name="settings_wallpaper_save_failed">保存失败</string>
+    <string name="settings_screen_off_on">已开启：连接时物理息屏</string>
+    <string name="settings_screen_off_off">已关闭：连接时只用暗幕</string>
+    <string name="settings_always_on_need_overlay">已开启——还需授予悬浮窗权限（回到手机首页按提示授予）</string>
+    <string name="settings_always_on_on">已开启：常亮 + 暗幕</string>
+    <string name="settings_always_on_off">已关闭：常亮 + 暗幕</string>
+    <string name="settings_scale_note_running">保存后下次连接起效；当前连接按 %1$d%% 运行</string>
+    <string name="settings_scale_note">保存后下次连接起效</string>
+    <string name="settings_scale_saved">分辨率 %1$d%% 已保存，下次连接起效</string>
+    <string name="settings_fps_switched">帧率已切换为 %1$dfps</string>
+    <string name="settings_fps_switched_live">帧率已切换为 %1$dfps（实时生效）</string>
+    <string name="settings_baseline_app">应用屏</string>
+    <string name="settings_baseline_map">地图屏</string>
+    <string name="settings_baseline_pinned">固定应用屏</string>
+    <string name="settings_baseline_toast">%1$s密度基准：%2$s（下次连接生效）</string>
+    <string name="settings_wallpaper_reset_done">已恢复默认壁纸</string>
+    <string name="settings_wallpaper_reset_failed">恢复失败</string>
+
+    <!-- 杂项设置面板 -->
+    <string name="settings_auto_connect_on">已开启：上车自动连接</string>
+    <string name="settings_auto_connect_off">已关闭：上车不再自动启动</string>
+    <string name="settings_hid_raw_on">已开启 HID 原始日志（校准完请关掉）</string>
+    <string name="settings_hid_raw_off">已关闭 HID 原始日志</string>
+    <string name="settings_touch_full_on">已开启完整触摸日志（逐条坐标；排查完请关掉）</string>
+    <string name="settings_touch_full_off">已关闭完整触摸日志（只出 5s 汇总）</string>
+    <string name="settings_audio_reclaim_on">已开启：音频路由自愈</string>
+    <string name="settings_audio_reclaim_off">已关闭：音频路由自愈（不再自动断开耳机）</string>
+    <string name="settings_keep_displays_note_on">任何断开（手动/意外）后保留虚拟屏，屏上应用原样存活、页面状态分毫不动；重连成功即恢复原样。每 60s 一个重试窗口，连续 N 窗未恢复则销毁（屏上应用自动挪回手机继续运行）。重装 CarDeck 后重进也能按快照复用。</string>
+    <string name="settings_keep_displays_note_off">已关闭：任何断开都立即销毁虚拟屏（屏上应用退出），重连后全新重建。</string>
+    <plurals name="settings_retention_retries_value">
+        <item quantity="other">%1$d 窗</item>
+    </plurals>
+    <string name="settings_keep_displays_on">已开启：断开后保留虚拟屏与应用，重连原样恢复</string>
+    <string name="settings_keep_displays_off">已关闭：断开立即销毁虚拟屏</string>
+    <plurals name="settings_retention_retries_saved">
+        <item quantity="other">保留期重试窗口：%1$d（约 %1$d 分钟）</item>
+    </plurals>
+    <string name="settings_keep_ori_note_on">断开会话时，屏上应用（如导航）会自动挪回手机继续运行——不退出、页面状态保留，名单内应用不撤销横屏覆盖、不重启；已退出的应用照常复原。在「管理桌面应用」里手动关闭某应用横屏仍会立即生效（应用会重启）。</string>
+    <string name="settings_keep_ori_note_off">已关闭：断开时撤销名单内所有应用的横屏覆盖（仍在运行的会被重启）；应用本身仍会挪回手机继续运行。</string>
+    <string name="settings_keep_ori_on">已开启：断开后仍在运行的应用保留横屏（不重启）</string>
+    <string name="settings_keep_ori_off">已关闭：断开时复原全部应用横屏（运行中的应用会重启）</string>
+    <string name="settings_audio_cap_note_submix">REMOTE_SUBMIX：shell 管道直采（需 Shizuku 在场），接管手机媒体路由、手机本地静音；不可用时自动回退播放捕获。下次连接生效。</string>
+    <string name="settings_audio_cap_note_projection">播放捕获（默认）：走 MediaProjection 投屏授权；无投屏权限时自动回退 REMOTE_SUBMIX。下次连接生效。</string>
+    <string name="settings_audio_cap_submix_toast">音频采集首选：REMOTE_SUBMIX（下次连接生效）</string>
+    <string name="settings_audio_cap_projection_toast">音频采集首选：播放捕获（下次连接生效）</string>
+</resources>
