@@ -1,5 +1,6 @@
 package io.github.shaonialife.cardeck.launcher
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -9,6 +10,7 @@ import android.graphics.Typeface
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
+import io.github.shaonialife.cardeck.R
 
 /**
  * 「强制横屏未生效」提示：探测 + 几何计算 + 提示卡绘制。
@@ -268,12 +270,17 @@ internal object LetterboxCardPainter {
     fun maxWidthPx(density: Float): Float = MAX_WIDTH_DP * density
 
     /** 卡片最小宽度：由按钮文案与标题实测宽度决定。 */
-    fun minWidthPx(density: Float): Float {
+    fun minWidthPx(
+        context: Context,
+        density: Float,
+    ): Float {
         val button = textPaint(BUTTON_SP * density, Color.WHITE, bold = true)
-        val buttonW = button.measureText("强制重启") + 2f * BUTTON_PAD_H_DP * density
+        val buttonW =
+            button.measureText(context.getString(R.string.launcher_letterbox_button_restart)) +
+                2f * BUTTON_PAD_H_DP * density
         val title = textPaint(TITLE_SP * density, Color.WHITE, bold = true)
         // 标题至少容纳 5 个汉字（再窄会碎成单字换行）
-        val titleW = title.measureText("横屏未生效")
+        val titleW = title.measureText(context.getString(R.string.launcher_letterbox_title_not_applied))
         return 2f * PAD_H_DP * density + maxOf(buttonW, titleW)
     }
 
@@ -282,6 +289,7 @@ internal object LetterboxCardPainter {
      * 宽度放不下文案或高度放不下按钮时返回 null（调用方据此不显示）。
      */
     fun render(
+        context: Context,
         density: Float,
         widthPx: Int,
         maxHeightPx: Int,
@@ -291,13 +299,31 @@ internal object LetterboxCardPainter {
         val width = widthPx.toFloat()
         val textWidth = width - 2f * PAD_H_DP * density
         if (textWidth <= 0f) return null
-        if (width < minWidthPx(density)) return null
-        val (titleText, bodyText, buttonText) =
+        if (width < minWidthPx(context, density)) return null
+        val (titleRes, bodyRes, buttonRes) =
             when (state) {
-                LetterboxCardState.NORMAL -> Triple("横屏未生效", "仍是竖屏窗口", "强制重启")
-                LetterboxCardState.BUSY -> Triple("正在重启", "将以横屏打开", "请稍候")
-                LetterboxCardState.FAILED -> Triple("仍然竖屏", "可能不支持", "关闭")
+                LetterboxCardState.NORMAL ->
+                    Triple(
+                        R.string.launcher_letterbox_title_not_applied,
+                        R.string.launcher_letterbox_body_still_portrait,
+                        R.string.launcher_letterbox_button_restart,
+                    )
+                LetterboxCardState.BUSY ->
+                    Triple(
+                        R.string.launcher_letterbox_title_restarting,
+                        R.string.launcher_letterbox_body_will_open_landscape,
+                        R.string.launcher_letterbox_button_wait,
+                    )
+                LetterboxCardState.FAILED ->
+                    Triple(
+                        R.string.launcher_letterbox_title_still_portrait,
+                        R.string.launcher_letterbox_body_maybe_unsupported,
+                        R.string.launcher_letterbox_button_close,
+                    )
             }
+        val titleText = context.getString(titleRes)
+        val bodyText = context.getString(bodyRes)
+        val buttonText = context.getString(buttonRes)
         val titlePaint = textPaint(TITLE_SP * density, TITLE_COLOR, bold = true)
         val bodyPaint = textPaint(BODY_SP * density, BODY_COLOR, bold = false)
         val title = staticLayout(titleText, titlePaint, textWidth.toInt())

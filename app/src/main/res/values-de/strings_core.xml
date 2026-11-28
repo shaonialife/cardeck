@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_service_channel_name">CarDeck-Verbindung</string>
+    <string name="core_service_channel_description">Hält die Verbindung zur Head-Unit aufrecht</string>
+    <string name="core_service_notification_title">CarDeck läuft</string>
+    <string name="core_service_notification_text">Verbindung zur Head-Unit wird aufrechterhalten. Öffne die App, um die Logs anzusehen.</string>
+    <string name="core_service_hint_projection_needed">Für Ton über die Head-Unit ist die Berechtigung zur Übertragung nötig. Tippe im angezeigten Fenster auf „Jetzt starten“.</string>
+</resources>

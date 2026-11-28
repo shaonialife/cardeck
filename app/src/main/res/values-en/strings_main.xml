@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MainActivity (phone-side console) UI strings. -->
+<resources>
+    <!-- Hero card -->
+    <string name="main_connecting_hint_default">Bluetooth iAP2 handshake → join head unit hotspot → start CarPlay session</string>
+    <string name="main_hero_idle">Not connected</string>
+    <string name="main_hero_connecting">Connecting</string>
+    <string name="main_hero_connected">Connected</string>
+    <string name="main_hero_checking">Checking</string>
+    <string name="main_hero_checking_residual">Checking for leftover displays…</string>
+    <string name="main_hero_shizuku_not_ready">Shizuku not ready (%1$s). Can\'t connect; tap \"Shizuku\" below to see what to do</string>
+    <string name="main_hero_stats">Resolution %1$d%% · %2$d/%3$d fps</string>
+    <plurals name="main_hero_residual_pending">
+        <item quantity="one">The last session ended abnormally; %1$d virtual display needs cleanup</item>
+        <item quantity="other">The last session ended abnormally; %1$d virtual displays need cleanup</item>
+    </plurals>
+    <string name="main_hero_idle_hint">After pairing with the head unit over Bluetooth, tap the button below to connect wirelessly</string>
+    <string name="main_hero_connected_subline">Connected · %1$s · %2$02d:%3$02d · Streaming video</string>
+    <string name="main_hotspot_fallback">Head unit hotspot</string>
+    <string name="main_cta_connect">Connect</string>
+    <string name="main_cta_cancel">Cancel</string>
+    <string name="main_cta_disconnect">Disconnect</string>
+    <string name="main_audio_tag_on">Head unit audio · On</string>
+    <string name="main_audio_tag_off">Head unit audio · Off</string>
+
+    <!-- Common buttons -->
+    <string name="main_action_cancel">Cancel</string>
+    <string name="main_action_keep_connecting">Keep connecting</string>
+    <string name="main_action_stop_connecting">Stop connecting</string>
+    <string name="main_action_disconnect">Disconnect</string>
+    <string name="main_action_enable_bt">Turn on Bluetooth</string>
+    <string name="main_action_enable">Turn on</string>
+    <string name="main_action_retry_check">Check again</string>
+    <string name="main_action_open_shizuku">Open %1$s</string>
+    <string name="main_action_request_permission">Request access</string>
+    <string name="main_action_open_file">Open file</string>
+    <string name="main_action_open_folder">Open folder</string>
+    <string name="main_action_share_file">Share file</string>
+    <string name="main_action_close">Close</string>
+    <string name="main_action_not_now">Not now</string>
+    <string name="main_action_clean">Clean up</string>
+    <string name="main_action_grant">Grant</string>
+
+    <!-- Connection prerequisite dialogs -->
+    <string name="main_cancel_connect_title">Cancel connection?</string>
+    <string name="main_cancel_connect_message">This stops the current connection attempt. Bluetooth and Wi-Fi links will be dropped; tap \"Connect\" again to retry.</string>
+    <string name="main_bt_off_title">Bluetooth is off</string>
+    <string name="main_bt_off_message">Wireless pairing with the head unit relies on Bluetooth. Turn on Bluetooth and make sure the phone is paired with the head unit.</string>
+    <string name="main_location_off_title">Location services required</string>
+    <string name="main_location_off_message">On Android 12, joining the head unit hotspot (app-specific Wi-Fi) requires location services. The system uses them to find connectable Wi-Fi and does not record your location.\n\nTurn on location services and try again, or connect to the hotspot manually in Wi-Fi settings.</string>
+    <string name="main_disconnect_title">Disconnect?</string>
+    <string name="main_disconnect_message">Streaming to the head unit stops and the keep-alive service closes; the head unit picture cuts out immediately.\n\nNote: the casting permission expires when the service stops. Grant it again next time if you want sound on the head unit.</string>
+
+    <!-- Shizuku -->
+    <string name="main_shizuku_open_failed">Can\'t open the %1$s app. Please open it manually</string>
+    <string name="main_shizuku_permission_hint">Tap \"Allow\" in the Shizuku permission dialog; connecting continues automatically</string>
+    <string name="main_shizuku_permission_denied">Shizuku access not granted. Connecting is still unavailable</string>
+    <string name="main_shizuku_ready_snack">Shizuku is ready. Virtual displays and touch injection are available</string>
+    <string name="main_shizuku_desc_ready">Shell access ready · virtual displays and touch available</string>
+    <string name="main_shizuku_desc_not_running">Service not running. Tap to see how to start it</string>
+    <string name="main_shizuku_desc_unauthorized">This app isn\'t authorized. Tap to grant access</string>
+    <string name="main_shizuku_desc_not_installed">Shizuku isn\'t installed. Tap for instructions</string>
+    <string name="main_chip_online">Head unit service online</string>
+    <string name="main_chip_shizuku_not_ready">Shizuku not ready</string>
+    <string name="main_subtitle_shizuku_ready">%1$s · Shizuku ready</string>
+    <string name="main_subtitle_shizuku_not_ready">%1$s · Shizuku not ready</string>
+
+    <!-- Connection checklist -->
+    <plurals name="main_wifi_psk_copied">
+        <item quantity="one">Hotspot password copied (%1$d character). Paste it into the password field</item>
+        <item quantity="other">Hotspot password copied (%1$d characters). Paste it into the password field</item>
+    </plurals>
+    <string name="main_wifi_psk_missing">No hotspot password yet. It is fetched automatically once Bluetooth connects</string>
+    <string name="main_ssid_waiting">Waiting for the head unit (fetched automatically once Bluetooth connects)</string>
+    <string name="main_dimmer_not_ready">Dim overlay not ready (enabled automatically once connected)</string>
+    <string name="main_overlay_reason_always_on">\"Stay awake + dim overlay\" is enabled.</string>
+    <string name="main_badge_ready">Ready</string>
+    <string name="main_badge_not_ready">Not ready</string>
+    <string name="main_badge_unpaired">Not paired</string>
+    <string name="main_badge_reselect">Reselect</string>
+    <string name="main_bt_target">Target \"%1$s\" · requests go to this device only</string>
+    <string name="main_bt_paired_multi">Paired: %1$d · no target set, each will be tried</string>
+    <plurals name="main_bt_paired_count">
+        <item quantity="one">Paired with %1$d device · reconnects automatically</item>
+        <item quantity="other">Paired with %1$d devices · reconnects automatically</item>
+    </plurals>
+    <string name="main_bt_unpaired">Not paired yet. Tap \"Choose device\" to scan for and pair the head unit</string>
+    <string name="main_bt_target_gone">Target \"%1$s\" is no longer paired. Please choose a device again</string>
+
+    <!-- Target head unit picker -->
+    <string name="main_bt_off_snack">Bluetooth is off. Please turn it on first</string>
+    <string name="main_target_auto_name">Automatic (no target)</string>
+    <string name="main_target_auto_desc">Try each · accept any device</string>
+    <string name="main_target_action_current">Current</string>
+    <string name="main_target_action_select">Select</string>
+    <string name="main_target_action_pair">Pair</string>
+    <string name="main_target_auto_selected">Switched to automatic (no target)</string>
+    <string name="main_target_set">Target set to \"%1$s\". Requests go to this device only</string>
+    <string name="main_picker_scan_denied_status">\"Nearby devices\" permission not granted, so scanning is not possible. Grant it in system settings, then reopen this dialog</string>
+    <string name="main_picker_scan_denied_toast">\"Nearby devices\" permission not granted. Can\'t scan for nearby devices</string>
+    <string name="main_picker_need_permission">Scanning needs the \"Nearby devices\" permission…</string>
+    <string name="main_picker_scanning">Scanning for nearby Bluetooth devices…</string>
+    <string name="main_picker_scan_failed">Couldn\'t start scanning. Make sure Bluetooth is on, then tap \"Rescan\"</string>
+    <plurals name="main_picker_scanning_found">
+        <item quantity="one">Still scanning… found %1$d unpaired device</item>
+        <item quantity="other">Still scanning… found %1$d unpaired devices</item>
+    </plurals>
+    <string name="main_pair_pending">Pairing with \"%1$s\": confirm in the system dialog</string>
+    <string name="main_pair_start_failed">Couldn\'t start pairing. Pair manually in system Bluetooth settings</string>
+    <string name="main_pair_incomplete">Pairing didn\'t complete. Tap \"Pair\" to retry, or pair manually in system Bluetooth settings</string>
+
+    <!-- Log card / export -->
+    <string name="main_log_empty">Log is empty</string>
+    <string name="main_log_clip_label">CarDeck log</string>
+    <plurals name="main_log_copied">
+        <item quantity="one">Copied %1$d character of log</item>
+        <item quantity="other">Copied %1$d characters of log</item>
+    </plurals>
+    <string name="main_log_capture_off">Log capture is off (turn the \"Live log\" switch back on to resume)</string>
+    <string name="main_export_all_progress">Exporting all logs…</string>
+    <string name="main_export_session_progress">Exporting logs since app launch…</string>
+    <string name="main_export_failed">Export failed. Check available storage and try again</string>
+    <string name="main_export_scope_session">Only includes logs since this app launch. For older history, long-press the export button.</string>
+    <string name="main_export_scope_all">Includes log history (file limit 2 MB; beyond that only the most recent part is kept).</string>
+    <string name="main_export_done_title">Log exported</string>
+    <string name="main_export_done_message">Location:\n%1$s\n\nSize: %2$s\n%3$s\n\nFind it under Files → Downloads → CarDeck, or share it directly with the developer for troubleshooting.</string>
+    <plurals name="main_bytes">
+        <item quantity="one">%1$d byte</item>
+        <item quantity="other">%1$d bytes</item>
+    </plurals>
+    <string name="main_open_by_path">Open this path: %1$s</string>
+    <string name="main_open_downloads_hint">Look in Files → Downloads → CarDeck</string>
+    <string name="main_no_app_to_open">No app can open the file. Find it in a file manager using the path above</string>
+    <string name="main_share_chooser_title">Share log file</string>
+    <string name="main_no_app_to_share">No app available for sharing</string>
+
+    <!-- Advanced: shell global state -->
+    <string name="main_shell_reading">Reading…</string>
+    <string name="main_shell_state_needs_shizuku">Shizuku not ready. Reading shell state requires Shizuku</string>
+    <string name="main_shell_letterbox">letterbox aspect ratio: %1$s  (1.05 = session tuning active; 0.0 = system default)</string>
+    <string name="main_shell_force_resizable">force_resizable: %1$s  (tablet-mode experiment; default null/0)</string>
+    <string name="main_shell_overlay">overlay_display_devices: %1$s  (overlay-display experiment leftover; should be null)</string>
+    <string name="main_shell_displays">CarPlay virtual displays: %1$s</string>
+    <string name="main_shell_displays_none">None</string>
+    <string name="main_shell_screen_timeout">screen_off_timeout: %1$s  (managed by the app\'s always-on feature)</string>
+    <string name="main_shell_resetting">Resetting…</string>
+    <string name="main_shell_reset_needs_shizuku">Shizuku not ready. Shell reset requires Shizuku</string>
+    <string name="main_shell_reset_step_letterbox">letterbox aspect ratio</string>
+    <string name="main_shell_reset_step_overlay">overlay display</string>
+    <string name="main_shell_reset_step_failed">✗ %1$s (%2$s)</string>
+    <string name="main_shell_reset_result">Reset results:\n%1$s\nLeftover virtual displays: released %2$d/%3$d (current session displays kept)\nNote: letterbox tuning is reapplied automatically on the next connection</string>
+
+    <!-- Leftover virtual displays -->
+    <string name="main_residual_title">Leftover virtual displays found</string>
+    <string name="main_residual_item">· %1$s (displayId=%2$d)</string>
+    <plurals name="main_residual_message">
+        <item quantity="one">Found %1$d CarPlay virtual display left over from the last session:\n%2$s\n\nLeftover displays keep using display resources and may affect the next connection. Clean up now?</item>
+        <item quantity="other">Found %1$d CarPlay virtual displays left over from the last session:\n%2$s\n\nLeftover displays keep using display resources and may affect the next connection. Clean up now?</item>
+    </plurals>
+    <string name="main_residual_released">Leftover displays released: %1$d/%2$d</string>
+
+    <!-- Overlay permission -->
+    <string name="main_overlay_title">\"Display over other apps\" permission required</string>
+    <string name="main_overlay_message">%1$s\n\nPurpose: truly turns the screen off when idle (screen powered down but not locked, so head unit touch keeps working). It does not read or cover other apps\' content; tap the screen to restore it immediately.</string>
+</resources>

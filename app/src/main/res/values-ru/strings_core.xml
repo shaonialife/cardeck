@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_service_channel_name">Подключение CarDeck</string>
+    <string name="core_service_channel_description">Поддерживает подключение к головному устройству</string>
+    <string name="core_service_notification_title">CarDeck работает</string>
+    <string name="core_service_notification_text">Подключение к головному устройству поддерживается. Откройте приложение, чтобы посмотреть журнал.</string>
+    <string name="core_service_hint_projection_needed">Для звука на головном устройстве нужно разрешение на трансляцию экрана. Нажмите «Начать» в появившемся окне.</string>
+</resources>

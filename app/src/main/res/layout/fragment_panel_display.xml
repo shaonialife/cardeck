@@ -20,7 +20,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="连接时真息屏"
+            android:text="@string/layout_display_real_screen_off"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -41,7 +41,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="开"
+                android:text="@string/layout_display_on"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -55,7 +55,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="关"
+                android:text="@string/layout_display_off"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -66,7 +66,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="连接成功后物理断电手机面板（系统保持唤醒、虚拟屏照常渲染）；关闭则只用暗幕。按电源键两次可恢复屏幕。"
+            android:text="@string/layout_display_real_screen_off_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -74,7 +74,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="常亮 + 暗幕"
+            android:text="@string/layout_display_keep_on_dim"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -95,7 +95,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="开"
+                android:text="@string/layout_display_on"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -109,7 +109,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="关"
+                android:text="@string/layout_display_off"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -120,7 +120,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="屏幕超时改为永不 + 45 秒无操作盖暗幕（触摸任意处恢复）。锁屏推流已可正常使用，本功能默认关闭，仅在特殊需要时开启。"
+            android:text="@string/layout_display_keep_on_dim_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -132,7 +132,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="流分辨率"
+            android:text="@string/layout_display_stream_resolution"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -165,7 +165,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="视频流按车机分辨率的百分比生成虚拟屏与编码画面（逻辑布局不变）；保存后下次连接起效"
+            android:text="@string/layout_display_stream_resolution_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -173,7 +173,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="目标帧率"
+            android:text="@string/layout_display_target_fps"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -194,7 +194,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="30 fps"
+                android:text="@string/layout_display_fps_30"
                 android:textColor="#FFFFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -208,7 +208,7 @@
                 android:paddingTop="6dp"
                 android:paddingRight="18dp"
                 android:paddingBottom="6dp"
-                android:text="60 fps"
+                android:text="@string/layout_display_fps_60"
                 android:textColor="#FF8E8E93"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -218,7 +218,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="连接中切换实时生效；英雄卡实时显示「实际/目标」帧率"
+            android:text="@string/layout_display_target_fps_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -226,7 +226,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="虚拟屏密度基准"
+            android:text="@string/layout_display_density_base"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -243,7 +243,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="档位=dp→px 换算分母：越大屏 px 越小、应用窗口越窄（内容相对更挤）；下次连接生效"
+            android:text="@string/layout_display_density_base_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
 
@@ -251,7 +251,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="车机壁纸"
+            android:text="@string/layout_display_wallpaper"
             android:textColor="#FFF5F5F7"
             android:textSize="14sp" />
 
@@ -271,7 +271,7 @@
                 android:paddingTop="9dp"
                 android:paddingRight="14dp"
                 android:paddingBottom="9dp"
-                android:text="更换"
+                android:text="@string/layout_display_wallpaper_change"
                 android:textColor="@color/m3_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -287,7 +287,7 @@
                 android:paddingTop="9dp"
                 android:paddingRight="14dp"
                 android:paddingBottom="9dp"
-                android:text="恢复默认"
+                android:text="@string/layout_display_wallpaper_reset"
                 android:textColor="@color/m3_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -297,7 +297,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="全屏 aspectFill；车机桌面、dock 与仪表盘卡片的壁纸切片同步更新，会话中约 1 秒内生效"
+            android:text="@string/layout_display_wallpaper_desc"
             android:textColor="#FF8E8E93"
             android:textSize="12sp" />
     </LinearLayout>

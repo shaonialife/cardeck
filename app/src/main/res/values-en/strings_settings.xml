@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings menu (SettingsMenus) -->
+    <string name="settings_menu_desktop_title">Manage home apps</string>
+    <string name="settings_menu_desktop_desc">Choose apps for the head unit home screen and turn on app landscape per app</string>
+    <string name="settings_menu_dock_title">Dock settings</string>
+    <string name="settings_menu_dock_desc">Wallpaper scrim opacity and blur</string>
+    <string name="settings_menu_dashboard_title">Dashboard</string>
+    <string name="settings_menu_dashboard_desc">Dashboard map and right-hand card</string>
+    <string name="settings_menu_display_title">Display</string>
+    <string name="settings_menu_display_desc">Stream resolution, frame rate and virtual display density</string>
+    <string name="settings_menu_misc_title">Miscellaneous</string>
+    <string name="settings_menu_misc_desc">Auto-connect, touch throttling and debug log switches</string>
+
+    <!-- App list group headers (SettingsRows) -->
+    <string name="settings_rows_header_on_desktop">On home screen (%1$d)</string>
+    <string name="settings_rows_header_off_desktop">Not on home screen (%1$d)</string>
+
+    <!-- Desktop apps panel -->
+    <string name="settings_desktop_selected_count">%1$d selected</string>
+    <string name="settings_desktop_added">\"%1$s\" added to home screen</string>
+    <string name="settings_desktop_removed">\"%1$s\" removed from home screen</string>
+    <string name="settings_ori_unsupported_banner">This system does not support app landscape: Android 14 or later is required (both landscape compat changes were added to the platform in Android 14).\nCurrent: Android %1$s (SDK %2$d). The \"Landscape\" column is disabled; home screen selection is not affected.</string>
+    <string name="settings_ori_orphan_separator">", "</string>
+    <string name="settings_ori_orphan_more">" and others, %1$d in total"</string>
+    <string name="settings_ori_orphan_banner">Landscape leftovers outside the list (%1$d): %2$s\nTap to clear</string>
+    <string name="settings_ori_clear_title">Clear landscape leftovers</string>
+    <string name="settings_ori_orphan_dialog_message">These entries are no longer in the app list, but their system landscape override is still on:\n%1$s\n\nClearing restarts any of these apps that are running (unsaved screen state is lost); uninstalled entries are not affected. Continue?</string>
+    <string name="settings_action_cancel">Cancel</string>
+    <string name="settings_action_clear">Clear</string>
+    <string name="settings_action_ok">OK</string>
+    <string name="settings_ori_orphan_cleared">Cleared %1$d/%2$d landscape leftovers</string>
+    <string name="settings_ori_toggled_on">\"%1$s\" landscape: on. The app restarts with the new setting</string>
+    <string name="settings_ori_toggled_off">\"%1$s\" landscape: off. The app restarts with the new setting</string>
+    <string name="settings_ori_user_build_restricted">System restriction: user builds only allow changing compat settings of debuggable apps</string>
+    <string name="settings_ori_unsupported_toast">This system does not support this feature (Android 14 or later required)</string>
+    <string name="settings_ori_write_failed">Write failed (Shizuku not ready or timed out). Try again later</string>
+    <string name="settings_ori_hint_enabled">Landscape on</string>
+    <string name="settings_ori_hint_residual">System leftover: landscape still active · Tap to clear</string>
+    <string name="settings_ori_row_clear_message">The system landscape override for \"%1$s\" is still active (possibly left over from before an uninstall).\n\nClearing restarts the app immediately (a running app loses unsaved screen state). Continue?</string>
+    <string name="settings_ori_row_cleared">Landscape leftover for \"%1$s\" cleared. The app will restart</string>
+    <string name="settings_ori_row_clear_failed">Clearing failed (Shizuku error)</string>
+
+    <!-- Dock panel -->
+    <string name="settings_dock_width_saved">Dock width %1$d%% saved, applies on next connection</string>
+
+    <!-- Dashboard panel -->
+    <string name="settings_ratio_note_fixed" formatted="false">Ratio = share of the main axis taken by the left (map) card, range 20%–80%. Dragging only updates the number; it applies on release (the head unit resizes immediately).</string>
+    <string name="settings_ratio_note_free">Free mode: drag the split handle on the head unit dashboard to adjust the ratio; it is kept on release (and reused next connection).</string>
+    <string name="settings_ratio_free_toast">Card ratio: free (drag the handle on the head unit)</string>
+    <string name="settings_ratio_fixed_toast">Card ratio: fixed (set by slider, applies on release)</string>
+    <string name="settings_ratio_applied">Card ratio %1$s applied</string>
+    <string name="settings_tap_fullscreen_yes_toast">Tap on map card: open full-screen map</string>
+    <string name="settings_tap_fullscreen_no_toast">Tap on map card: stay in card (control the map inside the card)</string>
+    <string name="settings_map_none_installed">No supported map app installed (Amap/Baidu head unit editions, Amap/Baidu/Tencent phone editions). Use \"Custom app\" below to pick any app</string>
+    <string name="settings_map_default_toast">Default map: %1$s</string>
+    <string name="settings_map_custom_selected">Custom app (%1$s)</string>
+    <string name="settings_map_custom_hint">Custom app… (pick any app as the map card)</string>
+    <string name="settings_picker_no_apps">No apps available</string>
+    <string name="settings_map_picker_title">Choose map app</string>
+    <string name="settings_picker_loading">Loading app list…</string>
+    <string name="settings_card_music">Music card</string>
+    <string name="settings_card_app">Pinned app</string>
+    <string name="settings_card_app_unavailable">Selected app unavailable, fell back to music card</string>
+    <string name="settings_card_toast">Right-hand card: %1$s</string>
+    <string name="settings_pinned_picker_title">Choose pinned app</string>
+
+    <!-- Display panel -->
+    <string name="settings_wallpaper_none_picked">No image selected</string>
+    <string name="settings_wallpaper_updated">Wallpaper updated (shows on the head unit within about 1 s during a session)</string>
+    <string name="settings_wallpaper_save_failed">Saving failed</string>
+    <string name="settings_screen_off_on">On: turn phone screen off while connected</string>
+    <string name="settings_screen_off_off">Off: only dim while connected</string>
+    <string name="settings_always_on_need_overlay">On. Overlay permission still needed (grant it from the phone home screen as prompted)</string>
+    <string name="settings_always_on_on">On: stay awake + dim overlay</string>
+    <string name="settings_always_on_off">Off: stay awake + dim overlay</string>
+    <string name="settings_scale_note_running">Applies on next connection; current connection runs at %1$d%%</string>
+    <string name="settings_scale_note">Applies on next connection</string>
+    <string name="settings_scale_saved">Resolution %1$d%% saved, applies on next connection</string>
+    <string name="settings_fps_switched">Frame rate set to %1$d fps</string>
+    <string name="settings_fps_switched_live">Frame rate set to %1$d fps (applied live)</string>
+    <string name="settings_baseline_app">App display</string>
+    <string name="settings_baseline_map">Map display</string>
+    <string name="settings_baseline_pinned">Pinned app display</string>
+    <string name="settings_baseline_toast">%1$s density baseline: %2$s (applies on next connection)</string>
+    <string name="settings_wallpaper_reset_done">Default wallpaper restored</string>
+    <string name="settings_wallpaper_reset_failed">Restore failed</string>
+
+    <!-- Miscellaneous panel -->
+    <string name="settings_auto_connect_on">On: auto-connect when entering the car</string>
+    <string name="settings_auto_connect_off">Off: no auto-start when entering the car</string>
+    <string name="settings_hid_raw_on">HID raw log on (turn it off after calibration)</string>
+    <string name="settings_hid_raw_off">HID raw log off</string>
+    <string name="settings_touch_full_on">Full touch log on (every coordinate; turn it off after debugging)</string>
+    <string name="settings_touch_full_off">Full touch log off (5 s summaries only)</string>
+    <string name="settings_audio_reclaim_on">On: audio route self-healing</string>
+    <string name="settings_audio_reclaim_off">Off: audio route self-healing (headphones are no longer disconnected automatically)</string>
+    <string name="settings_keep_displays_note_on">After any disconnect (manual or unexpected), the virtual displays are kept: apps on them stay alive with their screen state untouched, and everything is restored on reconnect. Each retry window lasts 60 s; after N windows without recovery they are destroyed (apps move back to the phone and keep running). Reopening after reinstalling CarDeck can also reuse them from the snapshot.</string>
+    <string name="settings_keep_displays_note_off">Off: any disconnect destroys the virtual displays immediately (apps on them exit); they are rebuilt from scratch on reconnect.</string>
+    <plurals name="settings_retention_retries_value">
+        <item quantity="one">%1$d window</item>
+        <item quantity="other">%1$d windows</item>
+    </plurals>
+    <string name="settings_keep_displays_on">On: keep virtual displays and apps after disconnect, restore on reconnect</string>
+    <string name="settings_keep_displays_off">Off: destroy virtual displays on disconnect</string>
+    <plurals name="settings_retention_retries_saved">
+        <item quantity="one">Retention retry windows: %1$d (about %1$d minute)</item>
+        <item quantity="other">Retention retry windows: %1$d (about %1$d minutes)</item>
+    </plurals>
+    <string name="settings_keep_ori_note_on">When the session disconnects, apps on the head unit (such as navigation) move back to the phone and keep running: they do not exit and keep their screen state. Listed apps keep their landscape override and are not restarted; apps that already exited are restored as usual. Turning off landscape for an app in \"Manage home apps\" still applies immediately (the app restarts).</string>
+    <string name="settings_keep_ori_note_off">Off: on disconnect, the landscape override of all listed apps is removed (running apps are restarted); the apps still move back to the phone and keep running.</string>
+    <string name="settings_keep_ori_on">On: apps still running after disconnect keep landscape (no restart)</string>
+    <string name="settings_keep_ori_off">Off: restore all apps from landscape on disconnect (running apps restart)</string>
+    <string name="settings_audio_cap_note_submix">REMOTE_SUBMIX: direct capture via shell pipe (requires Shizuku). Takes over the phone media route and mutes the phone; falls back to playback capture if unavailable. Applies on next connection.</string>
+    <string name="settings_audio_cap_note_projection">Playback capture (default): uses the MediaProjection casting permission; falls back to REMOTE_SUBMIX without casting permission. Applies on next connection.</string>
+    <string name="settings_audio_cap_submix_toast">Preferred audio capture: REMOTE_SUBMIX (applies on next connection)</string>
+    <string name="settings_audio_cap_projection_toast">Preferred audio capture: playback capture (applies on next connection)</string>
+</resources>

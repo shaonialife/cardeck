@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shizuku_guidance_not_installed_title">Zuerst Shizuku installieren</string>
+    <string name="shizuku_guidance_not_installed_message">Die Verbindung zur Head-Unit braucht die Shell-Berechtigung von Shizuku: Virtuelle Displays erstellen, Touch-Eingaben einspeisen und den Fensterstatus lesen laufen alle darüber.\n\nJede dieser Varianten funktioniert: Shizuku (offiziell, ohne Root, Start per ADB / kabelloses Debugging), Sui (offizielle Root-Version, Magisk-Modul), Shizuku+ (Community-Fork). Installiere und starte den Dienst, komm dann hierher zurück und tippe auf „Erneut prüfen“.</string>
+    <string name="shizuku_guidance_not_running_title">Shizuku-Dienst läuft nicht</string>
+    <string name="shizuku_guidance_not_running_message">Eine Shizuku-Variante ist installiert, aber ihr Dienst läuft gerade nicht. Die Verbindung schlägt so fehl (kein Bild auf der Head-Unit, Touch funktioniert nicht).\n\nÖffne die passende App und starte den Dienst (das offizielle Shizuku muss nach jedem Neustart des Handys neu gestartet werden; Sui startet als Magisk-Modul meist automatisch – läuft es nicht, prüfe, ob das Modul aktiviert ist). Komm dann zurück und tippe auf „Erneut prüfen“.</string>
+    <string name="shizuku_guidance_not_running_action">Shizuku öffnen</string>
+    <string name="shizuku_guidance_unauthorized_title">App nicht für Shizuku freigegeben</string>
+    <string name="shizuku_guidance_unauthorized_message">Der Shizuku-Dienst läuft, aber diese App ist noch nicht freigegeben. Die Verbindung schlägt so fehl (kein Bild auf der Head-Unit, Touch funktioniert nicht).\n\nTippe auf „Zugriff anfordern“ und im angezeigten Fenster auf „Zulassen“. Hast du den Zugriff früher abgelehnt, gib die App in der Shizuku-App unter „Autorisierte Apps“ manuell frei.</string>
+    <string name="shizuku_guidance_unauthorized_action">Zugriff anfordern</string>
+    <string name="shizuku_guidance_ready_title">Shizuku bereit</string>
+</resources>

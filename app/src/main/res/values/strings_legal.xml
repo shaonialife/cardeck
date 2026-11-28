@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 免责声明正文（DisclaimerContent 按序号 1..N 逐节引用）。
+         修改正文含义时必须同步 DisclaimerPrefs.CURRENT_VERSION +1；
+         各语言翻译须与此中文版本含义一致。 -->
+    <string name="legal_disclaimer_section_1_title">这是什么</string>
+    <string name="legal_disclaimer_section_1_body">CarDeck 是一个非官方的实验性项目：让一台未 root 的 Android 手机扮演 CarPlay 发送端（iPhone 角色），把手机上的车机桌面与第三方应用投到支持的接收端上显示，并把接收端触摸回注到手机侧的虚拟屏。\n\n本项目与 Apple Inc.、任何汽车厂商均无关联，未获得任何授权或认证，也不是 MFi 认证产品。「CarPlay」「AirPlay」是 Apple Inc. 的商标，此处仅用于说明兼容目标，不表示任何关联或背书。</string>
+    <string name="legal_disclaimer_section_2_title">开发中，可能随时出问题</string>
+    <string name="legal_disclaimer_section_2_body">当前为开发测试版本，功能、界面与协议实现都可能随时变更，可能存在未发现的缺陷。不承诺任何稳定性、兼容性或可用性。\n\n已经测试过的组合只有：\n· 发送端：荣耀 Magic7 Pro（Android 17）\n· 接收端：奥迪 MIB3 车机（真车）\n· 接收端：Redmi K40 上的 DiPlay 测试台（Android 13）\n\n其他手机、其他 Android 版本、其他车型均未验证，可能完全无法工作，也可能出现画面异常、触摸错位或反复断连。\n\n「应用横屏」功能需要 Android 14 及以上系统；Android 13 及更早机型该功能不可用（设置面板会提示不支持）。</string>
+    <string name="legal_disclaimer_section_3_title">驾驶安全（请务必阅读）</string>
+    <string name="legal_disclaimer_section_3_body">本应用不是安全关键系统，不能替代原厂导航与车辆仪表。\n\n· 请在停车状态下完成连接、配对与所有设置；\n· 行驶过程中如需操作，必须由车上的乘客进行，驾驶员不得手持或操作手机；\n· 无线链路可能因信号干扰、系统休眠、热点切换、蓝牙重连等原因随时中断，表现为画面冻结、黑屏、触摸失灵或导航中断；\n· 行驶中断连可能导致错过路口、路线丢失或注意力分散。请始终以车机原厂导航作为安全冗余，并对实际驾驶行为负全部责任。</string>
+    <string name="legal_disclaimer_section_4_title">系统权限与数据</string>
+    <string name="legal_disclaimer_section_4_body">为了正常工作，本应用会请求并使用以下能力，请确认你理解后再授权：\n\n· Shizuku（shell 权限）：用于创建受信虚拟屏、注入触摸事件、写入系统兼容性设置（如强制应用横屏）、读取窗口与显示状态。本应用不会用它执行与本应用服务无关的命令；\n· 通知使用权 / 媒体会话：仅用于在车机桌面显示当前播放的音乐信息（歌名、歌手、封面、播放进度）；\n· 蓝牙：用于与接收端配对（只配对，不建立蓝牙音频连接）；\n· 屏幕录制（投屏）授权：仅在开启「车机侧声音」时用于捕获音频。\n\n配对信息、目标设备名称、壁纸与设置项仅保存在本机，不会上传到任何服务器；本应用不含统计分析或广告 SDK。</string>
+    <string name="legal_disclaimer_section_5_title">免责条款</string>
+    <string name="legal_disclaimer_section_5_body">本应用按「现状」提供，不附带任何明示或默示的担保，包括但不限于适销性、特定用途适用性与不侵权担保。\n\n在适用法律允许的最大范围内，作者与贡献者不对因使用或无法使用本应用而产生的任何直接或间接损失承担责任，包括但不限于：连接中断、导航或通话中断、数据丢失、设备异常、车辆系统异常，以及因驾驶中操作或分心导致的事故与损失。\n\n你是否使用本应用、如何配置与操作、以及在何种场景下使用，完全由你自行判断并自行承担风险。若你不同意上述任何一条，请点击「放弃使用」并卸载本应用。</string>
+    <string name="legal_disclaimer_section_6_title">开源与反馈</string>
+    <string name="legal_disclaimer_section_6_body">本项目为个人实验性作品，以 MIT 许可证开源，欢迎反馈问题，但不承诺修复时限。由于涉及协议实现与第三方 ROM 差异，部分问题可能无法解决。\n\n完整条款（非官方声明、商标归属、安全警告、已测试范围）见仓库根目录的 DISCLAIMER.md，与本页内容同源。</string>
+
+    <!-- 弹窗界面 -->
+    <string name="legal_disclaimer_subtitle_required">首次使用前请完整阅读。接受后可在主界面底部随时重看。</string>
+    <string name="legal_disclaimer_subtitle_readonly">你可以随时回来查看本声明（当前版本 v%1$d）。</string>
+    <string name="legal_disclaimer_close">关闭</string>
+    <string name="legal_disclaimer_accept">接受</string>
+    <string name="legal_disclaimer_accept_countdown">接受（%1$ds）</string>
+    <plurals name="legal_disclaimer_block_scroll_and_wait">
+        <item quantity="other">请滑动阅读至底部，并等待 %1$d 秒</item>
+    </plurals>
+    <plurals name="legal_disclaimer_block_wait">
+        <item quantity="other">请等待 %1$d 秒后接受</item>
+    </plurals>
+    <string name="legal_disclaimer_block_scroll">请滑动阅读至底部</string>
+</resources>

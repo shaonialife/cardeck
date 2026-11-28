@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_hint_connect_cancelled">Connection cancelled</string>
+    <string name="session_hint_hotspot_lost">Head unit hotspot disconnected (%1$s)</string>
+    <string name="session_toast_hotspot_lost">Head unit hotspot \"%1$s\" disconnected. Please start the connection again</string>
+    <string name="session_hint_bt_ready_waiting">Bluetooth ready, waiting for the head unit to connect…</string>
+    <string name="session_hint_got_credentials">Got head unit hotspot credentials, binding Wi-Fi…</string>
+    <string name="session_hint_bind_failed_reconnect">Connected to the head unit hotspot but could not bind the network. Please reconnect</string>
+    <string name="session_hint_silent_joining">Silently connecting to head unit hotspot %1$s…</string>
+    <string name="session_hint_switching">Switching to head unit hotspot %1$s…</string>
+    <string name="session_hint_joining_app_network">Joining head unit hotspot %1$s… (mobile data not affected)</string>
+    <string name="session_hint_confirm_system_dialog">Confirm the head unit hotspot connection in the system dialog</string>
+    <string name="session_hint_joined">Joined head unit hotspot</string>
+    <string name="session_dialog_saved_title">Head unit hotspot is saved</string>
+    <string name="session_dialog_saved_message">\"%1$s\" is saved on this phone. Keeping it makes the phone connect automatically when in range. If the hotspot has no internet, mobile data may stop working.\n\n\"Forget\" only stops auto-connecting and does not affect this session. If the head unit hotspot provides internet, choose \"Keep\".</string>
+    <string name="session_dialog_saved_forget">Forget</string>
+    <string name="session_dialog_saved_keep">Keep</string>
+    <string name="session_dialog_wifi_off_title">Wi-Fi is off</string>
+    <string name="session_dialog_wifi_off_message">Connecting to the head unit hotspot requires Wi-Fi. Open Wi-Fi settings?</string>
+    <string name="session_action_open_wifi_settings">Open Wi-Fi settings</string>
+    <string name="session_action_cancel">Cancel</string>
+    <string name="session_toast_turn_on_wifi">Turn on Wi-Fi in Wi-Fi settings</string>
+    <string name="session_hint_cancelled_wifi_required">Cancelled. Connecting to the head unit hotspot requires Wi-Fi</string>
+    <string name="session_hint_wifi_off_required">Wi-Fi is off. Connecting to the head unit hotspot requires Wi-Fi</string>
+    <string name="session_hint_waiting_wifi_on">Waiting for Wi-Fi to turn on (up to 120 s, cancel to stop)</string>
+    <string name="session_hint_wifi_off_cannot_connect">Wi-Fi is off. Cannot connect to the head unit hotspot</string>
+    <string name="session_dialog_join_failed_title">Could not join head unit hotspot</string>
+    <string name="session_dialog_join_failed_message">Could not join \"%1$s\" automatically (the hotspot may be out of range, or the system refused the connection).\n\n\"Retry\" tries once more (silently first, then with a system confirmation if needed). You can also connect manually in Wi-Fi settings (the password is copied to the clipboard).</string>
+    <string name="session_action_retry">Retry</string>
+    <string name="session_hint_join_failed_manual">Could not join head unit hotspot. Connect manually in Wi-Fi settings</string>
+    <string name="session_hint_join_failed_reconnect">Could not join head unit hotspot. Please reconnect</string>
+    <string name="session_hint_connect_in_settings">Connect to %1$s in Wi-Fi settings…</string>
+    <string name="session_hint_not_connected_aborted">Not connected to %1$s. Auto-join stopped</string>
+    <string name="session_hint_not_on_hotspot">Phone is not on the head unit hotspot. Join %1$s in Wi-Fi settings</string>
+    <string name="session_dialog_join_title">Connect to head unit hotspot</string>
+    <string name="session_dialog_join_message">The phone will join the \"%1$s\" hotspot automatically. It has no internet, so the system may switch back to your previous Wi-Fi.\n\nIf the connection drops, connect to \"%1$s\" manually in Wi-Fi settings (a manual connection will not be switched back).</string>
+    <string name="session_action_continue_auto_join">Join automatically</string>
+    <string name="session_hint_auto_joining">Auto-joining head unit hotspot %1$s…</string>
+    <string name="session_hint_auto_join_failed">Auto-join failed. Join %1$s in Wi-Fi settings</string>
+    <string name="session_hint_joining_may_switch_back">Joining head unit hotspot %1$s… If the phone switches back to your previous Wi-Fi, connect manually in Wi-Fi settings</string>
+    <string name="session_hint_cannot_stay_on_hotspot">Could not stay on the hotspot. Connect to %1$s manually in Wi-Fi settings</string>
+    <string name="session_toast_cannot_stay_on_hotspot">Could not stay on the hotspot. Connect to %1$s in Wi-Fi settings</string>
+    <string name="session_hint_bind_network_failed">Could not bind the network of head unit hotspot %1$s</string>
+    <string name="session_hint_endpoint_no_wifi">Head unit endpoint has no hotspot info (0x4301 group 1), waiting for resend…</string>
+    <string name="session_hint_bt_connected_resolving">Bluetooth connected to head unit, resolving hotspot address…</string>
+    <string name="session_hint_airplay_connecting">Connecting AirPlay…</string>
+    <string name="session_hint_carplay_setup">Setting up CarPlay session…</string>
+    <string name="session_hint_setup_rejected">The receiver rejected the session (SETUP failed)</string>
+    <string name="session_toast_setup_rejected">The receiver rejected the session (SETUP). Check the deviceID hint in the log</string>
+    <string name="session_hint_waiting_phone_join">Waiting for the phone to join head unit hotspot %1$s…</string>
+    <string name="session_toast_not_joined_hotspot">Not connected to head unit hotspot \"%1$s\". Connect in Wi-Fi settings</string>
+    <plurals name="session_toast_password_copied">
+        <item quantity="one">Hotspot password copied (%1$d character). Paste it into the password field</item>
+        <item quantity="other">Hotspot password copied (%1$d characters). Paste it into the password field</item>
+    </plurals>
+</resources>

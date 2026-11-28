@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ui/ConnectingBanner：后台连接悬浮横幅 -->
+    <string name="launcher_ui_banner_title">正在连接 CarPlay</string>
+    <string name="launcher_ui_banner_connecting">正在连接…</string>
+
+    <!-- launcher/GridActivity：仪表盘音乐卡 -->
+    <string name="launcher_media_unreadable">无法读取播放信息</string>
+    <string name="launcher_media_not_playing">未在播放</string>
+    <string name="launcher_media_no_notification_access">未授予「通知使用权」——请在系统设置中开启</string>
+    <string name="launcher_media_playing">正在播放</string>
+
+    <!-- launcher/LetterboxHint：「横屏未生效」提示卡（Canvas 绘制，宽度按文案实测） -->
+    <string name="launcher_letterbox_title_not_applied">横屏未生效</string>
+    <string name="launcher_letterbox_body_still_portrait">仍是竖屏窗口</string>
+    <string name="launcher_letterbox_button_restart">强制重启</string>
+    <string name="launcher_letterbox_title_restarting">正在重启</string>
+    <string name="launcher_letterbox_body_will_open_landscape">将以横屏打开</string>
+    <string name="launcher_letterbox_button_wait">请稍候</string>
+    <string name="launcher_letterbox_title_still_portrait">仍然竖屏</string>
+    <string name="launcher_letterbox_body_maybe_unsupported">可能不支持</string>
+    <string name="launcher_letterbox_button_close">关闭</string>
+</resources>

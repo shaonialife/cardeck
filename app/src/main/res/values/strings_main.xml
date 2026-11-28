@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MainActivity（手机侧操作台）界面文案。日志文案不在此（保留中文硬编码，诊断 grep 依赖）。 -->
+<resources>
+    <!-- 英雄卡 -->
+    <string name="main_connecting_hint_default">蓝牙 iAP2 握手 → 加入车机热点 → 建立 CarPlay 会话</string>
+    <string name="main_hero_idle">未连接</string>
+    <string name="main_hero_connecting">正在连接</string>
+    <string name="main_hero_connected">已连接</string>
+    <string name="main_hero_checking">检查中</string>
+    <string name="main_hero_checking_residual">正在检查残留屏…</string>
+    <string name="main_hero_shizuku_not_ready">Shizuku 未就绪（%1$s）——无法连接，点下方「Shizuku」查看怎么处理</string>
+    <string name="main_hero_stats">分辨率 %1$d%% · %2$d/%3$d fps</string>
+    <plurals name="main_hero_residual_pending">
+        <item quantity="other">上次会话异常退出，遗留 %1$d 个虚拟屏待清理</item>
+    </plurals>
+    <string name="main_hero_idle_hint">与车机蓝牙完成配对后，点击下方按钮发起无线连接</string>
+    <string name="main_hero_connected_subline">已连接 · %1$s · %2$02d:%3$02d · 视频推流中</string>
+    <string name="main_hotspot_fallback">车机热点</string>
+    <string name="main_cta_connect">启动连接</string>
+    <string name="main_cta_cancel">取消连接</string>
+    <string name="main_cta_disconnect">断开连接</string>
+    <string name="main_audio_tag_on">车机侧声音 · 开启</string>
+    <string name="main_audio_tag_off">车机侧声音 · 关闭</string>
+
+    <!-- 通用按钮 -->
+    <string name="main_action_cancel">取消</string>
+    <string name="main_action_keep_connecting">继续连接</string>
+    <string name="main_action_stop_connecting">取消连接</string>
+    <string name="main_action_disconnect">断开</string>
+    <string name="main_action_enable_bt">去开启蓝牙</string>
+    <string name="main_action_enable">去开启</string>
+    <string name="main_action_retry_check">重试检查</string>
+    <string name="main_action_open_shizuku">打开 %1$s</string>
+    <string name="main_action_request_permission">请求授权</string>
+    <string name="main_action_open_file">打开文件</string>
+    <string name="main_action_open_folder">打开文件夹</string>
+    <string name="main_action_share_file">分享文件</string>
+    <string name="main_action_close">关闭</string>
+    <string name="main_action_not_now">暂不</string>
+    <string name="main_action_clean">清理</string>
+    <string name="main_action_grant">去授权</string>
+
+    <!-- 连接前置弹窗 -->
+    <string name="main_cancel_connect_title">取消连接？</string>
+    <string name="main_cancel_connect_message">将停止当前连接尝试：蓝牙与 WiFi 链路都会断开，需重新点「启动连接」。</string>
+    <string name="main_bt_off_title">蓝牙未开启</string>
+    <string name="main_bt_off_message">与车机的无线配对通信依赖蓝牙。请先开启手机蓝牙，并确认已与车机配对。</string>
+    <string name="main_location_off_title">需要开启位置服务</string>
+    <string name="main_location_off_message">Android 12 加入车机热点（应用专属 WiFi）要求位置服务开启——系统用它判定可连接的 WiFi，不会记录你的位置。\n\n请打开位置服务后重试；也可以到WLAN 设置手动连接热点。</string>
+    <string name="main_disconnect_title">断开连接？</string>
+    <string name="main_disconnect_message">将停止车机推流并关闭保活服务，车机画面会立即中断。\n\n注意：投屏授权会随服务停止失效，下次如需车机侧声音请重新授权。</string>
+
+    <!-- Shizuku -->
+    <string name="main_shizuku_open_failed">无法打开 %1$s App——请手动打开</string>
+    <string name="main_shizuku_permission_hint">请在 Shizuku 的授权窗口点「允许」——允许后会自动继续</string>
+    <string name="main_shizuku_permission_denied">未获得 Shizuku 授权——连接仍不可用</string>
+    <string name="main_shizuku_ready_snack">Shizuku 已就绪——虚拟屏与触摸注入可用</string>
+    <string name="main_shizuku_desc_ready">shell 权限已就绪 · 虚拟屏与触摸可用</string>
+    <string name="main_shizuku_desc_not_running">服务未运行——点此查看怎么启动</string>
+    <string name="main_shizuku_desc_unauthorized">未授权本应用——点此请求授权</string>
+    <string name="main_shizuku_desc_not_installed">未安装 Shizuku——点此查看说明</string>
+    <string name="main_chip_online">车机服务在线</string>
+    <string name="main_chip_shizuku_not_ready">Shizuku 未就绪</string>
+    <string name="main_subtitle_shizuku_ready">%1$s · Shizuku 就绪</string>
+    <string name="main_subtitle_shizuku_not_ready">%1$s · Shizuku 未就绪</string>
+
+    <!-- 连接准备 -->
+    <plurals name="main_wifi_psk_copied">
+        <item quantity="other">热点密码已复制（%1$d 位）——粘贴到密码框即可</item>
+    </plurals>
+    <string name="main_wifi_psk_missing">暂无热点密码——蓝牙连上后自动获取</string>
+    <string name="main_ssid_waiting">等待车机下发（蓝牙连上后自动获取）</string>
+    <string name="main_dimmer_not_ready">暗幕未就绪（连接成功后自动启用）</string>
+    <string name="main_overlay_reason_always_on">「常亮+暗幕」已开启。</string>
+    <string name="main_badge_ready">就绪</string>
+    <string name="main_badge_not_ready">未就绪</string>
+    <string name="main_badge_unpaired">未配对</string>
+    <string name="main_badge_reselect">需重选</string>
+    <string name="main_bt_target">目标「%1$s」· 只向该设备发请求</string>
+    <string name="main_bt_paired_multi">已配对 %1$d 台 · 未指定目标将逐个尝试</string>
+    <plurals name="main_bt_paired_count">
+        <item quantity="other">已与 %1$d 台设备配对 · 连接自动回连</item>
+    </plurals>
+    <string name="main_bt_unpaired">尚未配对——点「选择设备」扫描并配对车机</string>
+    <string name="main_bt_target_gone">目标「%1$s」已不在配对列表——请重新选择设备</string>
+
+    <!-- 目标车机选择弹窗 -->
+    <string name="main_bt_off_snack">蓝牙未开启——请先开启蓝牙</string>
+    <string name="main_target_auto_name">自动（不指定目标）</string>
+    <string name="main_target_auto_desc">逐个尝试 · 接受任一设备连入</string>
+    <string name="main_target_action_current">当前</string>
+    <string name="main_target_action_select">选择</string>
+    <string name="main_target_action_pair">配对</string>
+    <string name="main_target_auto_selected">已切换为自动（不指定目标）</string>
+    <string name="main_target_set">目标已设为「%1$s」——只向该设备发请求</string>
+    <string name="main_picker_scan_denied_status">未授予「附近的设备」权限——无法扫描；可到系统设置授权后重开本弹窗</string>
+    <string name="main_picker_scan_denied_toast">未授予「附近的设备」权限——无法扫描附近设备</string>
+    <string name="main_picker_need_permission">需要「附近的设备」权限才能扫描…</string>
+    <string name="main_picker_scanning">正在扫描附近的蓝牙设备…</string>
+    <string name="main_picker_scan_failed">扫描启动失败——请确认蓝牙已开启后点「重新扫描」</string>
+    <plurals name="main_picker_scanning_found">
+        <item quantity="other">继续扫描中…已发现 %1$d 台未配对设备</item>
+    </plurals>
+    <string name="main_pair_pending">正在配对「%1$s」：请在系统弹窗确认</string>
+    <string name="main_pair_start_failed">无法发起配对——请在系统蓝牙设置中手动配对</string>
+    <string name="main_pair_incomplete">配对未完成——可再点「配对」重试，或到系统蓝牙设置手动配对</string>
+
+    <!-- 日志卡 / 导出 -->
+    <string name="main_log_empty">日志为空</string>
+    <string name="main_log_clip_label">CarDeck 日志</string>
+    <plurals name="main_log_copied">
+        <item quantity="other">已复制 %1$d 字符日志</item>
+    </plurals>
+    <string name="main_log_capture_off">日志采集已关闭（打开「监听日志」开关恢复）</string>
+    <string name="main_export_all_progress">正在导出全部日志…</string>
+    <string name="main_export_session_progress">正在导出本次启动的日志…</string>
+    <string name="main_export_failed">导出失败——请检查存储空间后重试</string>
+    <string name="main_export_scope_session">仅含本次 App 启动之后的日志。需要更早的历史，请长按导出按钮。</string>
+    <string name="main_export_scope_all">包含历史日志（文件上限 2MB，超出时只保留最近一段）。</string>
+    <string name="main_export_done_title">日志已导出</string>
+    <string name="main_export_done_message">文件位置：\n%1$s\n\n大小：%2$s\n%3$s\n\n可在「文件管理 → 下载 → CarDeck」中找到，也可直接分享给开发者排查问题。</string>
+    <plurals name="main_bytes">
+        <item quantity="other">%1$d 字节</item>
+    </plurals>
+    <string name="main_open_by_path">请按路径打开：%1$s</string>
+    <string name="main_open_downloads_hint">请到「文件管理 → 下载 → CarDeck」查看</string>
+    <string name="main_no_app_to_open">没有可打开文件的应用——请到文件管理器中按上述路径查找</string>
+    <string name="main_share_chooser_title">分享日志文件</string>
+    <string name="main_no_app_to_share">没有可分享的应用</string>
+
+    <!-- 高级：Shell 全局状态 -->
+    <string name="main_shell_reading">读取中…</string>
+    <string name="main_shell_state_needs_shizuku">Shizuku 未就绪——shell 状态读取需要 Shizuku</string>
+    <string name="main_shell_letterbox">letterbox 宽高比: %1$s \u0020（1.05=会话调优生效；0.0=系统默认）</string>
+    <string name="main_shell_force_resizable">force_resizable: %1$s \u0020（平板模式实验；默认 null/0）</string>
+    <string name="main_shell_overlay">overlay_display_devices: %1$s \u0020（叠加屏实验残留；应为 null）</string>
+    <string name="main_shell_displays">CarPlay 虚拟屏: %1$s</string>
+    <string name="main_shell_displays_none">无</string>
+    <string name="main_shell_screen_timeout">screen_off_timeout: %1$s \u0020（App 常亮功能管理）</string>
+    <string name="main_shell_resetting">复位中…</string>
+    <string name="main_shell_reset_needs_shizuku">Shizuku 未就绪——shell 复位需要 Shizuku</string>
+    <string name="main_shell_reset_step_letterbox">letterbox 宽高比</string>
+    <string name="main_shell_reset_step_overlay">overlay 叠加屏</string>
+    <string name="main_shell_reset_step_failed">✗ %1$s（%2$s）</string>
+    <string name="main_shell_reset_result">复位结果：\n%1$s\n残留虚拟屏: 释放 %2$d/%3$d（保留当前会话屏）\n提示：letterbox 调优会在下次连接时自动重新应用</string>
+
+    <!-- 残留虚拟屏 -->
+    <string name="main_residual_title">检测到残留虚拟屏</string>
+    <string name="main_residual_item">· %1$s（displayId=%2$d）</string>
+    <plurals name="main_residual_message">
+        <item quantity="other">发现 %1$d 个上次会话遗留的 CarPlay 虚拟屏：\n%2$s\n\n残留屏会持续占用显示资源，并可能影响下次连接。是否立即清理？</item>
+    </plurals>
+    <string name="main_residual_released">已释放 %1$d/%2$d 个残留屏</string>
+
+    <!-- 悬浮窗权限 -->
+    <string name="main_overlay_title">需要「显示在其他应用上层」权限</string>
+    <string name="main_overlay_message">%1$s\n\n用途：无操作时真息屏（屏幕断电但不锁屏，防止手机锁屏后车机触摸失效）。不会读取或遮挡其他应用内容，点击屏幕立即恢复。</string>
+</resources>

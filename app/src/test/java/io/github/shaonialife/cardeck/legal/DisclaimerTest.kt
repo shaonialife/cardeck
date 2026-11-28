@@ -1,10 +1,14 @@
 package io.github.shaonialife.cardeck.legal
 
+import io.github.shaonialife.cardeck.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.w3c.dom.Element
+import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
 
 class DisclaimerPolicyTest {
     @Test
@@ -49,50 +53,83 @@ class DisclaimerHintTest {
     fun hintsExplainWhyAcceptIsBlocked() {
         // 两者都没满足：提示同时给出倒计时与滑动要求
         assertEquals(
-            "请滑动阅读至底部，并等待 7 秒",
-            disclaimerBlockReason(
-                countdownDone = false,
-                contentScrollable = true,
-                scrolledToBottom = false,
-                remainingSeconds = 7,
-            ),
+            DisclaimerBlockReason.SCROLL_AND_WAIT,
+            disclaimerBlockReason(countdownDone = false, contentScrollable = true, scrolledToBottom = false),
         )
-        // 只有倒计时
+        // 只有倒计时（内容不需滚动，或已滑到底）
         assertEquals(
-            "请等待 3 秒后接受",
-            disclaimerBlockReason(
-                countdownDone = false,
-                contentScrollable = false,
-                scrolledToBottom = false,
-                remainingSeconds = 3,
-            ),
+            DisclaimerBlockReason.WAIT,
+            disclaimerBlockReason(countdownDone = false, contentScrollable = false, scrolledToBottom = false),
+        )
+        assertEquals(
+            DisclaimerBlockReason.WAIT,
+            disclaimerBlockReason(countdownDone = false, contentScrollable = true, scrolledToBottom = true),
         )
         // 只有滚动
         assertEquals(
-            "请滑动阅读至底部",
-            disclaimerBlockReason(
-                countdownDone = true,
-                contentScrollable = true,
-                scrolledToBottom = false,
-                remainingSeconds = 0,
-            ),
+            DisclaimerBlockReason.SCROLL,
+            disclaimerBlockReason(countdownDone = true, contentScrollable = true, scrolledToBottom = false),
         )
         // 已可接受：无提示
-        assertNull(
-            disclaimerBlockReason(
-                countdownDone = true,
-                contentScrollable = true,
-                scrolledToBottom = true,
-                remainingSeconds = 0,
-            ),
-        )
+        assertNull(disclaimerBlockReason(countdownDone = true, contentScrollable = true, scrolledToBottom = true))
+        assertNull(disclaimerBlockReason(countdownDone = true, contentScrollable = false, scrolledToBottom = false))
+    }
+
+    @Test
+    fun hintTextsKeepWordingAndPlaceholders() {
+        val zh = DisclaimerRes.load("values")
+        assertEquals("请滑动阅读至底部，并等待 %1\$d 秒", zh.getValue("legal_disclaimer_block_scroll_and_wait"))
+        assertEquals("请等待 %1\$d 秒后接受", zh.getValue("legal_disclaimer_block_wait"))
+        assertEquals("请滑动阅读至底部", zh.getValue("legal_disclaimer_block_scroll"))
+        assertEquals("接受（%1\$ds）", zh.getValue("legal_disclaimer_accept_countdown"))
     }
 }
 
+/** 纯 JVM 读取 strings_legal.xml（单测里 Context.getString 不可用）。plurals 取 other。 */
+internal object DisclaimerRes {
+    fun load(dir: String): Map<String, String> {
+        val file = File("src/main/res/$dir/strings_legal.xml")
+        val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
+        val out = LinkedHashMap<String, String>()
+        val nodes = doc.documentElement.childNodes
+        for (i in 0 until nodes.length) {
+            val el = nodes.item(i) as? Element ?: continue
+            val text =
+                when (el.tagName) {
+                    "string" -> el.textContent
+                    "plurals" -> {
+                        val items = el.getElementsByTagName("item")
+                        (0 until items.length)
+                            .map { items.item(it) as Element }
+                            .first { it.getAttribute("quantity") == "other" }
+                            .textContent
+                    }
+                    else -> continue
+                }
+            // 与 aapt 一致的最小反转义（本文件只用到 \n、\'）
+            out[el.getAttribute("name")] = text.replace("\\n", "\n").replace("\\'", "'")
+        }
+        return out
+    }
+
+    /** 由 R.string 反查资源名（单测 R 为普通常量，可反射）。 */
+    fun nameOf(id: Int): String =
+        R.string::class.java.fields
+            .first { it.getInt(null) == id }
+            .name
+}
+
 class DisclaimerContentTest {
+    private val zh = DisclaimerRes.load("values")
+
+    private fun text(): String =
+        DisclaimerContent.sections.joinToString("\n") {
+            zh.getValue(DisclaimerRes.nameOf(it.title)) + "\n" + zh.getValue(DisclaimerRes.nameOf(it.body))
+        }
+
     @Test
     fun contentCoversMandatoryTopics() {
-        val text = DisclaimerContent.sections.joinToString("\n") { it.title + "\n" + it.body }
+        val text = text()
         // 分享出去必须讲清的三类内容：测试范围、驾驶风险、系统权限
         assertTrue(text.contains("已经测试过的组合只有"))
         assertTrue(text.contains("驾驶安全"))
@@ -105,9 +142,39 @@ class DisclaimerContentTest {
     @Test
     fun contentHasNoMarkdownMarkers() {
         // 正文直接进 TextView：`**`/`#` 会原样显示，属排版事故
-        val text = DisclaimerContent.sections.joinToString("") { it.body }
-        assertFalse(text.contains("**"))
-        assertFalse(text.contains("##"))
-        assertFalse(text.contains("`"))
+        for (dir in listOf("values", "values-en")) {
+            val res = DisclaimerRes.load(dir)
+            val text = DisclaimerContent.sections.joinToString("") { res.getValue(DisclaimerRes.nameOf(it.body)) }
+            assertFalse(dir, text.contains("**"))
+            assertFalse(dir, text.contains("##"))
+            assertFalse(dir, text.contains("`"))
+        }
+    }
+
+    @Test
+    fun sectionsAreInOrderAndMatchResources() {
+        // 分节数与顺序固定：sections[i] 必须正好引用 section_{i+1}，且各语言资源节数相同（不多不少）
+        assertEquals(6, DisclaimerContent.sections.size)
+        DisclaimerContent.sections.forEachIndexed { i, section ->
+            assertEquals("legal_disclaimer_section_${i + 1}_title", DisclaimerRes.nameOf(section.title))
+            assertEquals("legal_disclaimer_section_${i + 1}_body", DisclaimerRes.nameOf(section.body))
+        }
+        val sectionKey = Regex("legal_disclaimer_section_\\d+_(title|body)")
+        for (dir in listOf("values", "values-en")) {
+            val keys = DisclaimerRes.load(dir).keys.filter { sectionKey.matches(it) }
+            assertEquals(dir, DisclaimerContent.sections.size * 2, keys.size)
+            DisclaimerContent.sections.forEach { s ->
+                assertTrue(dir, DisclaimerRes.load(dir).getValue(DisclaimerRes.nameOf(s.body)).isNotBlank())
+            }
+        }
+    }
+
+    @Test
+    fun englishKeepsKeyFactsOfChinese() {
+        // 译文必须同义：关键事实（测试机型、商标、MIT、DISCLAIMER.md）不得在翻译中丢失
+        val en = DisclaimerRes.load("values-en")
+        val text = DisclaimerContent.sections.joinToString("\n") { en.getValue(DisclaimerRes.nameOf(it.body)) }
+        listOf("Magic7 Pro", "MIB3", "Redmi K40", "Android 14", "MFi", "Apple Inc.", "MIT", "DISCLAIMER.md", "Shizuku")
+            .forEach { assertTrue(it, text.contains(it)) }
     }
 }

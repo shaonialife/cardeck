@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 布局 XML（res/layout）中的界面文案。translatable="false" 的条目为产品名、技术标识或数字占位，运行时多由代码覆盖。 -->
+    <string name="layout_dock_bar_home_cd">回到桌面</string>
+    <string name="layout_dock_sidebar_home_cd">回到桌面</string>
+    <string name="layout_main_brand" translatable="false">CarDeck</string>
+    <string name="layout_main_device_checking">设备检测中</string>
+    <string name="layout_main_hu_service_online">车机服务在线</string>
+    <string name="layout_main_head_unit_cd">车机</string>
+    <string name="layout_main_brand_caps" translatable="false">CARDECK</string>
+    <string name="layout_main_not_connected">未连接</string>
+    <string name="layout_main_clean_leftover_displays">清理残留屏</string>
+    <string name="layout_main_hero_hint">与车机蓝牙完成配对后，点击下方按钮发起无线连接</string>
+    <string name="layout_main_hero_stats" formatted="false">分辨率 100% · 30/30 fps</string>
+    <string name="layout_main_action_cd">操作</string>
+    <string name="layout_main_start_connection">启动连接</string>
+    <string name="layout_main_hu_audio_on">车机侧声音 · 开启</string>
+    <string name="layout_main_prep_title">连接准备</string>
+    <string name="layout_main_prep_progress" translatable="false">0/3</string>
+    <string name="layout_main_shizuku" translatable="false">Shizuku</string>
+    <string name="layout_main_checking">检查中…</string>
+    <string name="layout_main_ready">就绪</string>
+    <string name="layout_main_bluetooth_cd">蓝牙</string>
+    <string name="layout_main_bt_pairing">蓝牙配对</string>
+    <string name="layout_main_select_device">选择设备</string>
+    <string name="layout_main_bt_pairing_desc">与车机蓝牙配对后 · 连接自动回连</string>
+    <string name="layout_main_hotspot_cd">热点</string>
+    <string name="layout_main_hu_hotspot">车机热点</string>
+    <string name="layout_main_go_connect">去连接</string>
+    <string name="layout_main_audio_cd">声音</string>
+    <string name="layout_main_hu_audio">车机侧声音</string>
+    <string name="layout_main_hu_audio_desc">需要「投屏」权限，可选 · 关闭时车机无声音</string>
+    <string name="layout_main_hu_display_section">车机显示</string>
+    <string name="layout_main_fake_screen_off_cd">假息屏</string>
+    <string name="layout_main_screen_off_now">立即息屏</string>
+    <string name="layout_main_screen_off_desc">点击手机屏幕任意处恢复</string>
+    <string name="layout_main_enter_cd">进入</string>
+    <string name="layout_main_landscape_cd">横屏</string>
+    <string name="layout_main_hu_settings">车机设置</string>
+    <string name="layout_main_hu_settings_desc">桌面应用 · 应用横屏 · dock 栏 · 仪表盘</string>
+    <string name="layout_main_terminal_cd">终端</string>
+    <string name="layout_main_shell_state_title">Shell 全局状态</string>
+    <string name="layout_main_shell_state_desc">letterbox / 虚拟屏 / wm 覆盖 —— 调试排查用</string>
+    <string name="layout_main_expand_cd">展开</string>
+    <string name="layout_main_shell_state_placeholder">(点「刷新」读取)</string>
+    <string name="layout_main_refresh">刷新</string>
+    <string name="layout_main_reset_cd">复位</string>
+    <string name="layout_main_reset_defaults">复位默认</string>
+    <string name="layout_main_log_cd">日志</string>
+    <string name="layout_main_runtime_log">运行日志</string>
+    <string name="layout_main_runtime_log_desc">最近日志 · 可复制反馈问题</string>
+    <string name="layout_main_watch_log">监听日志</string>
+    <string name="layout_main_clear_log_cd">清除日志</string>
+    <string name="layout_main_copy_log_cd">复制日志</string>
+    <string name="layout_main_export_log_cd">导出日志文件</string>
+    <string name="layout_main_scroll_bottom_cd">跳到底部</string>
+    <string name="layout_main_disclaimer">免责声明</string>
+    <string name="layout_main_disclaimer_desc">测试范围 · 驾驶风险 · 系统权限</string>
+    <string name="layout_main_remote_debug">远程调试</string>
+    <string name="layout_main_remote_debug_desc">服务器地址 · 配对码 · 日志上报</string>
+    <string name="layout_main_footer">连接由前台服务保活 · 退出本界面不影响会话</string>
+    <string name="layout_settings_home">桌面</string>
+    <string name="layout_settings_title">车机设置</string>
+    <string name="layout_settings_manage_apps">管理桌面应用</string>
+    <string name="layout_settings_dock">dock 栏设置</string>
+    <string name="layout_settings_dashboard">仪表盘</string>
+    <string name="layout_settings_display">显示</string>
+    <string name="layout_settings_misc">杂项设置</string>
+    <string name="layout_settings_narrow_back_cd">返回</string>
+    <string name="layout_disclaimer_title">免责声明</string>
+    <string name="layout_disclaimer_intro">首次使用前请完整阅读。接受后可在主界面底部随时重看。</string>
+    <string name="layout_disclaimer_decline">放弃使用</string>
+    <string name="layout_picker_title">选择目标车机</string>
+    <string name="layout_picker_desc">已配对设备可直接选用；点击未配对的设备会发起系统蓝牙配对</string>
+    <string name="layout_picker_paired">已配对</string>
+    <string name="layout_picker_no_paired">暂无已配对设备——请在下方扫描并点击配对</string>
+    <string name="layout_picker_nearby">附近的设备</string>
+    <string name="layout_picker_rescan">重新扫描</string>
+    <string name="layout_picker_scanning">正在扫描附近的蓝牙设备…</string>
+    <string name="layout_picker_cancel">取消</string>
+    <string name="layout_desktop_landscape_hint">「横屏」开启后竖屏应用在车机横屏全屏显示，下次连接自动生效；切换时会立即重启该应用（未保存的界面状态会丢失）。</string>
+    <string name="layout_desktop_col_landscape">横屏</string>
+    <string name="layout_desktop_col_home">桌面</string>
+    <string name="layout_desktop_loading">正在读取应用列表…</string>
+    <string name="layout_display_real_screen_off">连接时真息屏</string>
+    <string name="layout_display_on">开</string>
+    <string name="layout_display_off">关</string>
+    <string name="layout_display_real_screen_off_desc">连接成功后物理断电手机面板（系统保持唤醒、虚拟屏照常渲染）；关闭则只用暗幕。按电源键两次可恢复屏幕。</string>
+    <string name="layout_display_keep_on_dim">常亮 + 暗幕</string>
+    <string name="layout_display_keep_on_dim_desc">屏幕超时改为永不 + 45 秒无操作盖暗幕（触摸任意处恢复）。锁屏推流已可正常使用，本功能默认关闭，仅在特殊需要时开启。</string>
+    <string name="layout_display_stream_resolution">流分辨率</string>
+    <string name="layout_display_stream_resolution_desc">视频流按车机分辨率的百分比生成虚拟屏与编码画面（逻辑布局不变）；保存后下次连接起效</string>
+    <string name="layout_display_target_fps">目标帧率</string>
+    <string name="layout_display_fps_30" translatable="false">30 fps</string>
+    <string name="layout_display_fps_60" translatable="false">60 fps</string>
+    <string name="layout_display_target_fps_desc">连接中切换实时生效；英雄卡实时显示「实际/目标」帧率</string>
+    <string name="layout_display_density_base">虚拟屏密度基准</string>
+    <string name="layout_display_density_base_desc">档位=dp→px 换算分母：越大屏 px 越小、应用窗口越窄（内容相对更挤）；下次连接生效</string>
+    <string name="layout_display_wallpaper">车机壁纸</string>
+    <string name="layout_display_wallpaper_change">更换</string>
+    <string name="layout_display_wallpaper_reset">恢复默认</string>
+    <string name="layout_display_wallpaper_desc">全屏 aspectFill；车机桌面、dock 与仪表盘卡片的壁纸切片同步更新，会话中约 1 秒内生效</string>
+    <string name="layout_dock_intro">调整 dock 栏壁纸的暗幕透明度与高斯模糊程度，拖动即时生效。</string>
+    <string name="layout_dock_dim_opacity">暗幕透明度</string>
+    <string name="layout_dock_blur">背景模糊程度</string>
+    <string name="layout_dock_width">栏宽度</string>
+    <string name="layout_dock_width_desc" formatted="false">整条 Dock（图标/时钟/文字）等比缩放，50%–100%；保存后下次连接起效</string>
+    <string name="layout_map_app_desc">仪表盘地图屏使用的地图应用，选中即生效。</string>
+    <string name="layout_map_right_card_desc">右侧卡片：仪表盘另一侧的卡片内容。固定应用以手机侧密度独立成屏，点桌面图标可全屏；切换实时生效。</string>
+    <string name="layout_map_ratio_mode_desc">左右卡片比例：自由 = 车机侧拖动分屏把手调整（现状）；固定 = 比例锁定，由下方拖动条控制，松手才生效（车机侧把手隐藏）。</string>
+    <string name="layout_map_ratio_free">自由</string>
+    <string name="layout_map_ratio_fixed">固定</string>
+    <string name="layout_map_ratio_desc" formatted="false">比例=左侧（地图）卡片占主轴的百分比，范围 20%~80%；拖动中只更新数字，松手才生效（车机立即 resize）。</string>
+    <string name="layout_map_tap_fullscreen_desc">点击地图卡片：是 = 轻点地图卡片进入全屏地图（现状）；否 = 轻点不切全屏，仅操作卡片内地图。</string>
+    <string name="layout_map_yes">是</string>
+    <string name="layout_map_no">否</string>
+    <string name="layout_misc_auto_connect">上车自动连接</string>
+    <string name="layout_misc_on">开</string>
+    <string name="layout_misc_off">关</string>
+    <string name="layout_misc_auto_connect_desc">车机蓝牙连上时自动拉起会话（需 Shizuku 已启动）。需要「显示在其他应用上层」权限才能在后台启动；该权限缺失时会自动补授。</string>
+    <string name="layout_misc_hid_raw_log">HID 原始日志</string>
+    <string name="layout_misc_hid_raw_log_desc">键位校准用：打开后每帧 HID 报文写一行 HID-RAW（uuid + hex 字节），对照按下方向盘/旋钮时打印的字节调整键位映射。平时请关闭，避免日志刷屏。</string>
+    <string name="layout_misc_touch_log">完整触摸日志</string>
+    <string name="layout_misc_touch_log_desc">调试车机触摸用：打开后逐条打印触点坐标与注入结果；默认关（只出每 5 秒一条的汇总计数，无坐标），避免连续触摸时日志刷屏。</string>
+    <string name="layout_misc_input_tuning_desc">交互滞后但帧率正常（事件派发堆积）时调高试验；拖动即时生效</string>
+    <string name="layout_misc_audio_route_heal">音频路由自愈</string>
+    <string name="layout_misc_audio_route_heal_desc">连接期间检测到媒体输出被蓝牙设备抢走（耳机回连等，车机侧会变无声）时，自动断开该设备恢复声音。</string>
+    <string name="layout_misc_keep_vd">断开保留虚拟屏</string>
+    <string name="layout_misc_retry_windows">重试窗口</string>
+    <string name="layout_misc_keep_vd_desc">任何断开（手动/意外）后保留虚拟屏，屏上应用原样存活、页面状态分毫不动；重连成功即恢复原样。每 60s 一个重试窗口，连续 N 窗未恢复则销毁（屏上应用自动挪回手机继续运行）。重装 CarDeck 后重进也能按快照复用。</string>
+    <string name="layout_misc_keep_landscape">断开后保留应用横屏</string>
+    <string name="layout_misc_keep_landscape_desc">断开会话时，屏上应用（如导航）会自动挪回手机继续运行——不退出、页面状态保留，名单内应用不撤销横屏覆盖、不重启；已退出的应用照常复原。在「管理桌面应用」里手动关闭某应用横屏仍会立即生效（应用会重启）。</string>
+    <string name="layout_misc_audio_capture_pref">音频采集首选链路</string>
+    <string name="layout_misc_audio_capture_playback">播放捕获</string>
+    <string name="layout_misc_audio_capture_submix" translatable="false">REMOTE_SUBMIX</string>
+    <string name="layout_misc_audio_capture_desc">播放捕获（默认）：走 MediaProjection 投屏授权。REMOTE_SUBMIX：shell 管道直采（需 Shizuku 在场），会接管手机媒体路由、手机本地静音。首选不可用时自动落到另一条；下次连接生效。</string>
+    <string name="layout_target_device_bt_cd">蓝牙设备</string>
+    <string name="layout_target_device_select">选择</string>
+    <string name="layout_dashboard_media">媒体</string>
+    <string name="layout_dashboard_not_playing">未在播放</string>
+    <string name="layout_dashboard_media_disconnected">媒体信息未连接</string>
+    <string name="layout_dashboard_progress" translatable="false">0:00 / 0:00</string>
+</resources>

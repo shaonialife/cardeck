@@ -32,8 +32,10 @@
   UI 提示「需重选」。`btnPickTarget` 在「蓝牙配对」标题右侧（仅已配对>0 时显示；
   最初放行尾与右侧徽标拥挤，2026-10-16 移入标题行）。
 - **免责声明（对外分享的启动门）**：`legal/DisclaimerPrefs.CURRENT_VERSION` 用**版本号**
-  而非布尔记录接受状态——**改 `DisclaimerContent` 文案必须同步 +1**，否则老用户不会重新
-  确认；布尔值只能靠卸载重装才会再弹。强制形态三条约束同时成立才放行「接受」：
+  而非布尔记录接受状态——**改声明文案（`res/values/strings_legal.xml` 的 `legal_section_*`，
+  `DisclaimerContent` 只引用资源 id）必须同步 +1**，否则老用户不会重新确认；布尔值只能靠卸载重装才会再弹。
+  各语言翻译（`values-xx/strings_legal.xml`）须与中文**逐条同义**，纯翻译/新增语言不升版本，
+  语义改动须先改中文并 +1。强制形态三条约束同时成立才放行「接受」：
   10 秒倒计时、内容需滚动时已滑到底、（由 UI 保证）未点「放弃使用」；三者是**并列**关系，
   滑到底不能跳过倒计时。「放弃使用」立即可点（拒绝不该被阻拦）并 `finishAndRemoveTask()`。
   判定「内容是否可滚动」必须等布局完成（`scroll.height > 0`）：布局未完成时
@@ -73,3 +75,11 @@
   实机点设置才暴露。教训：**设置面板的 XML 段与 Fragment 接线是两份必须成对维护
   的状态**，脚本删段后必须核对「XML 里每个交互 id 在 Kotlin 里都有 findViewById」
   （grep id 即可）；净差异审查用「与加段前的提交 diff」比「肉眼看」可靠。
+- **界面多语言（i18n，2026-11-28 起）**：默认 `res/values/` 为简体中文，翻译在
+  `values-en/` 等目录；按区域分文件 `strings_<区域>.xml`，键带区域前缀（`main_`、`session_`、
+  `settings_`、`launcher_`、`legal_`、`shizuku_`、`core_`、`layout_`）。Android 13+ 可在系统
+  「应用语言」里单独切换（`res/xml/locales_config.xml`，新增语言须登记）。**日志文案一律保持
+  中文**（`appendLog`/`log`/`DebugFileLog`/`Log.*`、导出文件头）：诊断与外部脚本按中文关键词
+  grep。既显示又记日志的文案拆开：日志用中文字面量，界面用资源。纯逻辑返回 `@StringRes`/枚举，
+  到 UI 边界再解析（JVM 单测里 `getString` 返回默认值）。`i18n.StringResourcesTest` 校验各语言
+  键集、占位符、复数与 `locales_config` 一致。

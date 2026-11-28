@@ -540,7 +540,7 @@ object SessionController {
         // 不在热点网段时连热点 IP），finally 遥遥无期——用户显式取消即强制解锁，
         // 否则英雄卡永久「正在连接」（旧流程产出已被 retireSession 清理，无冲突）
         sessionStarting.set(false)
-        phaseHint = "已取消连接"
+        phaseHint = uiText(R.string.session_hint_connect_cancelled)
     }
 
     /**
@@ -587,6 +587,23 @@ object SessionController {
     @Volatile
     var uiHintSink: ((String) -> Unit)? = null
 
+    /** 界面文案（随应用语言解析；未 init 时为 null）。日志文案不走这里，保持中文。 */
+    private fun uiText(
+        @androidx.annotation.StringRes id: Int,
+        vararg args: Any,
+    ): String? {
+        val ctx = appContext ?: return null
+        return if (args.isEmpty()) ctx.getString(id) else ctx.getString(id, *args)
+    }
+
+    /** 经 [uiHintSink] 弹出界面提示（资源文案）。 */
+    private fun uiHint(
+        @androidx.annotation.StringRes id: Int,
+        vararg args: Any,
+    ) {
+        uiText(id, *args)?.let { uiHintSink?.invoke(it) }
+    }
+
     /** 弹窗规格（加入热点确认等两按钮询问）。 */
     data class DialogSpec(
         val title: String,
@@ -612,8 +629,8 @@ object SessionController {
                     // 而不是让英雄卡在「已连接」与失败之间静默摇摆
                     connector.onNetworkLost = { ssid ->
                         boundCarSsid = null
-                        phaseHint = "车机热点已断开（$ssid）"
-                        uiHintSink?.invoke("车机热点 \"$ssid\" 已断开——请重新启动连接")
+                        phaseHint = uiText(R.string.session_hint_hotspot_lost, ssid)
+                        uiHint(R.string.session_toast_hotspot_lost, ssid)
                         appendLog(">>> 车机热点 \"$ssid\" 已断开——本次会话需重新连接")
                     }
                 }
@@ -706,7 +723,7 @@ object SessionController {
         // 自动连接且应用在后台 → 弹「正在连接 CarPlay」通知条（实时阶段状态，
         // 成功/失败自动收起；前台时跳过——首页英雄卡已展示状态）
         ConnectingBanner.maybeShow(context)
-        phaseHint = "蓝牙就绪，等待车机回连…"
+        phaseHint = uiText(R.string.session_hint_bt_ready_waiting)
         when (
             ShizukuGate
                 .state(context)
@@ -1169,7 +1186,7 @@ object SessionController {
         ssidSink?.invoke(wifi.ssid)
         lastWifiPsk = wifi.passphrase
         lastCarWifiSsid = wifi.ssid
-        phaseHint = "拿到车机热点凭据，绑定 WiFi…"
+        phaseHint = uiText(R.string.session_hint_got_credentials)
         appendLog(">>> 拿到车机热点凭据（0x5703）——立即绑定 WiFi + 广播 _carplay-ctrl")
         // ctrl 广播已在 startConnection 时发布（catplay：连接前保持发布能力在线）。
         // 这里登记 SSID 并让注册对齐一次（手机若已手动连在车机热点上、Shizuku 不可用
@@ -1232,7 +1249,7 @@ object SessionController {
                     // （同款短路判断），直接中止并提示重连
                     if (connectCancelled) return@run
                     if (shellWifiStatus().second == wifi.ssid) {
-                        phaseHint = "已连上车机热点但未能绑定网络——请重新连接"
+                        phaseHint = uiText(R.string.session_hint_bind_failed_reconnect)
                         appendLog(
                             "WIFI: 已连在 \"${wifi.ssid}\" 但 requestNetwork 未回调——本轮中止" +
                                 "（不退回会弹窗的 specifier 路径）",
@@ -1324,7 +1341,7 @@ object SessionController {
         if (current == wifi.ssid) {
             appendLog("WIFI: 手机已连在车机热点 \"${wifi.ssid}\"——直接建立网络通道并绑定")
         } else {
-            phaseHint = "正在静默连接车机热点 ${wifi.ssid}…"
+            phaseHint = uiText(R.string.session_hint_silent_joining, wifi.ssid)
             appendLog(
                 ">>> 静默加入车机热点 \"${wifi.ssid}\"（cmd wifi connect-network，0 弹窗；" +
                     "当前 ${current ?: "未连接"}）",
@@ -1414,7 +1431,7 @@ object SessionController {
             val now = android.os.SystemClock.uptimeMillis()
             if (now - lastLogAt >= 3_000L) {
                 lastLogAt = now
-                phaseHint = "正在切换到车机热点 $ssid…"
+                phaseHint = uiText(R.string.session_hint_switching, ssid)
                 appendLog("WIFI: 等待切换到 \"$ssid\"（当前 ${current ?: "未连接"}）…")
             }
             Thread.sleep(500)
@@ -1438,7 +1455,7 @@ object SessionController {
         // 「已保存 SSID → specifier 挂起」也只是部分 ROM 的形态（本机存过 netId=69
         // 依然 0.8s 入网）——毒化由深度兜底 + 会话末清理解；用户选择只在
         // [promptSpecifierFailed]（连接已失败、无关键路径）里收集。
-        phaseHint = "正在加入车机热点 ${wifi.ssid}…（不影响移动数据）"
+        phaseHint = uiText(R.string.session_hint_joining_app_network, wifi.ssid)
         appendLog(
             ">>> 以应用专属网络加入 \"${wifi.ssid}\"（不保存为系统 WiFi，其它应用继续走 4G/5G）",
         )
@@ -1474,7 +1491,7 @@ object SessionController {
                         isCancelled = { connectCancelled },
                         quickFallback = { specifierQuickFallback(wifi) },
                         onPendingHint = {
-                            phaseHint = "请在系统弹窗中确认连接车机热点"
+                            phaseHint = uiText(R.string.session_hint_confirm_system_dialog)
                             appendLog(">>> 请在系统弹窗中点「连接」以加入 \"${wifi.ssid}\"（弹框等待中）")
                         },
                         deepFallback = { joinViaConnectNetwork(wifi) },
@@ -1483,7 +1500,7 @@ object SessionController {
             }
         if (result is WifiCarPlayConnector.JoinResult.Joined) {
             boundCarSsid = wifi.ssid
-            phaseHint = "已加入车机热点"
+            phaseHint = uiText(R.string.session_hint_joined)
             // 关键时机：bindProcessToNetwork 完成后再注册，车机才能看到 ctrl 广播
             ctrlAdvertiser?.ensureForNetwork(wifi.ssid, force = true, network = connector.currentNetwork)
             appendLog(">>> WiFi 已加入车机热点（应用专属网络），ctrl 广播已重新注册，等待车机 ctrl 邀请")
@@ -1498,7 +1515,7 @@ object SessionController {
                 // bindCurrentWifi 异步回调：短等绑定完成（回调很快，系统已在网）
                 if (bindExistingCarWifi(connector, wifi.ssid) != null) {
                     boundCarSsid = wifi.ssid
-                    phaseHint = "已加入车机热点"
+                    phaseHint = uiText(R.string.session_hint_joined)
                     ctrlAdvertiser?.ensureForNetwork(wifi.ssid, force = true, network = connector.currentNetwork)
                     appendLog(">>> WiFi 已绑定现有 \"$currentSsid\" 连接，ctrl 广播已重新注册")
                     return WifiCarPlayConnector.JoinResult.Joined(connector.currentNetwork!!)
@@ -1669,14 +1686,10 @@ object SessionController {
         val forget =
             askWifiJoinChoice(
                 DialogSpec(
-                    title = "已保存该车机热点",
-                    message =
-                        "系统里保存过 \"$ssid\"。保留会让手机在进入范围时自动连接它，" +
-                            "若该热点没有互联网，可能导致手机无法使用移动数据。\n\n" +
-                            "「清除」只是不再自动连接，不影响本次使用；" +
-                            "如果车机热点本身提供网络，选「保留」。",
-                    positive = "清除保存",
-                    negative = "保留",
+                    title = uiText(R.string.session_dialog_saved_title).orEmpty(),
+                    message = uiText(R.string.session_dialog_saved_message, ssid).orEmpty(),
+                    positive = uiText(R.string.session_dialog_saved_forget).orEmpty(),
+                    negative = uiText(R.string.session_dialog_saved_keep).orEmpty(),
                 ),
             )
         if (connectCancelled) return
@@ -1723,27 +1736,27 @@ object SessionController {
         val open =
             askWifiJoinChoice(
                 DialogSpec(
-                    title = "WiFi 未开启",
-                    message = "连接车机热点需要打开手机 WLAN。是否打开 WLAN 设置？",
-                    positive = "打开 WLAN 设置",
-                    negative = "取消",
+                    title = uiText(R.string.session_dialog_wifi_off_title).orEmpty(),
+                    message = uiText(R.string.session_dialog_wifi_off_message).orEmpty(),
+                    positive = uiText(R.string.session_action_open_wifi_settings).orEmpty(),
+                    negative = uiText(R.string.session_action_cancel).orEmpty(),
                 ),
             )
         if (connectCancelled) return false
         when (open) {
             true -> {
                 openWlanSettings()
-                uiHintSink?.invoke("请在 WLAN 设置中打开 WiFi 开关")
+                uiHint(R.string.session_toast_turn_on_wifi)
             }
 
             false -> {
-                phaseHint = "已取消——连接车机热点需要开启 WLAN"
+                phaseHint = uiText(R.string.session_hint_cancelled_wifi_required)
                 appendLog("WIFI: 用户取消——自动加入中止（WiFi 未开启）")
                 return false
             }
 
             null -> {
-                phaseHint = "WiFi 未开启——连接车机热点需要开启 WLAN"
+                phaseHint = uiText(R.string.session_hint_wifi_off_required)
                 appendLog("WIFI: 弹窗无人应答——自动加入中止（WiFi 未开启）")
                 return false
             }
@@ -1751,18 +1764,18 @@ object SessionController {
         var waited = 0
         while (shellWifiDisabled() && waited < WLAN_WAIT_TIMEOUT_MS && !connectCancelled) {
             if (waited == 0) {
-                phaseHint = "等待打开 WLAN（最长 120 秒，取消连接可中止）"
+                phaseHint = uiText(R.string.session_hint_waiting_wifi_on)
                 appendLog("WIFI: 等待用户打开 WLAN（最长 120 秒，取消连接可中止）")
             }
             Thread.sleep(2_000)
             waited += 2_000
         }
         if (connectCancelled) {
-            phaseHint = "已取消连接"
+            phaseHint = uiText(R.string.session_hint_connect_cancelled)
             return false
         }
         if (shellWifiDisabled()) {
-            phaseHint = "WiFi 未开启——无法连接车机热点"
+            phaseHint = uiText(R.string.session_hint_wifi_off_cannot_connect)
             appendLog("WIFI: 等待超时 WiFi 仍未开启——自动加入中止，请打开 WLAN 后重新连接")
             return false
         }
@@ -1783,13 +1796,10 @@ object SessionController {
         val choice =
             askWifiJoinChoice(
                 DialogSpec(
-                    title = "未能加入车机热点",
-                    message =
-                        "自动加入 \"${wifi.ssid}\" 没有成功（热点可能不在范围内，或系统拒绝了连接）。\n\n" +
-                            "「重试」会再自动加入一次（先走免弹窗的静默路径，仍不行才会弹系统确认框）；" +
-                            "也可以到 WLAN 设置手动连接（密码已复制到剪贴板）。",
-                    positive = "重试",
-                    negative = "打开 WLAN 设置",
+                    title = uiText(R.string.session_dialog_join_failed_title).orEmpty(),
+                    message = uiText(R.string.session_dialog_join_failed_message, wifi.ssid).orEmpty(),
+                    positive = uiText(R.string.session_action_retry).orEmpty(),
+                    negative = uiText(R.string.session_action_open_wifi_settings).orEmpty(),
                 ),
             )
         if (connectCancelled) return
@@ -1799,7 +1809,7 @@ object SessionController {
                     is WifiCarPlayConnector.JoinResult.Joined -> Unit
                     WifiCarPlayConnector.JoinResult.Unsupported -> legacyJoinCarWifi(wifi, shellReady)
                     WifiCarPlayConnector.JoinResult.Unavailable -> {
-                        phaseHint = "未能加入车机热点——请到 WLAN 设置手动连接"
+                        phaseHint = uiText(R.string.session_hint_join_failed_manual)
                         appendLog("WIFI: 重试仍未加入 \"${wifi.ssid}\"——请到系统 WLAN 手动连接")
                     }
                 }
@@ -1808,7 +1818,7 @@ object SessionController {
             false -> manualJoinCarWifi(wifi)
 
             null -> {
-                phaseHint = "未能加入车机热点——请重新连接"
+                phaseHint = uiText(R.string.session_hint_join_failed_reconnect)
                 appendLog("WIFI: 弹窗无人应答——自动加入中止")
             }
         }
@@ -1818,7 +1828,7 @@ object SessionController {
     private fun manualJoinCarWifi(wifi: Iap2SenderSession.WifiConfiguration) {
         copyHotspotPsk(wifi.passphrase)
         openWlanSettings()
-        phaseHint = "请在 WLAN 设置中连接 ${wifi.ssid}…"
+        phaseHint = uiText(R.string.session_hint_connect_in_settings, wifi.ssid)
         appendLog(
             "WIFI: 用户选择手动连接——等待 WLAN 连上 \"${wifi.ssid}\"（最长 120 秒）；" +
                 "注意：手动连接会把该热点保存为系统网络，若它没有互联网可能影响移动数据",
@@ -1832,7 +1842,7 @@ object SessionController {
                 return
             }
         }
-        phaseHint = "尚未连接 ${wifi.ssid}——自动加入已中止"
+        phaseHint = uiText(R.string.session_hint_not_connected_aborted, wifi.ssid)
         appendLog("WIFI: 手动连接等待超时——自动加入中止")
     }
 
@@ -1846,7 +1856,7 @@ object SessionController {
         shellReady: Boolean,
     ) {
         if (!shellReady) {
-            phaseHint = "手机不在车机热点——请到 WLAN 设置加入 ${wifi.ssid}"
+            phaseHint = uiText(R.string.session_hint_not_on_hotspot, wifi.ssid)
             appendLog(
                 ">>> 手机不在车机热点 \"${wifi.ssid}\" 且 Shizuku 未就绪（无法自动加入）——" +
                     "请到 系统设置>WLAN 手动加入（密码可点「去连接」复制）",
@@ -1863,12 +1873,10 @@ object SessionController {
         val choice =
             askWifiJoinChoice(
                 DialogSpec(
-                    title = "连接车机热点",
-                    message =
-                        "将自动加入 \"${wifi.ssid}\" 热点。该热点无互联网，系统可能自动切回原 WiFi。" +
-                            "\n\n出现断连时，请到 WLAN 设置中主动连接 \"${wifi.ssid}\"（手动连接不会被切回）。",
-                    positive = "继续自动加入",
-                    negative = "打开 WLAN 设置",
+                    title = uiText(R.string.session_dialog_join_title).orEmpty(),
+                    message = uiText(R.string.session_dialog_join_message, wifi.ssid).orEmpty(),
+                    positive = uiText(R.string.session_action_continue_auto_join).orEmpty(),
+                    negative = uiText(R.string.session_action_open_wifi_settings).orEmpty(),
                 ),
             )
         if (connectCancelled) return
@@ -1877,11 +1885,11 @@ object SessionController {
             return
         }
         if (choice == null) {
-            phaseHint = "未能加入车机热点——请重新连接"
+            phaseHint = uiText(R.string.session_hint_join_failed_reconnect)
             appendLog("WIFI: 弹窗无人应答——自动加入中止")
             return
         }
-        phaseHint = "正在自动加入车机热点 ${wifi.ssid}…"
+        phaseHint = uiText(R.string.session_hint_auto_joining, wifi.ssid)
         appendLog(
             ">>> 手机当前 WiFi: ${current ?: "未连接"}（非车机热点）——" +
                 "经 Shizuku 自动切换到 \"${wifi.ssid}\"",
@@ -1893,14 +1901,14 @@ object SessionController {
                 10_000L,
             )
         if (!result.ok) {
-            phaseHint = "自动加入热点失败——请到 WLAN 设置加入 ${wifi.ssid}"
+            phaseHint = uiText(R.string.session_hint_auto_join_failed, wifi.ssid)
             appendLog(
                 "WIFI: connect-network 失败（${result.output.take(80).ifEmpty { "exit=${result.exitCode}" }}）" +
                     "——请到 系统设置>WLAN 手动加入（密码可点「去连接」复制）",
             )
             return
         }
-        phaseHint = "正在加入车机热点 ${wifi.ssid}…若被切回原 WiFi，请在 WLAN 中手动连接"
+        phaseHint = uiText(R.string.session_hint_joining_may_switch_back, wifi.ssid)
         appendLog("WIFI: connect-network 已发起（自动保存网络，等待切换…）")
         // 系统切换是异步的（断开当前网/扫描/关联/DHCP，2-10 秒）：轮询 SSID 确认。
         repeat(20) {
@@ -1921,8 +1929,8 @@ object SessionController {
             }
             Thread.sleep(800)
         }
-        phaseHint = "未能在热点驻留——请到 WLAN 设置手动连接 ${wifi.ssid}"
-        uiHintSink?.invoke("未能在热点驻留——请到 WLAN 设置中主动连接 ${wifi.ssid}")
+        phaseHint = uiText(R.string.session_hint_cannot_stay_on_hotspot, wifi.ssid)
+        uiHint(R.string.session_toast_cannot_stay_on_hotspot, wifi.ssid)
         appendLog(
             ">>> WiFi 自动加入超时（可能被系统切回原 WiFi）——" +
                 "请到 系统设置>WLAN 手动连接 \"${wifi.ssid}\"（手动连接不会被自动切回）",
@@ -1967,12 +1975,12 @@ object SessionController {
             }
         }
         if (bound && !connectCancelled) {
-            phaseHint = "已加入车机热点"
+            phaseHint = uiText(R.string.session_hint_joined)
             // 关键时机：bindProcessToNetwork 完成后再注册，车机才能看到 ctrl 广播
             ctrlAdvertiser?.ensureForNetwork(ssid, force = true, network = wifiConnector?.currentNetwork)
             appendLog(">>> WiFi 已绑定车机热点，ctrl 广播已重新注册，等待车机 ctrl 邀请（随后才回 0x4301）")
         } else if (!connectCancelled) {
-            phaseHint = "未能绑定车机热点 $ssid 的网络通道"
+            phaseHint = uiText(R.string.session_hint_bind_network_failed, ssid)
             appendLog(
                 ">>> 等待 ${WIFI_BIND_WAIT_S}s 仍未拿到 \"$ssid\" 的 WiFi 网络句柄——" +
                     "请确认 WLAN 已连上该热点后重新连接",
@@ -2029,7 +2037,12 @@ object SessionController {
                     cm.setPrimaryClip(
                         android.content.ClipData.newPlainText("carplay-wifi", passphrase),
                     )
-                    uiHintSink?.invoke("热点密码已复制（${passphrase.length} 位）——粘贴到密码框即可")
+                    ctx.resources
+                        .getQuantityString(
+                            R.plurals.session_toast_password_copied,
+                            passphrase.length,
+                            passphrase.length,
+                        )?.let { uiHintSink?.invoke(it) }
                 }
             }
         }
@@ -2394,7 +2407,7 @@ object SessionController {
                 effective = effective.copy(ssid = bound)
             } else {
                 appendLog(">>> [$source] 端点无 wifi 域且未绑定车机网络——无法加入热点，本轮放弃（等 0x5703/重发 0x4301）")
-                phaseHint = "车机端点缺少热点信息（0x4301 组1），等待重发…"
+                phaseHint = uiText(R.string.session_hint_endpoint_no_wifi)
                 sessionStarting.set(false)
                 return
             }
@@ -2403,7 +2416,7 @@ object SessionController {
             ">>> [$source] 拿到接收端热点：SSID=${effective.ssid}；" +
                 "密码=${if (effective.passphrase.isEmpty()) "(空)" else "已获取"}",
         )
-        phaseHint = "蓝牙已连上车机，解析热点地址…"
+        phaseHint = uiText(R.string.session_hint_bt_connected_resolving)
         ssidSink?.invoke(effective.ssid)
         // 凭据缓存对两条路径都要写：0x5703 走 onWifiCredentials，0x4301 只到这里。
         // 漏写会让「车机热点 → 去连接」手动兜底误报「尚未拿到热点密码（需 0x5703）」
@@ -2441,7 +2454,7 @@ object SessionController {
         // mDNS 地址缺口由 runFlow 连接循环的 endpointRefresher 补齐。
         val continueWithNetwork: (Boolean) -> Unit = proceed@{ bound ->
             if (!bound) {
-                phaseHint = "手机不在车机热点——请到 WLAN 设置加入 ${effective.ssid}"
+                phaseHint = uiText(R.string.session_hint_not_on_hotspot, effective.ssid)
                 appendLog(">>> [$source] 手机当前不在该热点——请到 设置>WLAN 加入 \"${effective.ssid}\" 后断开重连")
                 sessionStarting.set(false)
                 return@proceed
@@ -2691,7 +2704,7 @@ object SessionController {
                     // @0x2276ce288）。配对路径/明文降级/加密升级/403 退避/放弃
                     // 全部决策在 Rust，本处只泵（连接窗口 120s——车机 AirPlay
                     // 窗口「用户点车机图标/收到 ctrl 邀请才开」的等待上界）。
-                    phaseHint = "AirPlay 连接中…"
+                    phaseHint = uiText(R.string.session_hint_airplay_connecting)
                     val client = newClient()
                     currentClient = client
                     // pre-HomeKit 老车机（CarPlay 210.81 时代，奥迪 4xxx 固件）在
@@ -2709,7 +2722,7 @@ object SessionController {
                     }
                     val pairedKeys = client.lastKeys
                     if (setup != null) {
-                        phaseHint = "建立 CarPlay 会话…"
+                        phaseHint = uiText(R.string.session_hint_carplay_setup)
                         if (pairedKeys != null) {
                             appendLog(
                                 "AIRPLAY: ✓ 配对完成（flow 决策机）writeKey=" +
@@ -3130,9 +3143,9 @@ object SessionController {
                         // flow 已按决策机在窗口内重试，走到这里是结构失败）。
                         // 主动关闭控制通道：否则接收端要等约 45s 视频超时才
                         // 拆 BT 链路，用户只看到「连上之后自动断开」。
-                        phaseHint = "接收端拒绝了会话建立（SETUP 未通过）"
+                        phaseHint = uiText(R.string.session_hint_setup_rejected)
                         appendLog("AIRPLAY: 会话建立失败——主动关闭控制通道，本轮结束")
-                        uiHintSink?.invoke("接收端拒绝了会话建立（SETUP）——请查看日志中的 deviceID 提示")
+                        uiHint(R.string.session_toast_setup_rejected)
                         runCatching { client.close() }
                     }
                 } catch (error: Throwable) {
@@ -3232,16 +3245,16 @@ object SessionController {
             }
             if (android.os.SystemClock.uptimeMillis() - lastHintAt > 5_000) {
                 lastHintAt = android.os.SystemClock.uptimeMillis()
-                phaseHint = "等待手机加入车机热点 ${wifi.ssid}…"
+                phaseHint = uiText(R.string.session_hint_waiting_phone_join, wifi.ssid)
                 appendLog("WIFI: 等待用户在系统 WLAN 中加入车机热点（当前 ${current ?: "未连接"}）…")
                 openWlanSettings()
             }
             Thread.sleep(1_000)
         }
         if (!connectCancelled) {
-            phaseHint = "手机不在车机热点——请到 WLAN 设置加入 ${wifi.ssid}"
+            phaseHint = uiText(R.string.session_hint_not_on_hotspot, wifi.ssid)
             appendLog(">>> 等待车机热点超时——请到 设置>WLAN 加入 \"${wifi.ssid}\" 后重新连接")
-            uiHintSink?.invoke("未连上车机热点 \"${wifi.ssid}\"——请到 WLAN 设置中主动连接")
+            uiHint(R.string.session_toast_not_joined_hotspot, wifi.ssid)
         }
         onBound(false)
     }
