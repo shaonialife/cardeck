@@ -15,6 +15,7 @@ import io.github.shaonialife.cardeck.airplay.AirPlayLink
 import io.github.shaonialife.cardeck.audio.AudioProfile
 import io.github.shaonialife.cardeck.audio.AudioSender
 import io.github.shaonialife.cardeck.audio.AudioTuning
+import io.github.shaonialife.cardeck.bt.AutoStopPolicy
 import io.github.shaonialife.cardeck.bt.BtProfiles
 import io.github.shaonialife.cardeck.bt.BtSessionGate
 import io.github.shaonialife.cardeck.bt.Iap2BluetoothClient
@@ -703,6 +704,8 @@ object SessionController {
      */
     fun startConnection(context: Context) {
         connectCancelled = false
+        // 新一轮：建立 CarPlay 前的 ACL 断开不算「下车」（见 AutoStopPolicy）
+        AutoStopPolicy.onConnectionStarted()
         // 自动连接且应用在后台 → 弹「正在连接 CarPlay」通知条（实时阶段状态，
         // 成功/失败自动收起；前台时跳过——首页英雄卡已展示状态）
         ConnectingBanner.maybeShow(context)
@@ -3059,6 +3062,8 @@ object SessionController {
                                             cleanupShellFallbackNetwork()
                                         },
                                     )
+                                // 连接序完成、推流已装配：此后 ACL 断开才按「下车」收摊
+                                AutoStopPolicy.onCarPlayEstablished()
                                 // 先连端口（车机看门狗），编码器等 RECORD 后再启动
                                 videoSender?.openDataPort()
                             }

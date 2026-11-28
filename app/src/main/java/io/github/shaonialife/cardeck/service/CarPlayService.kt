@@ -13,6 +13,7 @@ import io.github.shaonialife.cardeck.MainActivity
 import io.github.shaonialife.cardeck.SessionController
 import io.github.shaonialife.cardeck.audio.AudioPref
 import io.github.shaonialife.cardeck.audio.SilentProjectionActivity
+import io.github.shaonialife.cardeck.bt.AutoStopPolicy
 import io.github.shaonialife.cardeck.launcher.settings.DisplayPrefs
 import io.github.shaonialife.cardeck.ui.ConnectingBanner
 import io.github.shaonialife.cardeck.util.Bg
@@ -68,12 +69,20 @@ class CarPlayService : Service() {
         // 下车：车机蓝牙 ACL 断开（由 startService 投递——服务在跑时进程已是前台服务态，
         // 不受后台启动限制）。disconnect 内部会 stopService → onDestroy。
         if (intent?.action == ACTION_AUTO_STOP_SESSION) {
-            fileLog("SVC: 收到「下车自动结束」——收起会话")
-            if (SessionController.isSessionRunning()) {
-                SessionController.disconnect(applicationContext)
-            } else {
-                stopForeground(STOP_FOREGROUND_REMOVE)
-                stopSelf()
+            when (AutoStopPolicy.decide(SessionController.isSessionRunning())) {
+                AutoStopPolicy.Decision.STOP_SESSION -> {
+                    fileLog("SVC: 收到「下车自动结束」——收起会话")
+                    SessionController.disconnect(applicationContext)
+                }
+                // 从未建立 CarPlay：ACL 断开是自身 RFCOMM 重试/车机拆链的抖动，
+                // 不是下车——保持会话与重试（服务已是前台态，无需重新 startForeground）
+                AutoStopPolicy.Decision.IGNORE_NOT_ESTABLISHED ->
+                    fileLog("SVC: 收到「下车自动结束」——本轮尚未建立 CarPlay，视为 ACL 抖动，忽略（继续重试）")
+                AutoStopPolicy.Decision.STOP_IDLE_SERVICE -> {
+                    fileLog("SVC: 收到「下车自动结束」——无会话，收起服务")
+                    stopForeground(STOP_FOREGROUND_REMOVE)
+                    stopSelf()
+                }
             }
             return START_NOT_STICKY
         }
