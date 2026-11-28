@@ -457,12 +457,7 @@ class AirPlayLink(
                     if (!pairingStarted) {
                         pairingStarted = true
                         rustInfoEvent = json
-                        runCatching {
-                            val map = mutableMapOf<String, Any?>()
-                            val keys = json.keys()
-                            while (keys.hasNext()) map[keys.next()] = json.opt(keys.next())
-                            logInfoSummary(map)
-                        }
+                        logInfoEvent(json)
                         log("AIRPLAY: info deviceID=${json.optString("deviceID")}")
                         publishOemBlock(json)
                         // startPairing 返回事件（pinRequired = PIN 流已起，
@@ -2397,6 +2392,32 @@ class AirPlayLink(
             else -> value.javaClass.simpleName
         }
 
+    /** info 事件 → 摘要日志 + modesState 初始化（失败只记日志，不阻断配对流转）。 */
+    @androidx.annotation.VisibleForTesting
+    internal fun logInfoEvent(json: org.json.JSONObject) {
+        // 每个键只取一次 next()（此前每轮取两次：键值错位、奇数键时静默抛
+        // NoSuchElementException）；嵌套 JSONObject/JSONArray 递归转 Map/List，
+        // 否则 modes/displays/audioFormats 的 Map/List 分支全部跳过
+        runCatching { logInfoSummary(jsonToPlain(json) as Map<*, *>) }
+            .onFailure { log("AIRPLAY: /info 摘要解析失败：$it") }
+    }
+
+    private fun jsonToPlain(value: Any?): Any? =
+        when (value) {
+            is org.json.JSONObject -> {
+                val map = LinkedHashMap<String, Any?>()
+                val keys = value.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    map[key] = jsonToPlain(value.opt(key))
+                }
+                map
+            }
+            is org.json.JSONArray -> List(value.length()) { index -> jsonToPlain(value.opt(index)) }
+            org.json.JSONObject.NULL -> null
+            else -> value
+        }
+
     private fun logInfoSummary(root: Map<*, *>) {
         // 顶层字段全量清单（键: 类型）——车机把能力藏在哪个键下一目了然，避免只认得
         // Apple 官方那几个键（宝马 iD9 的 HID 声明可能就在我们没解析的键上）
@@ -2426,7 +2447,7 @@ class AirPlayLink(
                 )
             }
         }
-        val features = root["features"] as? Long
+        val features = (root["features"] as? Number)?.toLong()
         log(
             "AIRPLAY: /info 摘要 name=${root["name"]} model=${root["model"]} " +
                 "deviceID=${root["deviceID"]}" +
