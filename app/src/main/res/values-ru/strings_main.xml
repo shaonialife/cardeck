@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MainActivity (панель управления на телефоне). -->
+<resources>
+    <!-- Главная карточка -->
+    <string name="main_connecting_hint_default">Согласование iAP2 по Bluetooth → подключение к точке доступа головного устройства → запуск сеанса CarPlay</string>
+    <string name="main_hero_idle">Не подключено</string>
+    <string name="main_hero_connecting">Подключение</string>
+    <string name="main_hero_connected">Подключено</string>
+    <string name="main_hero_checking">Проверка</string>
+    <string name="main_hero_checking_residual">Поиск оставшихся виртуальных экранов…</string>
+    <string name="main_hero_shizuku_not_ready">Shizuku не готов (%1$s) — подключение невозможно. Нажмите «Shizuku» ниже, чтобы узнать, что делать</string>
+    <string name="main_hero_stats">Разрешение %1$d%% · %2$d/%3$d кадр/с</string>
+    <plurals name="main_hero_residual_pending">
+        <item quantity="one">Прошлый сеанс завершился с ошибкой: %1$d виртуальный экран ожидает очистки</item>
+        <item quantity="few">Прошлый сеанс завершился с ошибкой: %1$d виртуальных экрана ожидают очистки</item>
+        <item quantity="many">Прошлый сеанс завершился с ошибкой: %1$d виртуальных экранов ожидают очистки</item>
+        <item quantity="other">Прошлый сеанс завершился с ошибкой: %1$d виртуального экрана ожидает очистки</item>
+    </plurals>
+    <string name="main_hero_idle_hint">После сопряжения с головным устройством по Bluetooth нажмите кнопку ниже, чтобы подключиться по беспроводной сети</string>
+    <string name="main_hero_connected_subline">Подключено · %1$s · %2$02d:%3$02d · Идёт передача видео</string>
+    <string name="main_hotspot_fallback">Точка доступа головного устройства</string>
+    <string name="main_cta_connect">Подключить</string>
+    <string name="main_cta_cancel">Отменить подключение</string>
+    <string name="main_cta_disconnect">Отключить</string>
+    <string name="main_audio_tag_on">Звук через головное устройство · Вкл.</string>
+    <string name="main_audio_tag_off">Звук через головное устройство · Выкл.</string>
+
+    <!-- Общие кнопки -->
+    <string name="main_action_cancel">Отмена</string>
+    <string name="main_action_keep_connecting">Продолжить подключение</string>
+    <string name="main_action_stop_connecting">Отменить подключение</string>
+    <string name="main_action_disconnect">Отключить</string>
+    <string name="main_action_enable_bt">Включить Bluetooth</string>
+    <string name="main_action_enable">Включить</string>
+    <string name="main_action_retry_check">Проверить снова</string>
+    <string name="main_action_open_shizuku">Открыть %1$s</string>
+    <string name="main_action_request_permission">Запросить доступ</string>
+    <string name="main_action_open_file">Открыть файл</string>
+    <string name="main_action_open_folder">Открыть папку</string>
+    <string name="main_action_share_file">Поделиться файлом</string>
+    <string name="main_action_close">Закрыть</string>
+    <string name="main_action_not_now">Не сейчас</string>
+    <string name="main_action_clean">Очистить</string>
+    <string name="main_action_grant">Предоставить</string>
+
+    <!-- Диалоги перед подключением -->
+    <string name="main_cancel_connect_title">Отменить подключение?</string>
+    <string name="main_cancel_connect_message">Текущая попытка подключения будет остановлена: соединения Bluetooth и Wi-Fi будут разорваны. Чтобы повторить, снова нажмите «Подключить».</string>
+    <string name="main_bt_off_title">Bluetooth выключен</string>
+    <string name="main_bt_off_message">Беспроводное сопряжение и связь с головным устройством работают через Bluetooth. Включите Bluetooth на телефоне и убедитесь, что он сопряжён с головным устройством.</string>
+    <string name="main_location_off_title">Нужно включить определение местоположения</string>
+    <string name="main_location_off_message">В Android 12 для подключения к точке доступа головного устройства (Wi-Fi для приложения) должно быть включено определение местоположения — система использует его, чтобы определить доступные сети Wi-Fi, и не записывает ваше местоположение.\n\nВключите определение местоположения и повторите попытку. Также можно подключиться к точке доступа вручную в настройках Wi-Fi.</string>
+    <string name="main_disconnect_title">Отключиться?</string>
+    <string name="main_disconnect_message">Передача на головное устройство и фоновая служба будут остановлены, изображение на головном устройстве сразу пропадёт.\n\nВнимание: разрешение на трансляцию экрана перестаёт действовать после остановки службы. Если в следующий раз понадобится «Звук через головное устройство», предоставьте его снова.</string>
+
+    <!-- Shizuku -->
+    <string name="main_shizuku_open_failed">Не удалось открыть приложение %1$s — откройте его вручную</string>
+    <string name="main_shizuku_permission_hint">В окне запроса Shizuku нажмите «Разрешить» — после этого подключение продолжится автоматически</string>
+    <string name="main_shizuku_permission_denied">Доступ Shizuku не предоставлен — подключение по-прежнему недоступно</string>
+    <string name="main_shizuku_ready_snack">Shizuku готов — виртуальный экран и ввод касаний доступны</string>
+    <string name="main_shizuku_desc_ready">Права shell получены · виртуальный экран и касания доступны</string>
+    <string name="main_shizuku_desc_not_running">Служба не запущена — нажмите, чтобы узнать, как её запустить</string>
+    <string name="main_shizuku_desc_unauthorized">У приложения нет доступа — нажмите, чтобы запросить доступ</string>
+    <string name="main_shizuku_desc_not_installed">Shizuku не установлен — нажмите, чтобы открыть инструкцию</string>
+    <string name="main_chip_online">Служба головного устройства в сети</string>
+    <string name="main_chip_shizuku_not_ready">Shizuku не готов</string>
+    <string name="main_subtitle_shizuku_ready">%1$s · Shizuku готов</string>
+    <string name="main_subtitle_shizuku_not_ready">%1$s · Shizuku не готов</string>
+
+    <!-- Подготовка подключения -->
+    <plurals name="main_wifi_psk_copied">
+        <item quantity="one">Пароль точки доступа скопирован (%1$d символ) — вставьте его в поле пароля</item>
+        <item quantity="few">Пароль точки доступа скопирован (%1$d символа) — вставьте его в поле пароля</item>
+        <item quantity="many">Пароль точки доступа скопирован (%1$d символов) — вставьте его в поле пароля</item>
+        <item quantity="other">Пароль точки доступа скопирован (%1$d символа) — вставьте его в поле пароля</item>
+    </plurals>
+    <string name="main_wifi_psk_missing">Пароля точки доступа пока нет — он будет получен автоматически после подключения Bluetooth</string>
+    <string name="main_ssid_waiting">Ожидание данных от головного устройства (будут получены автоматически после подключения Bluetooth)</string>
+    <string name="main_dimmer_not_ready">Затемнение не готово (включится автоматически после подключения)</string>
+    <string name="main_overlay_reason_always_on">Режим «Не выключать экран + затемнение» включён.</string>
+    <string name="main_badge_ready">Готово</string>
+    <string name="main_badge_not_ready">Не готово</string>
+    <string name="main_badge_unpaired">Нет сопряжения</string>
+    <string name="main_badge_reselect">Выберите заново</string>
+    <string name="main_bt_target">Цель «%1$s» · запросы только на это устройство</string>
+    <string name="main_bt_paired_multi">Сопряжено устройств: %1$d · цель не задана, будут опробованы по очереди</string>
+    <plurals name="main_bt_paired_count">
+        <item quantity="one">Сопряжено с %1$d устройством · автоматическое переподключение</item>
+        <item quantity="few">Сопряжено с %1$d устройствами · автоматическое переподключение</item>
+        <item quantity="many">Сопряжено с %1$d устройствами · автоматическое переподключение</item>
+        <item quantity="other">Сопряжено с %1$d устройства · автоматическое переподключение</item>
+    </plurals>
+    <string name="main_bt_unpaired">Сопряжение ещё не выполнено — нажмите «Выбрать устройство», чтобы найти головное устройство и выполнить сопряжение</string>
+    <string name="main_bt_target_gone">Цели «%1$s» больше нет в списке сопряжённых — выберите устройство заново</string>
+
+    <!-- Выбор головного устройства -->
+    <string name="main_bt_off_snack">Bluetooth выключен — сначала включите его</string>
+    <string name="main_target_auto_name">Автоматически (без цели)</string>
+    <string name="main_target_auto_desc">По очереди · подключение любого устройства</string>
+    <string name="main_target_action_current">Текущее</string>
+    <string name="main_target_action_select">Выбрать</string>
+    <string name="main_target_action_pair">Сопряжение</string>
+    <string name="main_target_auto_selected">Выбран автоматический режим (без цели)</string>
+    <string name="main_target_set">Цель: «%1$s» — запросы только на это устройство</string>
+    <string name="main_picker_scan_denied_status">Нет разрешения «Устройства поблизости» — поиск невозможен. Предоставьте его в настройках системы и снова откройте это окно</string>
+    <string name="main_picker_scan_denied_toast">Нет разрешения «Устройства поблизости» — невозможно найти устройства поблизости</string>
+    <string name="main_picker_need_permission">Для поиска нужно разрешение «Устройства поблизости»…</string>
+    <string name="main_picker_scanning">Поиск Bluetooth-устройств поблизости…</string>
+    <string name="main_picker_scan_failed">Не удалось начать поиск — убедитесь, что Bluetooth включён, и нажмите «Повторить поиск»</string>
+    <plurals name="main_picker_scanning_found">
+        <item quantity="one">Поиск продолжается… найдено %1$d несопряжённое устройство</item>
+        <item quantity="few">Поиск продолжается… найдено %1$d несопряжённых устройства</item>
+        <item quantity="many">Поиск продолжается… найдено %1$d несопряжённых устройств</item>
+        <item quantity="other">Поиск продолжается… найдено %1$d несопряжённого устройства</item>
+    </plurals>
+    <string name="main_pair_pending">Сопряжение с «%1$s»: подтвердите в системном окне</string>
+    <string name="main_pair_start_failed">Не удалось начать сопряжение — выполните его вручную в системных настройках Bluetooth</string>
+    <string name="main_pair_incomplete">Сопряжение не завершено — нажмите «Сопряжение» ещё раз или выполните его вручную в системных настройках Bluetooth</string>
+
+    <!-- Журнал / экспорт -->
+    <string name="main_log_empty">Журнал пуст</string>
+    <string name="main_log_clip_label">Журнал CarDeck</string>
+    <plurals name="main_log_copied">
+        <item quantity="one">Скопирован %1$d символ журнала</item>
+        <item quantity="few">Скопировано %1$d символа журнала</item>
+        <item quantity="many">Скопировано %1$d символов журнала</item>
+        <item quantity="other">Скопировано %1$d символа журнала</item>
+    </plurals>
+    <string name="main_log_capture_off">Запись журнала отключена (чтобы возобновить, снова включите переключатель журнала)</string>
+    <string name="main_export_all_progress">Экспорт всех журналов…</string>
+    <string name="main_export_session_progress">Экспорт журналов с момента текущего запуска…</string>
+    <string name="main_export_failed">Не удалось экспортировать — проверьте свободное место и повторите попытку</string>
+    <string name="main_export_scope_session">Содержит только записи с момента текущего запуска приложения. Для более ранней истории нажмите и удерживайте кнопку экспорта.</string>
+    <string name="main_export_scope_all">Содержит историю журнала (лимит файла 2 МБ, при превышении сохраняется только последняя часть).</string>
+    <string name="main_export_done_title">Журнал экспортирован</string>
+    <string name="main_export_done_message">Расположение:\n%1$s\n\nРазмер: %2$s\n%3$s\n\nФайл можно найти в разделе «Диспетчер файлов → Download → CarDeck» или сразу отправить разработчику для диагностики.</string>
+    <plurals name="main_bytes">
+        <item quantity="one">%1$d байт</item>
+        <item quantity="few">%1$d байта</item>
+        <item quantity="many">%1$d байт</item>
+        <item quantity="other">%1$d байта</item>
+    </plurals>
+    <string name="main_open_by_path">Откройте по пути: %1$s</string>
+    <string name="main_open_downloads_hint">Посмотрите в разделе «Диспетчер файлов → Download → CarDeck»</string>
+    <string name="main_no_app_to_open">Нет приложения для открытия файла — найдите его в диспетчере файлов по указанному выше пути</string>
+    <string name="main_share_chooser_title">Поделиться файлом журнала</string>
+    <string name="main_no_app_to_share">Нет приложений, чтобы поделиться</string>
+
+    <!-- Дополнительно: глобальное состояние shell -->
+    <string name="main_shell_reading">Чтение…</string>
+    <string name="main_shell_state_needs_shizuku">Shizuku не готов — для чтения состояния shell нужен Shizuku</string>
+    <string name="main_shell_letterbox">Соотношение сторон letterbox: %1$s  (1.05 = настройка сеанса активна; 0.0 = системное значение по умолчанию)</string>
+    <string name="main_shell_force_resizable">force_resizable: %1$s  (эксперимент с режимом планшета; по умолчанию null/0)</string>
+    <string name="main_shell_overlay">overlay_display_devices: %1$s  (остаток эксперимента с наложенным экраном; должно быть null)</string>
+    <string name="main_shell_displays">Виртуальные экраны CarPlay: %1$s</string>
+    <string name="main_shell_displays_none">Нет</string>
+    <string name="main_shell_screen_timeout">screen_off_timeout: %1$s  (управляется функцией приложения «Не выключать экран»)</string>
+    <string name="main_shell_resetting">Сброс…</string>
+    <string name="main_shell_reset_needs_shizuku">Shizuku не готов — для сброса через shell нужен Shizuku</string>
+    <string name="main_shell_reset_step_letterbox">Соотношение сторон letterbox</string>
+    <string name="main_shell_reset_step_overlay">Наложенный экран overlay</string>
+    <string name="main_shell_reset_step_failed">✗ %1$s (%2$s)</string>
+    <string name="main_shell_reset_result">Результат сброса:\n%1$s\nОставшиеся виртуальные экраны: освобождено %2$d/%3$d (экран текущего сеанса сохранён)\nПримечание: настройка letterbox автоматически применится снова при следующем подключении</string>
+
+    <!-- Оставшиеся виртуальные экраны -->
+    <string name="main_residual_title">Обнаружены оставшиеся виртуальные экраны</string>
+    <string name="main_residual_item">· %1$s (displayId=%2$d)</string>
+    <plurals name="main_residual_message">
+        <item quantity="one">Найден %1$d виртуальный экран CarPlay, оставшийся от прошлого сеанса:\n%2$s\n\nОставшиеся экраны продолжают занимать ресурсы дисплея и могут помешать следующему подключению. Очистить сейчас?</item>
+        <item quantity="few">Найдено %1$d виртуальных экрана CarPlay, оставшихся от прошлого сеанса:\n%2$s\n\nОставшиеся экраны продолжают занимать ресурсы дисплея и могут помешать следующему подключению. Очистить сейчас?</item>
+        <item quantity="many">Найдено %1$d виртуальных экранов CarPlay, оставшихся от прошлого сеанса:\n%2$s\n\nОставшиеся экраны продолжают занимать ресурсы дисплея и могут помешать следующему подключению. Очистить сейчас?</item>
+        <item quantity="other">Найдено %1$d виртуального экрана CarPlay, оставшегося от прошлого сеанса:\n%2$s\n\nОставшиеся экраны продолжают занимать ресурсы дисплея и могут помешать следующему подключению. Очистить сейчас?</item>
+    </plurals>
+    <string name="main_residual_released">Освобождено оставшихся экранов: %1$d/%2$d</string>
+
+    <!-- Разрешение на показ поверх других приложений -->
+    <string name="main_overlay_title">Требуется разрешение «Поверх других приложений»</string>
+    <string name="main_overlay_message">%1$s\n\nНазначение: полное отключение экрана при бездействии (экран обесточен, но не заблокирован, чтобы касания на головном устройстве не перестали работать после блокировки телефона). Приложение не читает и не перекрывает содержимое других приложений; нажатие на экран сразу его восстанавливает.</string>
+</resources>

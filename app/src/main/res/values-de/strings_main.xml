@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MainActivity (Bedienoberfläche am Handy). -->
+<resources>
+    <!-- Hero-Karte -->
+    <string name="main_connecting_hint_default">Bluetooth-iAP2-Handshake → Hotspot der Head-Unit beitreten → CarPlay-Sitzung aufbauen</string>
+    <string name="main_hero_idle">Nicht verbunden</string>
+    <string name="main_hero_connecting">Verbindet</string>
+    <string name="main_hero_connected">Verbunden</string>
+    <string name="main_hero_checking">Wird geprüft</string>
+    <string name="main_hero_checking_residual">Suche nach verbliebenen virtuellen Displays…</string>
+    <string name="main_hero_shizuku_not_ready">Shizuku nicht bereit (%1$s) – Verbindung nicht möglich. Tippe unten auf „Shizuku“, um zu sehen, was zu tun ist</string>
+    <string name="main_hero_stats">Auflösung %1$d%% · %2$d/%3$d fps</string>
+    <plurals name="main_hero_residual_pending">
+        <item quantity="one">Die letzte Sitzung wurde unerwartet beendet, %1$d virtuelles Display muss bereinigt werden</item>
+        <item quantity="other">Die letzte Sitzung wurde unerwartet beendet, %1$d virtuelle Displays müssen bereinigt werden</item>
+    </plurals>
+    <string name="main_hero_idle_hint">Kopple die Head-Unit per Bluetooth und tippe dann unten auf die Schaltfläche, um die kabellose Verbindung herzustellen</string>
+    <string name="main_hero_connected_subline">Verbunden · %1$s · %2$02d:%3$02d · Video wird übertragen</string>
+    <string name="main_hotspot_fallback">Hotspot der Head-Unit</string>
+    <string name="main_cta_connect">Verbinden</string>
+    <string name="main_cta_cancel">Verbindung abbrechen</string>
+    <string name="main_cta_disconnect">Verbindung trennen</string>
+    <string name="main_audio_tag_on">Ton über Head-Unit · An</string>
+    <string name="main_audio_tag_off">Ton über Head-Unit · Aus</string>
+
+    <!-- Allgemeine Schaltflächen -->
+    <string name="main_action_cancel">Abbrechen</string>
+    <string name="main_action_keep_connecting">Weiter verbinden</string>
+    <string name="main_action_stop_connecting">Verbindung abbrechen</string>
+    <string name="main_action_disconnect">Trennen</string>
+    <string name="main_action_enable_bt">Bluetooth einschalten</string>
+    <string name="main_action_enable">Einschalten</string>
+    <string name="main_action_retry_check">Erneut prüfen</string>
+    <string name="main_action_open_shizuku">%1$s öffnen</string>
+    <string name="main_action_request_permission">Zugriff anfordern</string>
+    <string name="main_action_open_file">Datei öffnen</string>
+    <string name="main_action_open_folder">Ordner öffnen</string>
+    <string name="main_action_share_file">Datei teilen</string>
+    <string name="main_action_close">Schließen</string>
+    <string name="main_action_not_now">Nicht jetzt</string>
+    <string name="main_action_clean">Bereinigen</string>
+    <string name="main_action_grant">Berechtigen</string>
+
+    <!-- Dialoge vor dem Verbinden -->
+    <string name="main_cancel_connect_title">Verbindung abbrechen?</string>
+    <string name="main_cancel_connect_message">Der aktuelle Verbindungsversuch wird beendet: Bluetooth- und WLAN-Verbindung werden getrennt. Tippe danach erneut auf „Verbinden“.</string>
+    <string name="main_bt_off_title">Bluetooth ist aus</string>
+    <string name="main_bt_off_message">Die kabellose Kopplung und Kommunikation mit der Head-Unit läuft über Bluetooth. Schalte Bluetooth am Handy ein und prüfe, ob es mit der Head-Unit gekoppelt ist.</string>
+    <string name="main_location_off_title">Standort muss aktiviert sein</string>
+    <string name="main_location_off_message">Unter Android 12 setzt der Beitritt zum Hotspot der Head-Unit (App-spezifisches WLAN) einen aktivierten Standort voraus. Das System ermittelt damit verbindbare WLANs und zeichnet deinen Standort nicht auf.\n\nAktiviere den Standort und versuche es erneut. Du kannst dich auch in den WLAN-Einstellungen manuell mit dem Hotspot verbinden.</string>
+    <string name="main_disconnect_title">Verbindung trennen?</string>
+    <string name="main_disconnect_message">Der Stream zur Head-Unit und der Keep-Alive-Dienst werden beendet, das Bild auf der Head-Unit bricht sofort ab.\n\nHinweis: Die Berechtigung für die Übertragung erlischt, wenn der Dienst beendet wird. Wenn du beim nächsten Mal „Ton über Head-Unit“ nutzen willst, erteile sie erneut.</string>
+
+    <!-- Shizuku -->
+    <string name="main_shizuku_open_failed">%1$s-App lässt sich nicht öffnen – bitte manuell öffnen</string>
+    <string name="main_shizuku_permission_hint">Tippe im Shizuku-Berechtigungsfenster auf „Zulassen“ – danach geht es automatisch weiter</string>
+    <string name="main_shizuku_permission_denied">Keine Shizuku-Berechtigung – Verbindung weiterhin nicht möglich</string>
+    <string name="main_shizuku_ready_snack">Shizuku ist bereit – virtuelles Display und Touch-Eingabe verfügbar</string>
+    <string name="main_shizuku_desc_ready">Shell-Berechtigung bereit · virtuelles Display und Touch verfügbar</string>
+    <string name="main_shizuku_desc_not_running">Dienst läuft nicht – tippe hier, um zu sehen, wie du ihn startest</string>
+    <string name="main_shizuku_desc_unauthorized">Diese App ist nicht berechtigt – tippe hier, um Zugriff anzufordern</string>
+    <string name="main_shizuku_desc_not_installed">Shizuku ist nicht installiert – tippe hier für eine Anleitung</string>
+    <string name="main_chip_online">Head-Unit-Dienst online</string>
+    <string name="main_chip_shizuku_not_ready">Shizuku nicht bereit</string>
+    <string name="main_subtitle_shizuku_ready">%1$s · Shizuku bereit</string>
+    <string name="main_subtitle_shizuku_not_ready">%1$s · Shizuku nicht bereit</string>
+
+    <!-- Verbindungsvorbereitung -->
+    <plurals name="main_wifi_psk_copied">
+        <item quantity="one">Hotspot-Passwort kopiert (%1$d Zeichen) – einfach ins Passwortfeld einfügen</item>
+        <item quantity="other">Hotspot-Passwort kopiert (%1$d Zeichen) – einfach ins Passwortfeld einfügen</item>
+    </plurals>
+    <string name="main_wifi_psk_missing">Noch kein Hotspot-Passwort – wird nach der Bluetooth-Verbindung automatisch abgerufen</string>
+    <string name="main_ssid_waiting">Warte auf die Head-Unit (wird nach der Bluetooth-Verbindung automatisch abgerufen)</string>
+    <string name="main_dimmer_not_ready">Abdunklung nicht bereit (wird nach erfolgreicher Verbindung automatisch aktiviert)</string>
+    <string name="main_overlay_reason_always_on">„Immer an + Abdunklung“ ist aktiviert.</string>
+    <string name="main_badge_ready">Bereit</string>
+    <string name="main_badge_not_ready">Nicht bereit</string>
+    <string name="main_badge_unpaired">Nicht gekoppelt</string>
+    <string name="main_badge_reselect">Neu wählen</string>
+    <string name="main_bt_target">Ziel „%1$s“ · Anfragen nur an dieses Gerät</string>
+    <string name="main_bt_paired_multi">%1$d gekoppelt · ohne Ziel werden alle nacheinander versucht</string>
+    <plurals name="main_bt_paired_count">
+        <item quantity="one">Mit %1$d Gerät gekoppelt · automatische Wiederverbindung</item>
+        <item quantity="other">Mit %1$d Geräten gekoppelt · automatische Wiederverbindung</item>
+    </plurals>
+    <string name="main_bt_unpaired">Noch nicht gekoppelt – tippe auf „Gerät wählen“, um die Head-Unit zu suchen und zu koppeln</string>
+    <string name="main_bt_target_gone">Ziel „%1$s“ ist nicht mehr gekoppelt – wähle das Gerät erneut</string>
+
+    <!-- Auswahl der Ziel-Head-Unit -->
+    <string name="main_bt_off_snack">Bluetooth ist aus – bitte zuerst einschalten</string>
+    <string name="main_target_auto_name">Automatisch (kein Ziel)</string>
+    <string name="main_target_auto_desc">Nacheinander versuchen · jedes Gerät darf sich verbinden</string>
+    <string name="main_target_action_current">Aktuell</string>
+    <string name="main_target_action_select">Auswählen</string>
+    <string name="main_target_action_pair">Koppeln</string>
+    <string name="main_target_auto_selected">Auf automatisch umgestellt (kein Ziel)</string>
+    <string name="main_target_set">Ziel auf „%1$s“ gesetzt – Anfragen nur an dieses Gerät</string>
+    <string name="main_picker_scan_denied_status">Berechtigung „Geräte in der Nähe“ fehlt – Suche nicht möglich. Erteile sie in den Systemeinstellungen und öffne diesen Dialog erneut</string>
+    <string name="main_picker_scan_denied_toast">Berechtigung „Geräte in der Nähe“ fehlt – Geräte in der Nähe können nicht gesucht werden</string>
+    <string name="main_picker_need_permission">Für die Suche ist die Berechtigung „Geräte in der Nähe“ nötig…</string>
+    <string name="main_picker_scanning">Suche nach Bluetooth-Geräten in der Nähe…</string>
+    <string name="main_picker_scan_failed">Suche konnte nicht gestartet werden – prüfe, ob Bluetooth an ist, und tippe auf „Neu suchen“</string>
+    <plurals name="main_picker_scanning_found">
+        <item quantity="one">Suche läuft weiter… %1$d nicht gekoppeltes Gerät gefunden</item>
+        <item quantity="other">Suche läuft weiter… %1$d nicht gekoppelte Geräte gefunden</item>
+    </plurals>
+    <string name="main_pair_pending">Kopplung mit „%1$s“: bitte im Systemdialog bestätigen</string>
+    <string name="main_pair_start_failed">Kopplung lässt sich nicht starten – kopple manuell in den Bluetooth-Einstellungen des Systems</string>
+    <string name="main_pair_incomplete">Kopplung nicht abgeschlossen – tippe erneut auf „Koppeln“ oder kopple manuell in den Bluetooth-Einstellungen des Systems</string>
+
+    <!-- Protokollkarte / Export -->
+    <string name="main_log_empty">Protokoll ist leer</string>
+    <string name="main_log_clip_label">CarDeck-Protokoll</string>
+    <plurals name="main_log_copied">
+        <item quantity="one">%1$d Zeichen Protokoll kopiert</item>
+        <item quantity="other">%1$d Zeichen Protokoll kopiert</item>
+    </plurals>
+    <string name="main_log_capture_off">Protokollaufzeichnung ist aus (schalte den Protokollschalter wieder ein, um sie fortzusetzen)</string>
+    <string name="main_export_all_progress">Alle Protokolle werden exportiert…</string>
+    <string name="main_export_session_progress">Protokolle seit diesem Start werden exportiert…</string>
+    <string name="main_export_failed">Export fehlgeschlagen – prüfe den Speicherplatz und versuche es erneut</string>
+    <string name="main_export_scope_session">Enthält nur Protokolle seit dem aktuellen App-Start. Für ältere Einträge halte die Export-Schaltfläche gedrückt.</string>
+    <string name="main_export_scope_all">Enthält ältere Protokolle (Dateigrenze 2 MB, darüber wird nur der neueste Teil behalten).</string>
+    <string name="main_export_done_title">Protokoll exportiert</string>
+    <string name="main_export_done_message">Speicherort:\n%1$s\n\nGröße: %2$s\n%3$s\n\nDu findest die Datei unter „Dateimanager → Download → CarDeck“ oder kannst sie direkt mit dem Entwickler teilen, um Probleme zu untersuchen.</string>
+    <plurals name="main_bytes">
+        <item quantity="one">%1$d Byte</item>
+        <item quantity="other">%1$d Byte</item>
+    </plurals>
+    <string name="main_open_by_path">Öffne diesen Pfad: %1$s</string>
+    <string name="main_open_downloads_hint">Sieh unter „Dateimanager → Download → CarDeck“ nach</string>
+    <string name="main_no_app_to_open">Keine App zum Öffnen der Datei – suche sie im Dateimanager unter dem obigen Pfad</string>
+    <string name="main_share_chooser_title">Protokolldatei teilen</string>
+    <string name="main_no_app_to_share">Keine App zum Teilen verfügbar</string>
+
+    <!-- Erweitert: globaler Shell-Status -->
+    <string name="main_shell_reading">Wird gelesen…</string>
+    <string name="main_shell_state_needs_shizuku">Shizuku nicht bereit – zum Lesen des Shell-Status ist Shizuku nötig</string>
+    <string name="main_shell_letterbox">letterbox-Seitenverhältnis: %1$s  (1.05 = Sitzungsoptimierung aktiv; 0.0 = Systemstandard)</string>
+    <string name="main_shell_force_resizable">force_resizable: %1$s  (Tablet-Modus-Experiment; Standard null/0)</string>
+    <string name="main_shell_overlay">overlay_display_devices: %1$s  (Rest des Overlay-Display-Experiments; sollte null sein)</string>
+    <string name="main_shell_displays">Virtuelle CarPlay-Displays: %1$s</string>
+    <string name="main_shell_displays_none">Keine</string>
+    <string name="main_shell_screen_timeout">screen_off_timeout: %1$s  (verwaltet von der Immer-an-Funktion der App)</string>
+    <string name="main_shell_resetting">Wird zurückgesetzt…</string>
+    <string name="main_shell_reset_needs_shizuku">Shizuku nicht bereit – zum Zurücksetzen per Shell ist Shizuku nötig</string>
+    <string name="main_shell_reset_step_letterbox">letterbox-Seitenverhältnis</string>
+    <string name="main_shell_reset_step_overlay">overlay-Display</string>
+    <string name="main_shell_reset_step_failed">✗ %1$s (%2$s)</string>
+    <string name="main_shell_reset_result">Ergebnis des Zurücksetzens:\n%1$s\nVerbliebene virtuelle Displays: %2$d/%3$d freigegeben (Display der aktuellen Sitzung bleibt erhalten)\nHinweis: Die letterbox-Optimierung wird bei der nächsten Verbindung automatisch neu angewendet</string>
+
+    <!-- Verbliebene virtuelle Displays -->
+    <string name="main_residual_title">Verbliebene virtuelle Displays gefunden</string>
+    <string name="main_residual_item">· %1$s (displayId=%2$d)</string>
+    <plurals name="main_residual_message">
+        <item quantity="one">%1$d virtuelles CarPlay-Display aus der letzten Sitzung gefunden:\n%2$s\n\nVerbliebene Displays belegen weiter Anzeigeressourcen und können die nächste Verbindung stören. Jetzt bereinigen?</item>
+        <item quantity="other">%1$d virtuelle CarPlay-Displays aus der letzten Sitzung gefunden:\n%2$s\n\nVerbliebene Displays belegen weiter Anzeigeressourcen und können die nächste Verbindung stören. Jetzt bereinigen?</item>
+    </plurals>
+    <string name="main_residual_released">%1$d/%2$d verbliebene Displays freigegeben</string>
+
+    <!-- Overlay-Berechtigung -->
+    <string name="main_overlay_title">Berechtigung „Über anderen Apps einblenden“ erforderlich</string>
+    <string name="main_overlay_message">%1$s\n\nZweck: Bei Inaktivität wird der Bildschirm wirklich ausgeschaltet (Display stromlos, aber nicht gesperrt, damit Touch auf der Head-Unit nach der Bildschirmsperre des Handys nicht ausfällt). Inhalte anderer Apps werden weder gelesen noch verdeckt. Ein Tippen auf den Bildschirm stellt ihn sofort wieder her.</string>
+</resources>
