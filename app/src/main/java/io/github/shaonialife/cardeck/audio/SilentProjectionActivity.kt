@@ -138,7 +138,11 @@ class SilentProjectionActivity : Activity() {
             }
             // 4) 用 shell am start 绕过后台启动 Activity 限制；失败再退回应用内启动
             val component = "$pkg/${SilentProjectionActivity::class.java.name}"
-            val viaShell = Shell.exec("am start -n $component --activity-no-animation", 8_000L)
+            val viaShell =
+                Shell.exec(
+                    "am start -n ${io.github.shaonialife.cardeck.shizuku.shellQuote(component)} --activity-no-animation",
+                    8_000L,
+                )
             if (!viaShell.ok) {
                 DebugFileLog.append(
                     app,

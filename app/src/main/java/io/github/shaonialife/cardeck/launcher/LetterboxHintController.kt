@@ -4,6 +4,7 @@ import android.content.Context
 import io.github.shaonialife.cardeck.launcher.settings.AppOrientationCompat
 import io.github.shaonialife.cardeck.render.OverlayCard
 import io.github.shaonialife.cardeck.shizuku.Shell
+import io.github.shaonialife.cardeck.shizuku.amStartCommand
 import io.github.shaonialife.cardeck.util.Bg
 
 /**
@@ -190,7 +191,7 @@ object LetterboxHintController {
                     Thread.sleep(600)
                     val start =
                         Shell.exec(
-                            "am start -n ${activity.component} --display $displayId -f 0x18000000",
+                            amStartCommand(activity.component, displayId, "-f 0x18000000"),
                             timeoutMs = 8_000,
                         )
                     VirtualLauncher.logSink?.invoke(
@@ -341,7 +342,7 @@ object LetterboxHintController {
                 Thread.sleep(400)
                 val start =
                     Shell.exec(
-                        "am start -n ${t.component} --display ${t.displayId} -f 0x18000000",
+                        amStartCommand(t.component, t.displayId, "-f 0x18000000"),
                         timeoutMs = 8_000,
                     )
                 if (!start.ok) {
