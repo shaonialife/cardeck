@@ -180,16 +180,10 @@ class CarInputServiceImpl(
             return
         }
         Thread({
-            val dm =
-                runCatching {
-                    shellContext.getSystemService(Context.DISPLAY_SERVICE) as android.hardware.display.DisplayManager
-                }.getOrNull()
-            if (dm == null) {
-                // 早退必须归还单飞标记：否则本进程内永远无法再启动看门狗
-                watchdogStarted.set(false)
-                fileLog("看门狗未启动：DisplayManager 不可用")
-                return@Thread
-            }
+            // DisplayManager 延迟到首轮轮询再取：本线程在 init 中启动，此刻构造尚未完成，
+            // 声明在 init 之后的 `shellContext`（lazy 委托）还是 null——立即取会 NPE 并被
+            // 误判为「DisplayManager 不可用」。
+            var dm: android.hardware.display.DisplayManager? = null
             fileLog("display 电源看门狗已启动（3s 轮询）")
             while (true) {
                 try {
@@ -199,9 +193,17 @@ class CarInputServiceImpl(
                 }
                 val ids = synchronized(displayWakeLocks) { displayWakeLocks.keys.toList() }
                 if (ids.isEmpty()) continue
+                if (dm == null) {
+                    dm =
+                        runCatching {
+                            shellContext.getSystemService(Context.DISPLAY_SERVICE) as android.hardware.display.DisplayManager
+                        }.onFailure { fileLog("看门狗：DisplayManager 暂不可用（下轮重试）: $it") }
+                            .getOrNull()
+                    if (dm == null) continue
+                }
                 for (id in ids) {
                     val state =
-                        runCatching { dm.getDisplay(id)?.state }.getOrNull()
+                        runCatching { dm?.getDisplay(id)?.state }.getOrNull()
                     // UNKNOWN 是创建/切换瞬态，不踢；OFF/DOZE 必踢
                     if (state == android.view.Display.STATE_OFF || state == android.view.Display.STATE_DOZE) {
                         fileLog("看门狗 #$id state=$state——补踢")
@@ -394,11 +396,6 @@ class CarInputServiceImpl(
 
     @Volatile
     private var companionMac: String? = null
-
-    /** 看门狗进程级单飞标记（防服务实例重建时起第二个轮询线程）。 */
-    private val watchdogStarted =
-        java.util.concurrent.atomic
-            .AtomicBoolean(false)
 
     /** 本会话 VDM 已失败（关联/设备/建屏任一环节）——余屏直接走 legacy，下轮 setCompanionDevice 重置重试。 */
     @Volatile
@@ -1949,6 +1946,15 @@ class CarInputServiceImpl(
 
     companion object {
         private const val TAG = "CarInputSvc"
+
+        /**
+         * 看门狗进程级单飞标记（防服务实例重建时起第二个轮询线程）。
+         * 必须在 companion：实例属性声明在 init 块之后，init 调 startDisplayStateWatchdog()
+         * 时尚未初始化 → NPE，看门狗从未启动（2026-11-28 OnePlus 8T carinput_svc.log 实证）。
+         */
+        private val watchdogStarted =
+            java.util.concurrent.atomic
+                .AtomicBoolean(false)
 
         /** 自清巡检周期：重装 APK 后旧进程最迟约 15s 内自行退出（成本仅一次 PM 查询）。 */
         private const val STALE_CHECK_INTERVAL_MS = 15_000L
