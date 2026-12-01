@@ -22,6 +22,7 @@ import io.github.shaonialife.cardeck.render.OverlayCard
 import io.github.shaonialife.cardeck.shizuku.CarInputClient
 import io.github.shaonialife.cardeck.shizuku.Shell
 import io.github.shaonialife.cardeck.shizuku.ShizukuGate
+import io.github.shaonialife.cardeck.shizuku.amStartCommand
 import io.github.shaonialife.cardeck.ui.ScreenDimmer
 import io.github.shaonialife.cardeck.util.Bg
 
@@ -1307,7 +1308,7 @@ object VirtualLauncher {
                         ).isNotEmpty()
                 if (pinnedTaskAlive) {
                     Shell.exec(
-                        "am start -n ${pinnedComponent!!.flattenToShortString()} --display $pinnedDisplayId",
+                        amStartCommand(pinnedComponent!!.flattenToShortString(), pinnedDisplayId),
                         timeoutMs = 8000,
                     )
                     log("LAUNCHER: 复用固定应用任务（带回前台，不叠实例）")
@@ -1566,7 +1567,7 @@ object VirtualLauncher {
         if (displayId < 0) return false
         val result =
             Shell.exec(
-                "am start -n $component --display $displayId --windowingMode 1",
+                amStartCommand(component, displayId, "--windowingMode 1"),
                 timeoutMs = 8000,
             )
         return result.ok && result.output.contains("Starting:", ignoreCase = true)
@@ -1774,7 +1775,7 @@ object VirtualLauncher {
         displayId: Int,
     ) {
         val target = component.flattenToShortString()
-        val result = Shell.exec("am start -n $target --display $displayId -f 0x18000000", timeoutMs = 8000)
+        val result = Shell.exec(amStartCommand(target, displayId, "-f 0x18000000"), timeoutMs = 8000)
         val ok = result.ok && result.output.contains("Starting:", ignoreCase = true)
         pinnedFrozen = false
         logSink?.invoke("PINNED: 固定应用 ${component.packageName} → 固定屏#$displayId ok=$ok out=${result.output.take(80)}")
@@ -2337,7 +2338,7 @@ object VirtualLauncher {
                 (if (extraArgs.isEmpty()) "" else " $extraArgs")
         var last: Shell.Result? = null
         for (target in mapLaunchCandidates(component)) {
-            val result = Shell.exec("am start -n $target --display $displayId$suffix", timeoutMs = 8000)
+            val result = Shell.exec(amStartCommand(target, displayId, suffix), timeoutMs = 8000)
             val ok = result.ok && result.output.contains("Starting:", ignoreCase = true)
             if (ok) return result
             logSink?.invoke(
@@ -2345,7 +2346,7 @@ object VirtualLauncher {
             )
             last = result
         }
-        return last ?: Shell.exec("am start -n ${component.flattenToShortString()} --display $displayId$suffix", timeoutMs = 8000)
+        return last ?: Shell.exec(amStartCommand(component.flattenToShortString(), displayId, suffix), timeoutMs = 8000)
     }
 
     /**
@@ -2470,15 +2471,15 @@ object VirtualLauncher {
             val target = component.flattenToShortString()
             result =
                 if (onTarget) {
-                    Shell.exec("am start -n $target --display $targetDisplay", timeoutMs = 8000)
+                    Shell.exec(amStartCommand(target, targetDisplay), timeoutMs = 8000)
                 } else {
                     // MULTIPLE_TASK：即使该应用在其他屏有任务，也强制在目标屏新建实例
-                    Shell.exec("am start -n $target --display $targetDisplay -f 0x18000000", timeoutMs = 8000)
+                    Shell.exec(amStartCommand(target, targetDisplay, "-f 0x18000000"), timeoutMs = 8000)
                 }
             ok = result.ok && result.output.contains("Starting:", ignoreCase = true)
             if (!ok && onTarget) {
                 // 复用路径失败（任务可能已被系统移走）：退回 MULTIPLE_TASK 新建
-                val retry = Shell.exec("am start -n $target --display $targetDisplay -f 0x18000000", timeoutMs = 8000)
+                val retry = Shell.exec(amStartCommand(target, targetDisplay, "-f 0x18000000"), timeoutMs = 8000)
                 ok = retry.ok && retry.output.contains("Starting:", ignoreCase = true)
             }
         }
